@@ -1,0 +1,14 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "emp_engines:vector_planar_computer",
+    "emp_engines:resonance_pylon_t1",
+    "emp_engines:resonant_antenna_t1"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:sophisticated_connectors",
+  "name": "Storage Connectors",
+  "type": "remi:group",
+  "regexes": [
+    "sophisticatedstorage:.*_storage_connector"
+  ],
+  "priority": 16
+}

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "theleadage"
+    }
+  ],
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "tag": "c:nuggets/lead"
+  },
+  "result": {
+    "id": "tieredfoundry:molten_lead",
+    "amount": 10
+  },
+  "temperature": 1000
+}

@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Reforging",
+  "description": "Research rerolling the bonuses on gear.",
+  "icon": "apotheosis:reforging_table",
+  "x": 4,
+  "y": 7,
+  "parents": [
+    "emp_engines:research_gem_cutting"
+  ],
+  "xp": 35,
+  "samples": [
+    {
+      "item": "apotheosis:gem_cutting_table",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 48,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_affixes"
+  ],
+  "locks": [
+    "emp_engines:lock_research_affixes"
+  ]
+}

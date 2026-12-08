@@ -1,0 +1,13 @@
+{
+  "id": "emp_engines:guns_lmgs",
+  "name": "Machine Guns",
+  "type": "remi:group",
+  "contents": [
+    "pointblank:aughbar",
+    "pointblank:lamg",
+    "pointblank:mk48",
+    "pointblank:m249",
+    "pointblank:m134minigun"
+  ],
+  "priority": 18
+}

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thesilverage"
+    }
+  ],
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "tag": "c:storage_blocks/silver"
+  },
+  "result": {
+    "id": "tieredfoundry:molten_silver",
+    "amount": 810
+  },
+  "temperature": 1000
+}

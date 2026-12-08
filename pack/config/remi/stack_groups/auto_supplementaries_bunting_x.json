@@ -1,0 +1,24 @@
+{
+  "id": "emp_engines:auto_supplementaries_bunting_x",
+  "name": "Bunting",
+  "type": "remi:group",
+  "contents": [
+    "supplementaries:bunting",
+    "supplementaries:bunting_black",
+    "supplementaries:bunting_blue",
+    "supplementaries:bunting_brown",
+    "supplementaries:bunting_cyan",
+    "supplementaries:bunting_gray",
+    "supplementaries:bunting_green",
+    "supplementaries:bunting_light_blue",
+    "supplementaries:bunting_light_gray",
+    "supplementaries:bunting_lime",
+    "supplementaries:bunting_magenta",
+    "supplementaries:bunting_orange",
+    "supplementaries:bunting_pink",
+    "supplementaries:bunting_purple",
+    "supplementaries:bunting_red",
+    "supplementaries:bunting_white",
+    "supplementaries:bunting_yellow"
+  ]
+}

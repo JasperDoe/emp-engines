@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:bamboo_firework_site",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 40,
+    "separation": 30,
+    "salt": 72434277,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

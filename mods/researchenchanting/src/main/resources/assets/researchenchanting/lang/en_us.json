@@ -74,6 +74,7 @@
   "gui.researchenchanting.echo_turn": "Round %s/%s: your turn %s/%s",
   "gui.researchenchanting.echo_title": "Echo",
   "gui.researchenchanting.echo_rules": "The buttons light up in an order. Repeat it. Each round is one step longer; a wrong press costs a lapis and plays the round again.",
+  "gui.researchenchanting.glyph_unknown": "???",
   "gui.researchenchanting.echo_cost": "%s XP levels when the book is bound",
   "gui.researchenchanting.tree_title": "%s",
   "gui.researchenchanting.node.replaces": "Replaces %s on this book",

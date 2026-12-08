@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Age of Metallurgy",
+  "description": "Research melting and casting metal.",
+  "icon": "tieredfoundry:foundry_controller",
+  "x": 3,
+  "y": 4,
+  "parents": [
+    "emp_engines:age_of_copper"
+  ],
+  "xp": 12,
+  "samples": [
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 32,
+      "keep": false
+    },
+    {
+      "item": "createmechanisms:low_heat_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:age_of_metalurgy"
+  ],
+  "locks": [
+    "emp_engines:lock_age_of_metalurgy"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "pointblank:aughbar",
+    "pointblank:lamg",
+    "pointblank:mk48",
+    "pointblank:m249",
+    "pointblank:m134minigun"
+  ],
+  "namespaces": []
+}

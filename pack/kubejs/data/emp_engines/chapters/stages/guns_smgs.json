@@ -1,0 +1,20 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "pointblank:mp5",
+    "pointblank:mp7",
+    "pointblank:ump45",
+    "pointblank:vector",
+    "pointblank:p90",
+    "pointblank:tmp",
+    "pointblank:ro635",
+    "pointblank:m950"
+  ],
+  "namespaces": []
+}

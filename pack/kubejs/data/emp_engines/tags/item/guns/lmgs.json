@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "pointblank:aughbar",
+      "required": false
+    },
+    {
+      "id": "pointblank:lamg",
+      "required": false
+    },
+    {
+      "id": "pointblank:mk48",
+      "required": false
+    },
+    {
+      "id": "pointblank:m249",
+      "required": false
+    },
+    {
+      "id": "pointblank:m134minigun",
+      "required": false
+    }
+  ]
+}

@@ -1,564 +1,963 @@
 {
-	chapter.15CD34AC3363B895.chapter_subtitle: [
-		"Every fifth night they come for you"
+	chapter.00889DDDFB19D178.title: "The End?"
+	chapter.04E450661F9BFA0B.title: "The Overworld"
+	chapter.0BB94CBE9E4DCDEA.title: "1A · Tools of the Trade"
+	chapter.1995063D8629AC2E.title: "Logistics and Storage"
+	chapter.1DE6F912538C2B8D.title: "The Ruins"
+	chapter.2A2EA75CDDAE7FD0.chapter_subtitle: [
+		"Melting, casting and alloys"
 	]
-	chapter.15CD34AC3363B895.title: "Night Raids & Gems"
-	chapter.1FF88932C1EC4636.chapter_subtitle: [
-		"Steel, brass and the foundry"
+	chapter.2A2EA75CDDAE7FD0.title: "2 · Age of Metallurgy"
+	chapter.2B9AF08562EA5A15.title: "3A · Renewable Resources"
+	chapter.2C56F676ECC12CCE.title: "Alloys and Metals"
+	chapter.2F7486FCDC63B81A.title: "???"
+	chapter.350B3DC265535286.title: "2A · Mysticism"
+	chapter.39FAA0D099C43966.chapter_subtitle: [
+		"not done"
 	]
-	chapter.1FF88932C1EC4636.title: "2 · Alloy Age"
-	chapter.3485FE85BE704691.chapter_subtitle: [
-		"Blaze and knowledge"
-	]
-	chapter.3485FE85BE704691.title: "5 · Exotic Age"
+	chapter.39FAA0D099C43966.title: "3 · Brass Age"
+	chapter.3BDEAD61271C77CA.title: "0 · Genesis"
 	chapter.3F13798D760407BD.chapter_subtitle: [
 		"Power from rotation"
 	]
-	chapter.3F13798D760407BD.title: "4 · Electricity Age"
-	chapter.61D8A432A17E8B0C.chapter_subtitle: [
-		"Above Y 250"
+	chapter.3F13798D760407BD.title: "4 · The Electric Age (WIP)"
+	chapter.3F516C21A1D9A4B0.title: "3B · Steam Power"
+	chapter.44D74B3E227DE5F4.title: "The Nether"
+	chapter.4CDFADB861F0D0E3.chapter_subtitle: [
+		"Debug: a mirror of the research tree"
 	]
-	chapter.61D8A432A17E8B0C.title: "2 · Into the Sky"
-	chapter.644E4C89C5C7E80E.chapter_subtitle: [
-		"Rotation and stress"
+	chapter.4CDFADB861F0D0E3.title: "Research Overview"
+	chapter.51717CE08E62A7FC.title: "5 · The Exotic Age (WIP)"
+	chapter.5B74FFE334493105.chapter_subtitle: [
+		"Optional"
 	]
-	chapter.644E4C89C5C7E80E.title: "1 · Andesite Age"
-	chapter.66B4B1125F512FAD.chapter_subtitle: [
-		"Side chapter"
-	]
-	chapter.66B4B1125F512FAD.title: "Logistics & Transport"
-	chapter.A283E56064A7D2C3.chapter_subtitle: [
-		"Leave the ground"
-	]
-	chapter.A283E56064A7D2C3.title: "1 · First Flight"
-	chapter.B7D1428F3D1A31CC.chapter_subtitle: [
-		"Start here"
-	]
-	chapter.B7D1428F3D1A31CC.title: "Briefing"
-	chapter.B9FAA0D099C43966.chapter_subtitle: [
-		"Smarter machines"
-	]
-	chapter.B9FAA0D099C43966.title: "3 · Brass Age"
-	chapter.C4D74B3E227DE5F4.chapter_subtitle: [
-		"A server project"
-	]
-	chapter.C4D74B3E227DE5F4.title: "2.5 · The Nether"
-	chapter.DC9E4321F3FC141C.chapter_subtitle: [
-		"Silent Gear"
-	]
-	chapter.DC9E4321F3FC141C.title: "Gears & Metals"
-	chapter_group.9692EDFE2DE3589D.title: "Into the Unknown"
-	chapter_group.F02A3E854920CEED.title: "March of Industry"
+	chapter.5B74FFE334493105.title: "4A · Going Nuclear (WIP)"
+	chapter.5E4E9B0FDC445B1D.title: "Production Lines"
+	chapter.67B41437C7A7208E.title: "The In-Between (WIP)"
+	chapter.67C1C427968C40F6.title: "1 · Age of Andesite"
+	chapter.723D0D2905420B8D.title: "Overview"
+	chapter.7844E2ACD65CBC01.title: "Exploratory Vessels"
+	chapter.7946A421FC2C3FCC.title: "Prologue"
+	chapter_group.1692EDFE2DE3589D.title: "Into The Unknown"
+	chapter_group.2EC4E44AF06DEB03.title: "Logbook"
+	chapter_group.702A3E854920CEED.title: "March of Industry"
 	file.0000000000000001.title: "Create: Empyrean Engines"
-	quest.00F44E2A039FDE10.quest_desc: [
-		"Your &6world tier&r rises on its own with your play time and milestones:"
-		"&aHaven&r at the start, &eFrontier&r at 5 h, &6Ascent&r at 15 h once you've been to the Nether, &cSummit&r at 30 h once you've killed the Wither, &5Pinnacle&r at 60 h once you've been to the End."
-		""
-		"A higher tier means harder night raids (more waves, better armour on the raiders, Elites and then Invaders) and better gems. It also lets your gear reach higher levels. Sieges get a little harder within a tier too, the longer you play."
+	quest.014B26820171443A.quest_desc: [
+		"The core runs the legs; pilot controls steer it."
 	]
-	quest.00F44E2A039FDE10.title: "World Tiers"
-	quest.017976F9830C816D.quest_desc: [
-		"Your first power source. Put it in flowing water."
+	quest.014B26820171443A.title: "Controls and Core"
+	quest.0176064826AAEB2C.quest_desc: [
+		"Run wire between connectors to carry power."
 	]
-	quest.017976F9830C816D.title: "Water Wheel"
-	quest.01EB4F8E964E4A05.quest_desc: [
-		"Pull items in and out of anything."
+	quest.0176064826AAEB2C.title: "Power Transport"
+	quest.03978146AE91F635.quest_desc: [
+		"Repair kits fix tools without losing their levels."
 	]
-	quest.01EB4F8E964E4A05.title: "Funnels"
+	quest.03978146AE91F635.title: "Repairs"
+	quest.058839B75F56393C.quest_desc: [
+		"Heavy and dense. Used to seal Waterproof Mechanisms."
+	]
+	quest.058839B75F56393C.title: "Lead"
 	quest.0618566213779297.quest_desc: [
-		"Big recipes, done by machines."
+		"Research Mechanical Crafters for recipes too big for a crafting table."
 	]
 	quest.0618566213779297.title: "Mechanical Crafters"
-	quest.0635FFA2161C851C.quest_desc: [
-		"A tier 1 foundry is built from plain bricks: floor, walls and corners, all the same kind."
+	quest.06689728F67280A1.quest_desc: [
+		"Research Levitite. It floats on its own and holds a hull up."
 	]
-	quest.0635FFA2161C851C.title: "Foundry Bricks"
-	quest.085E83B071D5B549.quest_desc: [
-		"Pipes, pumps and tanks move liquids. Copper casing opens fluid machines."
+	quest.06689728F67280A1.title: "Levitite"
+	quest.06C2257F2A9900DA.quest_desc: [
+		"A hot air burner under the envelopes gets you off the ground."
 	]
-	quest.085E83B071D5B549.title: "Copper and Fluids"
-	quest.0988524BF2C669CF.quest_desc: [
-		"Put a plain book and some lapis in an enchanting table. Click a button to begin: the three buttons light up and chime in an order. Click them back in the same order."
+	quest.06C2257F2A9900DA.title: "Let It Fly!"
+	quest.07AC27B52308C32E.quest_desc: [
+		"Fire bricks hold hotter metal than plain bricks."
+	]
+	quest.07AC27B52308C32E.title: "Better Bricks"
+	quest.08819E8E5C3895C4.quest_desc: [
+		"Research melting and casting metal."
 		""
-		"Three rounds, each one step longer. A wrong press costs 1 lapis and plays the round again. Books in chiseled bookshelves around the table play it slower."
+		"&7Unlocks: Foundry Controller, Air Intake, Foundry Fluid Hatch, Fire Clay, Fire Bricks&r"
+	]
+	quest.08819E8E5C3895C4.quest_subtitle: "Melting, casting and fluids"
+	quest.08819E8E5C3895C4.title: "Age of Metallurgy"
+	quest.08B5A636DEB3945A.quest_desc: [
+		"Research moving heat over long distances."
 		""
-		"Finish the third round and the book becomes a &dResearch Focus&r for a random kind of gear."
+		"&7Unlocks: Heater, Heat Pipe, Heat Pump&r"
 	]
-	quest.0988524BF2C669CF.title: "Echo"
-	quest.14C07CE62313C72B.quest_desc: [
-		"Load a repair kit with materials and use it on worn gear."
+	quest.08B5A636DEB3945A.title: "Heat Transport (WIP)"
+	quest.0A2782BBE01CF4BF.quest_desc: [
+		"Dungeons are dangerous, but their chests are worth it."
 	]
-	quest.14C07CE62313C72B.title: "Repairs"
-	quest.161F773EEFAE0B9E.quest_desc: [
-		"Get through your first night."
+	quest.0A2782BBE01CF4BF.title: "Dungeons"
+	quest.0B081FDB76790D78.quest_desc: [
+		"Alloy brass in the foundry."
 	]
-	quest.161F773EEFAE0B9E.title: "A Roof and a Bed"
-	quest.1C789AEAC04A0DB7.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
+	quest.0B081FDB76790D78.title: "Brass"
+	quest.0B6C73F7D2010B73.quest_desc: [
+		"Cuts wood more efficiently, and can automate woodcutting."
 	]
-	quest.1C789AEAC04A0DB7.title: "Azure Electrum"
-	quest.1C9F2F26F3CA7CA5.quest_desc: [
-		"The Nether is 1:1. Every block there is a block here."
+	quest.0B6C73F7D2010B73.title: "Mechanical Saw"
+	quest.0C7840842BB786B2.quest_desc: [
+		"Research heating boilers and mixers with blazes."
+		""
+		"&7Unlocks: Empty Blaze Burner, Blaze Burner&r"
 	]
-	quest.1C9F2F26F3CA7CA5.title: "Through the Portal"
+	quest.0C7840842BB786B2.title: "Blaze Burners"
+	quest.0D91295385AB0271.quest_desc: [
+		"Cave generation has been revamped with bigger, more interconnected caves. Have fun!"
+	]
+	quest.0D91295385AB0271.title: "Spelunking"
+	quest.0E4BAF59A945B91B.quest_desc: [
+		"Carry items along chains between machines."
+	]
+	quest.0E4BAF59A945B91B.title: "Chain Conveyors"
+	quest.0E5A34E548DB4643.quest_desc: [
+		"Research mixing metals into alloys."
+		""
+		"&7Unlocks: Foundry Agitator, brass and other alloys in the foundry&r"
+	]
+	quest.0E5A34E548DB4643.title: "Alloying"
+	quest.0EECE5A91983EDCB.quest_desc: [
+		"Refine thorium into fuel rods."
+	]
+	quest.0EECE5A91983EDCB.title: "Nuclear Fuel"
+	quest.0F43B697EB2F8F45.quest_desc: [
+		"A bigger tank with more heat runs more engines."
+	]
+	quest.0F43B697EB2F8F45.title: "Boilers"
+	quest.0FC326C5A280CA2E.quest_desc: [
+		"Research the launcher and the way into the Etheric Skies."
+		""
+		"&7Unlocks: Navigation Console, Resonance Pylon, Resonant Antenna&r"
+	]
+	quest.0FC326C5A280CA2E.quest_subtitle: "Into the Etheric Skies"
+	quest.0FC326C5A280CA2E.title: "Exploration Age (WIP)"
+	quest.0FD66D5BC45C2F24.quest_desc: [
+		"Research storing electricity."
+		""
+		"&7Unlocks: Accumulator&r"
+	]
+	quest.0FD66D5BC45C2F24.title: "Accumulator (WIP)"
+	quest.108FE25DAFC7FA45.quest_desc: [
+		"Abandoned mineshafts run deep and hold old supplies."
+	]
+	quest.108FE25DAFC7FA45.title: "Mineshafts"
+	quest.109F688C9015F0C6.quest_desc: [
+		"Polished rose quartz on an iron sheet."
+	]
+	quest.109F688C9015F0C6.title: "Electron Tubes"
+	quest.1112B2A38862DDDF.quest_desc: [
+		"Reroll the bonuses on your gear."
+	]
+	quest.1112B2A38862DDDF.title: "Reforging"
+	quest.11A530AE4C8AA61E.quest_desc: [
+		"Move items and rotation around your base."
+	]
+	quest.11A530AE4C8AA61E.title: "Basic Logistics"
+	quest.12F3B4539BC0D0C2.quest_desc: [
+		"Iron and copper alloyed in the foundry. Used for guns."
+	]
+	quest.12F3B4539BC0D0C2.title: "Gun Metal"
+	quest.13BF8A3B3E2EADB7.quest_desc: [
+		"Research Vessels, then assemble blocks into something that moves as one."
+	]
+	quest.13BF8A3B3E2EADB7.title: "Moving Around"
+	quest.13D1F8472AA662C8.quest_desc: [
+		"Swords and other weapons are built the same way as tools."
+	]
+	quest.13D1F8472AA662C8.title: "Offensive Tools"
+	quest.14A45BBBA8330BF3.quest_desc: [
+		"A bigger, hotter foundry."
+	]
+	quest.14A45BBBA8330BF3.title: "Tier 2 Foundry"
+	quest.1535D5636D219A4A.quest_desc: [
+		"The skies are full of ore you won't find on the ground."
+	]
+	quest.1535D5636D219A4A.title: "Ores!"
+	quest.161D068840384D77.quest_desc: [
+		"The most used metal. Sheets, casings and machines."
+	]
+	quest.161D068840384D77.title: "Iron"
+	quest.162BB17DC4A36E53.quest_desc: [
+		"Research ways of transporting fluid."
+		""
+		"&7Unlocks: Waterproof Mechanism, Waterproof Casing, Fluid Pipe, Mechanical Pump, Fluid Tank, Fluid Valve, Spout, Item Drain, Low Heat Mechanism&r"
+	]
+	quest.162BB17DC4A36E53.title: "Fluid Handling"
+	quest.175B00C2E961FB56.quest_desc: [
+		"Charge materials with electricity for late-game parts."
+	]
+	quest.175B00C2E961FB56.title: "Energisers"
+	quest.1769D683F9724BA9.quest_desc: [
+		"Research how research works, proper tools for hand-crafting parts, and a melter for casting your first metal tools."
+		""
+		"&7Unlocks: Hammer, Saw, Knife, Melter, Solid Fuel Heater, Foundry Tap, Casting Table, casts&r"
+	]
+	quest.1769D683F9724BA9.title: "Proper Tools"
+	quest.19F0A7762C0D0B57.quest_desc: [
+		"Put it all together and take your walker for a stroll."
+	]
+	quest.19F0A7762C0D0B57.title: "Let It Walk!"
+	quest.1A0EC283BED3BE91.quest_desc: [
+		"Research the Andesite Age to unlock rotation and your first machines."
+	]
+	quest.1A0EC283BED3BE91.title: "Age of Andesite"
+	quest.1ACFF630F708DB6F.quest_desc: [
+		"Box items up and send them across your factory."
+	]
+	quest.1ACFF630F708DB6F.title: "Packages"
+	quest.1C367199D7202287.quest_desc: [
+		"Your first mechanism!"
+		"These are used for their respective casings, as well as research. "
+		"You should also be automating these as soon as you can!"
+	]
+	quest.1C367199D7202287.title: "Andesite Mechanism"
+	quest.1C3BABD5ACEFA1C1.quest_desc: [
+		"Coming in a later update."
+	]
+	quest.1C3BABD5ACEFA1C1.title: "Drones"
+	quest.1CBAF5AE1B5FD676.quest_desc: [
+		"Flattens ingots into sheets and grinds them into dust."
+	]
+	quest.1CBAF5AE1B5FD676.title: "Hammers"
 	quest.1D408503336B6F94.quest_desc: [
-		"Set an exact RPM."
+		"Set an exact speed."
 	]
 	quest.1D408503336B6F94.title: "Rotation Speed Controller"
-	quest.20BF147E65051B14.quest_desc: [
-		"Break old gear back down into parts and materials."
+	quest.1D9E0BA7DD1C325C.quest_desc: [
+		"Research running blazes extra hot."
+		""
+		"&7Unlocks: Blaze Cake&r"
 	]
-	quest.20BF147E65051B14.title: "Salvager"
-	quest.2129501A6E232B1F.quest_desc: [
-		"Rotation travels through shafts and cogs. Large cogs change speed."
+	quest.1D9E0BA7DD1C325C.title: "Superheating"
+	quest.1DDE83C75F74BA65.quest_desc: [
+		"Research the Brass Age to unlock smarter machines."
 	]
-	quest.2129501A6E232B1F.title: "Shafts and Cogs"
+	quest.1DDE83C75F74BA65.quest_subtitle: "Learn this age at the Research Bench"
+	quest.1DDE83C75F74BA65.title: "Brass Age"
+	quest.1E19C81A7C4187C6.quest_desc: [
+		"Research Superheating, then feed a burner Blaze Cake for extra heat."
+	]
+	quest.1E19C81A7C4187C6.title: "Superheated"
+	quest.1EBE8203B324E4AC.quest_desc: [
+		"Research Walkers. Articulation units are the joints of every leg."
+	]
+	quest.1EBE8203B324E4AC.title: "Walker Parts"
+	quest.1EC990F0B236E3A2.quest_desc: [
+		"Ores melt into 1.5× the metal at their melting point, plus 10% for every 100° hotter, up to 2× (1 ore for 2 ingots)."
+	]
+	quest.1EC990F0B236E3A2.title: "Hotter Is Better"
+	quest.1EE62545C7AC3716.quest_desc: [
+		"Make a hammer."
+		"Hammers, saws and knives are used to hand-craft early parts, and are better at harvesting their own resources. Check 1A for more info."
+	]
+	quest.1EE62545C7AC3716.title: "Hammertime"
+	quest.1F1BECC5ED897CED.quest_desc: [
+		"New Age generators are built from coils, magnets and brushes. Bigger builds give more power."
+	]
+	quest.1F1BECC5ED897CED.title: "Modular Generation"
+	quest.2013A11A9D7C490D.quest_desc: [
+		"To be designed."
+		""
+		"&7Unlocks: to be designed&r"
+	]
+	quest.2013A11A9D7C490D.quest_subtitle: "To be designed"
+	quest.2013A11A9D7C490D.title: "Exotic Age (WIP)"
+	quest.221F579A4CAEE21B.quest_desc: [
+		"Feed burners with liquid fuel through a pipe."
+	]
+	quest.221F579A4CAEE21B.title: "Liquid Fuel"
 	quest.2251A18945B19799.quest_desc: [
-		"The shell for smarter machines."
+		"The shell for smarter machines. Apply a Brass Mechanism to a stripped log."
 	]
 	quest.2251A18945B19799.title: "Brass Casing"
-	quest.2528654F1E81EF97.quest_desc: [
-		"Bulk storage that grows with size."
+	quest.22FF3A9860B4762D.quest_desc: [
+		"Research Proper Tools."
 	]
-	quest.2528654F1E81EF97.title: "Item Vault"
-	quest.2A46606BC2A136C7.quest_desc: [
-		"This chapter guides you through the age once you've researched it."
+	quest.22FF3A9860B4762D.title: "The First of Many"
+	quest.23719768D73F558A.quest_desc: [
+		"A stone slab with a zinc plate, cured with lava from a spout."
+	]
+	quest.23719768D73F558A.title: "Low Heat Mechanism"
+	quest.239A4434B420FA55.quest_desc: [
+		"Bring back navigational data to find your way further."
+	]
+	quest.239A4434B420FA55.title: "Navigational Data"
+	quest.23A9DE9294E67789.quest_desc: [
+		"Research the Age of Metallurgy to unlock the foundry."
+	]
+	quest.23A9DE9294E67789.title: "Age of Metallurgy"
+	quest.247FCDC752B019A1.quest_desc: [
+		"Fire bricks and lava heaters make a bigger, hotter foundry."
+	]
+	quest.247FCDC752B019A1.title: "Tier 2 Foundry"
+	quest.2550E31EC5A70D23.quest_desc: [
+		"Jets carry a walker over gaps."
+	]
+	quest.2550E31EC5A70D23.title: "Jet Feet"
+	quest.275836BE2B03FCE5.quest_desc: [
+		"Research steering a walker from a distance."
 		""
-		"&eResearch unlocks:&r andesite alloy, shafts and cogs, water wheels, the millstone, press, mixer, fans, drills, saws and belts."
+		"&7Unlocks: Remote Pilot Controller&r"
+	]
+	quest.275836BE2B03FCE5.title: "Remote Piloting"
+	quest.275882C4AC750771.quest_desc: [
+		"Research rerolling the bonuses on gear."
 		""
-		"&7Until then these recipes stay hidden in JEI and can't be crafted. You can still use and trade the items if someone else makes them."
+		"&7Unlocks: Reforging Table, Salvaging Table&r"
 	]
-	quest.2A46606BC2A136C7.quest_subtitle: "Learn this age at the Research Bench"
-	quest.2A46606BC2A136C7.title: "Andesite Age"
-	quest.2F252DBFBEB84507.quest_desc: [
-		"A rarer, windier village."
+	quest.275882C4AC750771.title: "Reforging"
+	quest.2851151C44704961.quest_desc: [
+		"Some villagers live high in the clouds."
 	]
-	quest.2F252DBFBEB84507.title: "Highwind"
-	quest.321BF1A1BBE4410F.quest_desc: [
-		"Put the focus back in the table and open its research tree. Pick a level: it costs a few XP levels to start, then the table pulls its resource from a chest, barrel or vault up to 2 blocks away."
+	quest.2851151C44704961.title: "Sky Villages"
+	quest.28D6F182D3012FAD.quest_desc: [
+		"Research the first Riftborne machines."
 		""
-		"A book holds one enchantment. Researching a different line replaces it, so bind more books for more enchantments."
+		"&7Unlocks: Pulse Drive, Hauler, Tether Winch, Item Slipgate, Fluid Slipgate&r"
+	]
+	quest.28D6F182D3012FAD.title: "Riftborne Machines (WIP)"
+	quest.28EFE6167F48C828.quest_desc: [
+		"The first foundry is built from vanilla bricks and brick walls."
+	]
+	quest.28EFE6167F48C828.title: "Bricked Up"
+	quest.293881800C2C2DC8.quest_desc: [
+		"pour gold on it to repair "
+	]
+	quest.293881800C2C2DC8.title: "Broken Key "
+	quest.29A19E3D00574916.quest_desc: [
+		"Cuts food and plants."
+	]
+	quest.29A19E3D00574916.title: "Knives"
+	quest.2B356581CCFBDEF7.quest_desc: [
+		"Old ruins and dungeons are scattered across the world."
+	]
+	quest.2B356581CCFBDEF7.title: "Ruins"
+	quest.2B4F7097DF66357E.quest_desc: [
+		"Research Steam Power, then put engines on a heated fluid tank. Built from a Waterproof Casing and a Low Heat Mechanism."
+	]
+	quest.2B4F7097DF66357E.title: "Steam Engine"
+	quest.2BB83334E0238CD3.quest_desc: [
+		"Washes, smelts and smokes whole stacks of items."
+	]
+	quest.2BB83334E0238CD3.title: "Fans"
+	quest.2BE101F60B4D6FB7.quest_desc: [
+		"Three hand tools used in crafting, which also work as better harvesting tools."
+	]
+	quest.2BE101F60B4D6FB7.title: "Utility Tools"
+	quest.2BE747F907269C6D.quest_desc: [
+		"Research setting gems into gear and improving them."
 		""
-		"Feed it with a hopper or a Create belt and the bigger levels research themselves."
+		"&7Unlocks: Sigil of Socketing, Gem Cutting Table&r"
 	]
-	quest.321BF1A1BBE4410F.title: "First Research"
-	quest.33B02D03094CCD4D.quest_desc: [
-		"Build a farm that harvests and collects on its own."
+	quest.2BE747F907269C6D.title: "Gem Cutting"
+	quest.2D88A160457BA96D.quest_desc: [
+		"Research Crushing Wheels to get more from every ore."
 	]
-	quest.33B02D03094CCD4D.title: "First Automated Farm"
-	quest.366EBEC9A45AC5A1.quest_desc: [
-		"Killing the Wither is the milestone for &cSummit&r (with 30 hours of play)."
+	quest.2D88A160457BA96D.title: "Crushing Wheels"
+	quest.2E54776498E269CF.quest_desc: [
+		"Sealed with rubber, it keeps fluid machines from leaking."
 	]
-	quest.366EBEC9A45AC5A1.quest_subtitle: "Kill the Wither"
-	quest.366EBEC9A45AC5A1.title: "Summit"
-	quest.38E272BEC301C853.quest_desc: [
-		"Mixing recipes. Some need heat underneath the basin."
+	quest.2E54776498E269CF.title: "Waterproof Mechanism"
+	quest.2F217DD47B1C6204.quest_desc: [
+		"Research a bigger, hotter foundry."
+		""
+		"&7Unlocks: Reinforced Foundry Glass, Foundry Item Hatch&r"
 	]
-	quest.38E272BEC301C853.title: "Mixer and Basin"
-	quest.39445CA3841B2487.quest_desc: [
-		"They fly too. Board it."
+	quest.2F217DD47B1C6204.title: "Tier 2 Foundry"
+	quest.2FC10E6C1EBC1D5E.quest_desc: [
+		"Research Ore Veins, then use a Vein Finder to locate ore deep underground."
 	]
-	quest.39445CA3841B2487.title: "Pillager Airship"
-	quest.3A1DD46ED306379D.quest_desc: [
-		"A mod kit lets you swap parts on a tool without starting over."
+	quest.2FC10E6C1EBC1D5E.title: "Infinite Resources?"
+	quest.306AF6786B773453.quest_desc: [
+		"The Research Table is key to this modpack's progression. It consumes items, XP and Blueprint Paper to learn new crafting recipes."
 	]
-	quest.3A1DD46ED306379D.title: "Swapping Parts"
-	quest.3A67502FB1B16E8F.quest_desc: [
-		"Steer and throttle from the deck."
+	quest.306AF6786B773453.title: "Research Table"
+	quest.3173CC340AB0D87C.quest_desc: [
+		"The strongest magnets."
 	]
-	quest.3A67502FB1B16E8F.title: "At the Helm"
-	quest.3D89B36A28B15DD4.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
+	quest.3173CC340AB0D87C.title: "Netherite Magnets"
+	quest.3325865A61DD22DF.quest_desc: [
+		"Flattens ingots into sheets."
 	]
-	quest.3D89B36A28B15DD4.title: "Azure Silver"
-	quest.402CDE629135F79A.quest_desc: [
-		"Something came down here. Someone was flying."
-		"Search the wreck. There may be a map."
+	quest.3325865A61DD22DF.title: "Press"
+	quest.33DE5BCDF529F157.quest_desc: [
+		"Stronger magnets for more power."
 	]
-	quest.402CDE629135F79A.title: "A Wreck in the Hills"
-	quest.422E48930EA981A8.quest_desc: [
-		"Catch a blaze in an empty blaze burner. Superheated mixing needs it."
+	quest.33DE5BCDF529F157.title: "Layered Magnets"
+	quest.348A7C300829F70F.quest_desc: [
+		"Some veins hold fluid instead of ore."
 	]
-	quest.422E48930EA981A8.title: "Capture a Blaze"
+	quest.348A7C300829F70F.title: "Fluid Wells"
+	quest.349471D186200FFB.quest_desc: [
+		"Research an electrically heated foundry."
+		""
+		"&7Unlocks: Tier 3 Foundry (not built yet)&r"
+	]
+	quest.349471D186200FFB.title: "Tier 3 Foundry (WIP)"
+	quest.34E6C7034631907D.quest_desc: [
+		"Research better feet for walkers."
+		""
+		"&7Unlocks: Jet Foot, Jet Nozzle, Mount, Spiked Foot&r"
+	]
+	quest.34E6C7034631907D.title: "Jet & Spiked Feet"
+	quest.3543D545D569F3F0.quest_desc: [
+		"Sheets for mechanisms and electronics."
+	]
+	quest.3543D545D569F3F0.title: "Gold"
+	quest.35E4F6F50724E555.quest_desc: [
+		"Research Alloying, then stir two metals together with an agitator."
+	]
+	quest.35E4F6F50724E555.title: "Alloying"
+	quest.360D530ADC74CE7A.quest_desc: [
+		"A soft, bright metal for tools and trinkets."
+	]
+	quest.360D530ADC74CE7A.title: "Silver"
+	quest.36D6F2DE733FC968.quest_desc: [
+		"This pack intertwines technical progression with exploration and overhauls much of vanilla progression!"
+	]
+	quest.36D6F2DE733FC968.title: "About this Pack"
+	quest.3707F86C733D2363.quest_desc: [
+		"Mixes ingredients in a basin."
+	]
+	quest.3707F86C733D2363.title: "Mixers"
+	quest.38297568DA748954.quest_desc: [
+		"Research crushing ore for extra output."
+		""
+		"&7Unlocks: Crushing Wheel&r"
+	]
+	quest.38297568DA748954.title: "Crushing Wheels"
+	quest.3A2B82BF6EB37D4A.quest_desc: [
+		"Catch the wind to push your ship along."
+	]
+	quest.3A2B82BF6EB37D4A.title: "Sails"
+	quest.3ABF1209A4F70D69.quest_desc: [
+		"Research machines that craft large recipes."
+		""
+		"&7Unlocks: Mechanical Crafter&r"
+	]
+	quest.3ABF1209A4F70D69.title: "Mechanical Crafters"
+	quest.3B51D0C6371378BB.quest_desc: [
+		"Research finding ore veins deep underground."
+		""
+		"&7Unlocks: Ore Vein Finder, Sample Drill, Ore Vein Atlas&r"
+	]
+	quest.3B51D0C6371378BB.title: "Ore Veins"
+	quest.3BC3DB8329FA960D.title: "The Brass Age"
+	quest.3C396DBC35A27841.quest_desc: [
+		"Mine it with a diamond pickaxe, or find a smarter way."
+	]
+	quest.3C396DBC35A27841.title: "Obsidian"
+	quest.3C6B327583EE15CC.quest_desc: [
+		"Research better feet. Spikes grip walls."
+	]
+	quest.3C6B327583EE15CC.title: "Spiked Feet"
+	quest.3DAAF0485145B944.quest_desc: [
+		"Quests are not required, but they help if you are new to modded Minecraft."
+		""
+		"New chapters open as you hit milestones"
+		""
+		"For as little guidance as possible, follow the Overview chapter only."
+	]
+	quest.3DAAF0485145B944.title: "Questing"
+	quest.3DF7398D668FA99C.quest_desc: [
+		"Wrecked airships are scattered across the world. Search them for parts and loot."
+	]
+	quest.3DF7398D668FA99C.title: "Crashed Airships"
+	quest.3E63341658394585.quest_desc: [
+		"Build your first foundry."
+	]
+	quest.3E63341658394585.title: "The Foundry"
+	quest.3E9BCA383F5A7E72.quest_desc: [
+		"Stuck on a recipe or a quest? Look the item up in EMI (LMB for recipes, RMB for uses), or check the Overview chapter."
+	]
+	quest.3E9BCA383F5A7E72.title: "I'm Stuck!"
+	quest.3F8EEFB64E8C0D76.quest_desc: [
+		"Research Nuclear Reactors, then build the shell."
+	]
+	quest.3F8EEFB64E8C0D76.title: "Reactor Casing"
+	quest.3FC5C27D1E75D9B6.quest_desc: [
+		"The foundry is a beast of a machine that you'll upgrade throughout your journey. Beyond being a more powerful smelter, it's modular and takes an assortment of upgrades that improve it and add features."
+		""
+		"Use Ponder to view its layout."
+	]
+	quest.3FC5C27D1E75D9B6.title: "The Foundry"
+	quest.3FDC3061F6C998E2.quest_desc: [
+		"The heart of smarter machines."
+	]
+	quest.3FDC3061F6C998E2.title: "Brass Mechanism"
+	quest.4033C8B7415618B5.quest_desc: [
+		"Hammer copper and zinc ingots into dust, mix the dusts and smelt the result into brass."
+		""
+		"It's wasteful, but it's brass before the foundry."
+	]
+	quest.4033C8B7415618B5.title: "Crude Alloying"
+	quest.406EA09418174315.quest_desc: [
+		"Hinges and swivels let legs bend and turn."
+	]
+	quest.406EA09418174315.title: "Joints and Feet"
+	quest.40DB60BE4206CF7B.quest_desc: [
+		"Blow air into the foundry with a fan through an Air Intake to make it hotter."
+	]
+	quest.40DB60BE4206CF7B.title: "Fanning the Flames"
+	quest.41348E46F63CD7F3.quest_desc: [
+		"Research Industrialised Magic to make gems with machines."
+	]
+	quest.41348E46F63CD7F3.title: "Industrialised Magic"
+	quest.4155B86101116D6A.quest_desc: [
+		"Chests and barrels you can upgrade in place."
+	]
+	quest.4155B86101116D6A.title: "Storage"
+	quest.41A35AF1FC4A5904.quest_desc: [
+		"Your first alloy."
+	]
+	quest.41A35AF1FC4A5904.title: "Andesite Alloy"
+	quest.427E215F43F7AE8A.quest_desc: [
+		"The first and weakest magnets."
+	]
+	quest.427E215F43F7AE8A.title: "Redstone Magnets"
+	quest.432CB54A5FF819F4.quest_desc: [
+		"This age is still being designed."
+	]
+	quest.432CB54A5FF819F4.title: "Coming Soon"
+	quest.43CEAA816416EB4A.quest_desc: [
+		"Research the Exploration Age. The launcher throws your ship into the Etheric Skies."
+	]
+	quest.43CEAA816416EB4A.title: "The Launcher"
+	quest.44216C2ABDA6995B.quest_desc: [
+		"Bind a book in the table to start researching an enchantment."
+	]
+	quest.44216C2ABDA6995B.title: "Research Focus"
+	quest.442F185683F285BD.quest_desc: [
+		"Research generating electricity and wiring it up."
+		""
+		"&7Unlocks: Alternator, Electric Motor, Rolling Mill, wire, spools, connectors&r"
+	]
+	quest.442F185683F285BD.quest_subtitle: "Power from rotation"
+	quest.442F185683F285BD.title: "Electric Age (WIP)"
 	quest.443C440118CD9977.quest_desc: [
-		"This chapter guides you through the age once you've researched it."
-		""
-		"&eResearch unlocks:&r Crafts & Additions: alternators, motors, the rolling mill and wires."
-		""
-		"&7Until then these recipes stay hidden in JEI and can't be crafted. You can still use and trade the items if someone else makes them."
+		"Research the Electric Age to generate power from rotation."
 	]
 	quest.443C440118CD9977.quest_subtitle: "Learn this age at the Research Bench"
-	quest.443C440118CD9977.title: "Electricity Age"
-	quest.49CD7CDF44232AC1.quest_desc: [
-		"Plot a course."
-	]
-	quest.49CD7CDF44232AC1.title: "Navigation Table"
-	quest.52C6999E0CE31C24.quest_desc: [
-		"A &eFoundry Tap&r on a drain pours into a casting table or basin below. Pour molten gold over an ingot, nugget, plate, gem or Silent Gear part to make a reusable &egold cast&r of it, or click sand onto it for a one-use sand cast."
-		"Silent Gear parts from metals and gems above iron can only be cast here, not crafted by hand. Pour metal over finished gear to coat it."
-	]
-	quest.52C6999E0CE31C24.title: "Casting"
-	quest.535CEE7D8640DD6C.quest_desc: [
-		"Whoever flew that wreck knew something you don't. Research Flight to learn it."
+	quest.443C440118CD9977.title: "Electric Age"
+	quest.4515EC5C5920E3A4.quest_desc: [
+		"Research parts that handle high heat."
 		""
-		"&eResearch unlocks:&r Create Aeronautics: envelopes, burners, propellers, levitite, the physics assembler and controls. Needs the Brass Age first."
+		"&7Unlocks: Heat Mechanism&r"
 	]
-	quest.535CEE7D8640DD6C.quest_subtitle: "Learn Flight at the Research Bench"
-	quest.535CEE7D8640DD6C.title: "Flight"
-	quest.55B4E304EAA31AC8.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
+	quest.4515EC5C5920E3A4.title: "Heat Components"
+	quest.452A5B19FD92106D.quest_desc: [
+		"Enchanting here is researched, not random."
 	]
-	quest.55B4E304EAA31AC8.title: "Netherite"
-	quest.5E037319BF07DCE6.quest_desc: [
-		"This chapter guides you through the age once you've researched it."
+	quest.452A5B19FD92106D.title: "Enchanting Table"
+	quest.4554DA4FFAC8DBA0.quest_desc: [
+		"Brass plates add more space again."
+	]
+	quest.4554DA4FFAC8DBA0.title: "Brass Tier"
+	quest.458A004AAFEC1B4B.quest_desc: [
+		"Andesite is the base of your first machines. Collect plenty."
+	]
+	quest.458A004AAFEC1B4B.title: "Rock and Andesite"
+	quest.47AA8AEC05A84C65.quest_desc: [
+		"Move bulk goods between bases by rail."
+	]
+	quest.47AA8AEC05A84C65.title: "Trains"
+	quest.47CE32B9A24B1A51.quest_desc: [
+		"Carry current from a spinning generator."
+	]
+	quest.47CE32B9A24B1A51.title: "Carbon Brushes"
+	quest.49064EE9BEACB72C.quest_desc: [
+		"Chapters marked with a letter (1A, 2A, 3A...) are side paths you can do whenever they open."
 		""
-		"&eResearch unlocks:&r item vaults, portable storage interfaces, packagers, frogports and stock tickers."
+		"Although they are not required for progression, they are recommended for QOL and easier progression."
+	]
+	quest.49064EE9BEACB72C.title: "Subchapters"
+	quest.4AE9DF7800EA9C3C.quest_desc: [
+		"Power from flowing water."
+	]
+	quest.4AE9DF7800EA9C3C.title: "Water Wheel"
+	quest.4B795BC10E32582C.quest_desc: [
+		"Research vehicles that tunnel through rock."
 		""
-		"&7Until then these recipes stay hidden in JEI and can't be crafted. You can still use and trade the items if someone else makes them."
+		"&7Unlocks: Borehead Bearing, Rock Cutting Wheel, Monstrous Tire&r"
 	]
-	quest.5E037319BF07DCE6.quest_subtitle: "Learn this age at the Research Bench"
-	quest.5E037319BF07DCE6.title: "Logistics"
-	quest.61A405F49C73E0AF.quest_desc: [
-		"Punch a tree and make a crafting table."
+	quest.4B795BC10E32582C.title: "Mining Vehicles"
+	quest.4B80C8B15C89DA4E.quest_desc: [
+		"Research Proper Tools and make a hammer."
 	]
-	quest.61A405F49C73E0AF.title: "Getting Started"
-	quest.62E6E8240892B2DF.quest_desc: [
-		"Climb a mountain and look up. Sky villages, wrecks and loot drift above &bY 250&r."
-		"You can't pillar up there. You'll have to fly."
-	]
-	quest.62E6E8240892B2DF.title: "The Sky Is Off-Limits"
-	quest.6970297A89A93F61.quest_desc: [
-		"Rolls ingots into rods and wire."
-	]
-	quest.6970297A89A93F61.title: "Rolling Mill"
-	quest.72AA908A48110531.quest_desc: [
-		"Rail lines for heavy freight. Trains are part of the Brass Age."
-	]
-	quest.72AA908A48110531.title: "Trains"
-	quest.7557F1786D6F0996.quest_desc: [
-		"Copper and zinc, alloyed in the foundry (alloys only come from the foundry now). Brass opens the next age and the sky."
-	]
-	quest.7557F1786D6F0996.title: "Brass"
-	quest.766D007B2DE59619.quest_desc: [
-		"The backbone of every early machine. Andesite plus iron nuggets."
-	]
-	quest.766D007B2DE59619.title: "Andesite Alloy"
-	quest.77B9096FC74E3799.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
-	]
-	quest.77B9096FC74E3799.title: "Blaze Gold"
-	quest.79D8FB17B60C3C5E.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
-	]
-	quest.79D8FB17B60C3C5E.title: "Crimson Iron"
-	quest.7B8E1EA53DCC1054.quest_desc: [
-		"Load and unload moving contraptions and ships."
-	]
-	quest.7B8E1EA53DCC1054.title: "Ship Cargo"
-	quest.7E102607245F2767.quest_desc: [
-		"Stone tools and a furnace. Your tools are made of parts. You'll learn what that means soon."
-	]
-	quest.7E102607245F2767.title: "Stone Age"
-	quest.814A0EAEBA710452.quest_desc: [
-		"Electricity only comes from rotation. An alternator turns RPM into power."
-	]
-	quest.814A0EAEBA710452.title: "Alternator"
-	quest.84B0E8F0A2AF6216.quest_desc: [
-		"Nether portals won't light. Try one: the fire goes out, and a block of the frame turns into an &5Obsidian Keyhole&r."
-		"Search &eruined portals&r: every one hides a &bFragmented Obsidian Key&r in its chest."
-		"Research the fragment at the Research Table (Metallurgy). It shows you how to cast it whole again: the fragment on a casting table, with 4 ingots of molten gold poured over it."
-		"Use the &dObsidian Key&r on the keyhole and the portal will light. Every new portal needs its own key."
-	]
-	quest.84B0E8F0A2AF6216.quest_subtitle: "Unlock a nether portal"
-	quest.84B0E8F0A2AF6216.title: "The Nether Key"
-	quest.85A8A025C5D4688B.quest_desc: [
-		"Order from your whole network at one counter."
-	]
-	quest.85A8A025C5D4688B.title: "Stock Ticker"
-	quest.86654732C380E293.quest_desc: [
-		"Blaze power for the Exotic Age."
-	]
-	quest.86654732C380E293.title: "Blaze Rods"
-	quest.89E3FED37B09A7DA.quest_desc: [
-		"Your first iron ingot. Look closer at your tools."
-	]
-	quest.89E3FED37B09A7DA.quest_subtitle: "Opens: Gears & Metals"
-	quest.89E3FED37B09A7DA.title: "Iron"
-	quest.8B0E0F4508CB98E6.quest_desc: [
-		"Find a steady food source before you go far."
-	]
-	quest.8B0E0F4508CB98E6.title: "Something to Eat"
-	quest.8B5A6B7980D1D2B8.quest_desc: [
-		"Rotation into thrust."
-	]
-	quest.8B5A6B7980D1D2B8.title: "Propellers"
-	quest.8B960D393A5F7F6C.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
-	]
-	quest.8B960D393A5F7F6C.title: "Tyrian Steel"
-	quest.8DE13429C2DED363.quest_desc: [
-		"Store power for later."
-	]
-	quest.8DE13429C2DED363.title: "Accumulator"
-	quest.8F574400B7F12669.quest_desc: [
-		"Lapis is the key to research."
+	quest.4B80C8B15C89DA4E.title: "Proper Tools"
+	quest.4B939448DD719B85.quest_desc: [
+		"Research crafting gems with machines."
 		""
-		"Every recipe beyond vanilla has to be researched at the &eResearch Bench&r. Research costs &eXP&r plus a few sample items, and it's per player. One person can learn machines and supply the rest of the team."
+		"&7Unlocks: machine-made gems&r"
+	]
+	quest.4B939448DD719B85.title: "Industrialised Magic"
+	quest.4C3C3AFCFBBE3874.quest_desc: [
+		"Raiders sometimes attack in organised groups. Build a base and set your spawn with a bed."
+	]
+	quest.4C3C3AFCFBBE3874.title: "Finding Shelter"
+	quest.4C5E2ED0C2AA5D34.quest_desc: [
+		"Iron, copper and zinc are basic ores you will need for most of the game."
+	]
+	quest.4C5E2ED0C2AA5D34.title: "Common Ores"
+	quest.4C6493CDBC54B693.quest_desc: [
+		"To craft metal tools and armour, you'll need to cast molten metal. In the first age, you'll need a Melter to do that."
+	]
+	quest.4C6493CDBC54B693.title: "Basic Metallurgy"
+	quest.4E1A480D6D93D9C8.quest_desc: [
+		"Fill envelopes with hot air to lift your ship."
+	]
+	quest.4E1A480D6D93D9C8.title: "Envelopes"
+	quest.4E999A425ABCC30B.quest_desc: [
+		"Rods hold the fuel inside the reactor."
+	]
+	quest.4E999A425ABCC30B.title: "Reactor Rods"
+	quest.4FDCCE646309041B.quest_desc: [
+		"To make casts, put a item with the same shape on the casting table and either pour gold or right click with sand to make a mold. "
 		""
-		"When you research an age, its chapter in this book opens."
+		"Pour molten metal into casts to make ingots, plates and more."
 	]
-	quest.8F574400B7F12669.quest_subtitle: "Opens: March of Industry"
-	quest.8F574400B7F12669.title: "The Price of Knowledge"
-	quest.907F06D7468A6531.quest_desc: [
-		"Lost cargo, still floating."
-	]
-	quest.907F06D7468A6531.title: "Drifting Cargo"
-	quest.909F688C9015F0C6.quest_desc: [
-		"Polished rose quartz in an iron sheet."
-	]
-	quest.909F688C9015F0C6.title: "Electron Tubes"
-	quest.94BBFA5581DD8AEB.quest_desc: [
-		"Machines that break blocks for you."
-	]
-	quest.94BBFA5581DD8AEB.title: "Drills and Saws"
-	quest.9974DE548ABA45E5.quest_desc: [
-		"A multiblock that melts metal: a &eFoundry Controller&r in a brick wall, an air inside up to 7x7 and 8 tall over a floor made entirely of &eSolid Fuel Heaters&r, a brick ring around the heaters, walls of bricks and &eFoundry Drains&r, and a &eBrick Wall&r up every corner. Put items in through the controller. Hold &eW&r over the controller for a Ponder."
-		"Raw and crushed ore melt into &emore&r than an ingot: x1.2 in brick."
+	quest.4FDCCE646309041B.title: "Casting Equipment"
+	quest.50C3BE6F38A1B6FF.quest_desc: [
+		"Research the enchanting table."
 		""
-		"Blow a running Create fan into an &eAir Intake&r in the ring around the heaters for more heat, slower heat loss, x1.4 ore and &ealloying&r (brass, netherite and Silent Gear's alloys only come from here)."
-		"Later, &eFire Bricks&r and &eLava Heaters&r: hotter, x1.6, slower heat loss, and the diamond-tier metals. Melt sand into &eMolten Glass&r here, then pour 250 mB over &eFire Clay&r on a casting table for a &eFire Brick&r; four make a block."
+		"&7Unlocks: Research Focus, higher enchantment levels&r"
 	]
-	quest.9974DE548ABA45E5.title: "The Foundry"
-	quest.99B23FA3B8E06D0D.quest_desc: [
-		"This chapter guides you through the age once you've researched it."
+	quest.50C3BE6F38A1B6FF.title: "Mysticism: Enchanting"
+	quest.514E69678633A3D7.quest_desc: [
+		"Turns rotation into electricity."
+	]
+	quest.514E69678633A3D7.title: "Alternator"
+	quest.53CBAFDC42CDC6ED.quest_desc: [
+		"Research propellers that aim and balance themselves."
 		""
-		"&eResearch unlocks:&r copper fluid handling, brass, and the foundry."
+		"&7Unlocks: Smart Propeller, Gyroscopic Propeller Bearing&r"
+	]
+	quest.53CBAFDC42CDC6ED.title: "Advanced Propellers"
+	quest.53E2C4787D6FC050.quest_desc: [
+		"Apply an Andesite Mechanism to a stripped log."
+		"Every basic machine is built on one."
+	]
+	quest.53E2C4787D6FC050.title: "Andesite Machine Casing"
+	quest.5546A672A86D4F65.quest_desc: [
+		"Research building things that move as one."
 		""
-		"&7Until then these recipes stay hidden in JEI and can't be crafted. You can still use and trade the items if someone else makes them."
+		"&7Unlocks: Physics Assembler, Steering Wheel, Rope Winch, Rope Connector, Wheel Mount, Tire&r"
 	]
-	quest.99B23FA3B8E06D0D.quest_subtitle: "Learn this age at the Research Bench"
-	quest.99B23FA3B8E06D0D.title: "Alloy Age"
-	quest.9D2A3276DE5365BC.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
+	quest.5546A672A86D4F65.title: "Vessels"
+	quest.567EECF4E455189D.quest_desc: [
+		"Proximity voice chat is built in. Press V to open its settings."
 	]
-	quest.9D2A3276DE5365BC.title: "Gold"
-	quest.9DDE83C75F74BA65.quest_desc: [
-		"This chapter guides you through the age once you've researched it."
+	quest.567EECF4E455189D.title: "Voice Chat"
+	quest.56A8190E42CC95A7.quest_desc: [
+		"Wound copper that the magnets spin past."
+	]
+	quest.56A8190E42CC95A7.title: "Generator Coil"
+	quest.589A9F9026F32AE7.quest_desc: [
+		"Research blocks that float and lift ships."
 		""
-		"&eResearch unlocks:&r brass machines, mechanical crafters, deployers and arms, precision mechanisms, crushing wheels, steam engines and trains."
+		"&7Unlocks: Levitite, Pearlescent Levitite&r"
+	]
+	quest.589A9F9026F32AE7.title: "Levitite (WIP)"
+	quest.58CD86A42D9E4D43.quest_desc: [
+		"You're now able to make brass at a much better ratio!"
+	]
+	quest.58CD86A42D9E4D43.title: "Brass"
+	quest.59214133EAEBE9EF.quest_desc: [
+		"Turn power back into rotation, wherever you need it."
+	]
+	quest.59214133EAEBE9EF.title: "Motors"
+	quest.59448B7E262B27E1.quest_desc: [
+		"Other heat sources can warm a boiler too."
+	]
+	quest.59448B7E262B27E1.title: "Other Heaters"
+	quest.5ABF7C1642CA5E05.quest_desc: [
+		"Research Heat Components for parts that handle real heat."
+	]
+	quest.5ABF7C1642CA5E05.title: "Heat Components"
+	quest.5E2AD5DC7D6D271D.quest_desc: [
+		"Power from wind. Works anywhere, even in the sky."
+	]
+	quest.5E2AD5DC7D6D271D.title: "Windmill"
+	quest.5EBD213FB8A31B12.quest_desc: [
+		"Research heating the foundry with lava."
 		""
-		"&7Until then these recipes stay hidden in JEI and can't be crafted. You can still use and trade the items if someone else makes them."
+		"&7Unlocks: Lava Heater&r"
 	]
-	quest.9DDE83C75F74BA65.quest_subtitle: "Learn this age at the Research Bench"
-	quest.9DDE83C75F74BA65.title: "Brass Age"
-	quest.9E17EC2B80200F11.quest_desc: [
-		"Grind ores, flowers and gravel."
-	]
-	quest.9E17EC2B80200F11.title: "Millstone"
-	quest.9F6F46C2189FAF8B.quest_desc: [
-		"A block that wants to float."
-	]
-	quest.9F6F46C2189FAF8B.title: "Levitite"
-	quest.9F8FEF58EF2D6A89.quest_desc: [
-		"The next age needs blaze power. The Nether opens through a server-wide project."
-		"See &eInto the Unknown: The Nether&r."
-	]
-	quest.9F8FEF58EF2D6A89.title: "The Nether Is Calling"
-	quest.A0C4D919AA3197C5.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
-	]
-	quest.A0C4D919AA3197C5.title: "Copper"
-	quest.A1B72F262A31BCFA.quest_desc: [
-		"A Sigil of Socketing adds &bone extra socket&r to any piece of gear, at the smithing table. Each item can take only one."
+	quest.5EBD213FB8A31B12.title: "Lava Heater"
+	quest.5F45161C50B00B9D.title: "Navigation"
+	quest.5F9C9E4C15415B45.quest_desc: [
+		"Research moving items between machines."
 		""
-		"Sigils can't be crafted. They come from quests, raid Elites and Invaders, and from beating every wave of a night raid."
+		"&7Unlocks: Mechanical Arm&r"
 	]
-	quest.A1B72F262A31BCFA.title: "Sigil of Socketing"
-	quest.A51226797E7CF426.quest_desc: [
-		"A burner under an envelope. The simplest way up."
+	quest.5F9C9E4C15415B45.title: "Mechanical Arm"
+	quest.608E850B2C5027E4.quest_desc: [
+		"Research is written onto Blueprint Paper. Each research uses one sheet."
 	]
-	quest.A51226797E7CF426.title: "Hot Air"
-	quest.A7103F6D54C8870C.quest_desc: [
-		"Presses ingots into sheets."
+	quest.608E850B2C5027E4.title: "Blueprints"
+	quest.60A80210A10F2F77.quest_desc: [
+		"Needed for electric machines and research."
 	]
-	quest.A7103F6D54C8870C.title: "Mechanical Press"
-	quest.AC09C81595E8C819.quest_desc: [
-		"Reaching the End is the milestone for &5Pinnacle&r (with 60 hours of play)."
+	quest.60A80210A10F2F77.title: "Energy Mechanism"
+	quest.617081294127E2E4.quest_desc: [
+		"Welcome to Create: Empyrean Engines."
 	]
-	quest.AC09C81595E8C819.quest_subtitle: "Reach the End"
-	quest.AC09C81595E8C819.title: "Pinnacle"
-	quest.ACB3E347E1F626CF.quest_desc: [
-		"Box up items and send them by frog."
+	quest.617081294127E2E4.title: "Welcome!"
+	quest.617A9DE819FE4B0D.quest_desc: [
+		"Research the Mechanical Arm to move items between machines."
 	]
-	quest.ACB3E347E1F626CF.title: "Packages"
-	quest.AD88A160457BA96D.quest_desc: [
-		"Automated ore processing. The foundry was the first upgrade. This is the next."
+	quest.617A9DE819FE4B0D.title: "Mechanical Arm"
+	quest.61873E1B4BD281BB.quest_desc: [
+		"Upgrade a chest with iron plates for more space."
 	]
-	quest.AD88A160457BA96D.title: "Crushing Wheels"
-	quest.B00685259C307645.quest_desc: [
-		"Fill and empty items with liquids."
+	quest.61873E1B4BD281BB.title: "Iron Tier"
+	quest.61C4E7C26AF72A60.quest_desc: [
+		"Diamond plates for a big step up."
 	]
-	quest.B00685259C307645.title: "Spout and Drain"
-	quest.B6872F8D80B7F51F.quest_desc: [
-		"Power back into rotation, wherever you need it."
-	]
-	quest.B6872F8D80B7F51F.title: "Electric Motor"
-	quest.B7743506000A68FD.quest_desc: [
-		"There's no enchanted 'affix' loot here: Apotheosis gives &dgems&r only."
+	quest.61C4E7C26AF72A60.title: "Diamond Tier"
+	quest.61FEBD44C7CCC68D.quest_desc: [
+		"Machines need Stress Units (SU) to run. Generators make SU; machines use it."
 		""
-		"Monsters drop them now and then. Raid &6Elites&r always drop one, and &5Invaders&r several."
+		"Water wheels and windmills give diminishing returns when too many are placed together, so it's worth mixing them for maximum SU."
+	]
+	quest.61FEBD44C7CCC68D.title: "Stress"
+	quest.6277106D101E6663.quest_desc: [
+		"Research the Accumulator to store power for later."
+	]
+	quest.6277106D101E6663.title: "Accumulators"
+	quest.62843A1AE3E16CDB.quest_desc: [
+		"Mixed with copper to make brass."
+	]
+	quest.62843A1AE3E16CDB.title: "Zinc"
+	quest.62C3E3177AAB48D1.quest_desc: [
+		"Research rotation and your first automation."
 		""
-		"Put a gem in a socket at the smithing table (gear in the middle, gem on the right). A &bSigil of Withdrawal&r takes gems back out."
+		"&7Unlocks: Andesite Alloy, Andesite Mechanism, Andesite Machine Casing, shafts, cogs, gearboxes, belts, depots, funnels, chutes, Water Wheel, Windmill Bearing, Mechanical Press, Mixer, Encased Fan, Millstone, Drill, Saw, Deployer, bearings, pistons, gantries, Rope Pulley, metal dusts (crude alloying), sequenced assembly&r"
 	]
-	quest.B7743506000A68FD.title: "Your First Gem"
-	quest.BAF4C2C8B1FCA99A.quest_desc: [
-		"This chapter guides you through the age once you've researched it."
+	quest.62C3E3177AAB48D1.quest_subtitle: "Rotation and simple machines"
+	quest.62C3E3177AAB48D1.title: "Andesite Age"
+	quest.62F07309AFA13364.quest_desc: [
+		"Research smarter brass machines."
 		""
-		"&eResearch unlocks:&r the Melee Elemental research focus (Fire Aspect, and Smite's lightning) when you bind books at an enchanting table. Exotic material chains come in a later update."
+		"&7Unlocks: Brass Mechanism, Brass Casing, Electron Tube, brass funnels and tunnels, smart chutes and pipes, gearshifts, Rotation Speed Controller, trains&r"
+	]
+	quest.62F07309AFA13364.quest_subtitle: "Smarter machines"
+	quest.62F07309AFA13364.title: "Brass Age"
+	quest.639FB5D4B67904B5.quest_desc: [
+		"Pipes, fluid parts and wire."
+	]
+	quest.639FB5D4B67904B5.title: "Copper"
+	quest.639FC799265EF4CA.quest_desc: [
+		"Research building a nuclear reactor."
 		""
-		"&7Enchanting itself is open from the start: the quests below walk through it."
+		"&7Unlocks: Reactor Casing, Reactor Glass, Reactor Rod, Reactor Fuel Acceptor, Reactor Heat Vent&r"
 	]
-	quest.BAF4C2C8B1FCA99A.quest_subtitle: "Learn this age at the Research Bench"
-	quest.BAF4C2C8B1FCA99A.title: "Exotic Age"
-	quest.BD28D265D7D81A23.quest_desc: [
-		"&6Silent Gear&r tools, weapons and armour gain &eXP&r as you use them: tools by mining (ores give more), weapons by hitting monsters, armour by taking hits from mobs."
+	quest.639FC799265EF4CA.title: "Nuclear Reactors (WIP)"
+	quest.64514C58A68BD178.quest_desc: [
+		"The largest storage, and it won't burn."
+	]
+	quest.64514C58A68BD178.title: "Netherite Tier"
+	quest.648552E550372316.quest_desc: [
+		"Some mechanisms and parts can only be crafted by machines, with items deployed in a specific order."
+	]
+	quest.648552E550372316.title: "Production Lines"
+	quest.653060F8B2E30B87.quest_desc: [
+		"Each player gets their own loot from a chest, so nobody misses out."
+	]
+	quest.653060F8B2E30B87.title: "Loot for Everyone"
+	quest.6588C580C3024C69.quest_desc: [
+		"Huge veins of ore lie deep underground. A Vein Finder shows where."
+	]
+	quest.6588C580C3024C69.title: "Ore Veins"
+	quest.65BB0253FD1E4937.quest_desc: [
+		"Research faster, stronger drills."
 		""
-		"Every level gives &a+5% to all stats&r. Levels &b3, 6 and 9&r each add a &bgem socket&r."
+		"&7Unlocks: Diamond Drill, Netherite Drill&r"
+	]
+	quest.65BB0253FD1E4937.title: "Harder Drills"
+	quest.65D53B3B03BA4D86.quest_desc: [
+		"Research steam power from boilers."
 		""
-		"The top level depends on your world tier: 3 in Haven, 5 Frontier, 7 Ascent, 9 Summit, 10 Pinnacle. XP keeps counting at the cap."
+		"&7Unlocks: Steam Engine&r"
+	]
+	quest.65D53B3B03BA4D86.title: "Steam Power"
+	quest.662206E1EF945115.quest_desc: [
+		"Hotter than solid fuel, and never needs restocking."
+	]
+	quest.662206E1EF945115.title: "Lava Heaters"
+	quest.6671F841CADFB729.quest_desc: [
+		"Rubber is a alternative to dried kelp in crafting, and is also needed for advanced components, they can be renewbaly farmed or automated from ruber trees which spawn in all biomes."
+	]
+	quest.6671F841CADFB729.title: "Rubber"
+	quest.6685A062C307608A.quest_desc: [
+		"Drills a vein forever, as long as it has power and a drill head."
+	]
+	quest.6685A062C307608A.title: "Drilling Machine"
+	quest.6865CE04CFAF151F.quest_desc: [
+		"Cuts wood for the Andesite Mechanism."
+	]
+	quest.6865CE04CFAF151F.title: "Saws"
+	quest.689562B73BFAEDE9.quest_desc: [
+		"Research Basic Propulsion. A propeller bearing turns rotation into thrust."
+	]
+	quest.689562B73BFAEDE9.title: "Propellers"
+	quest.68AD8C3D37BA15E0.quest_desc: [
+		"There's an incentive to keep your beginner tools in this pack! Every tool levels up, improving its base stats, and has interchangeable parts."
+	]
+	quest.68AD8C3D37BA15E0.title: "Tools and You"
+	quest.69A0405431F3BFBD.quest_desc: [
+		"Research drilling a vein for good."
 		""
-		"The Salvager won't take apart gear with levels or gems."
+		"&7Unlocks: Drilling Machine, Iron Drill, Fluid Well Extractor&r"
 	]
-	quest.BD28D265D7D81A23.title: "Gear That Grows"
-	quest.C498BC94A5589DF8.quest_desc: [
-		"Moor your ship at a dock."
+	quest.69A0405431F3BFBD.title: "Drilling Machine"
+	quest.6A23DED757A97E73.quest_desc: [
+		"Enchanting, gems and reforging. Each step is learned at the Research Table."
 	]
-	quest.C498BC94A5589DF8.title: "Docking"
-	quest.CCD45BF31A4763F2.quest_desc: [
-		"Every machine costs stress units (SU). Goggles show how much your network can handle."
+	quest.6A23DED757A97E73.title: "Mysticism"
+	quest.6B7A803E1A78E564.quest_desc: [
+		"Crimson iron, a tough metal for better tools."
 	]
-	quest.CCD45BF31A4763F2.title: "Stress"
-	quest.CDDC586BD5311E42.quest_desc: [
-		"A grey stone with a future. Andesite plus iron makes andesite alloy, the backbone of Create. You'll need to research it first."
+	quest.6B7A803E1A78E564.title: "Not Quite Iron, Not Quite Crimson"
+	quest.6BAD394034393EDD.quest_desc: [
+		"Unlock the gate and step through."
 	]
-	quest.CDDC586BD5311E42.quest_subtitle: "The start of every machine"
-	quest.CDDC586BD5311E42.title: "Andesite"
-	quest.CF7EF539889F3C85.quest_desc: [
-		"Every &c5th night&r raiders come for the Overworld: a &cNight Raid&r. You get a warning at dusk the evening before, and on the night &cbeds don't work&r."
+	quest.6BAD394034393EDD.title: "The End?"
+	quest.6C90680E545B4546.quest_desc: [
+		"Check what a vein holds before you build on it."
+	]
+	quest.6C90680E545B4546.title: "Sample Drill"
+	quest.6D210ADC48851C08.title: "Brass Mechanism"
+	quest.6D50C4A883AA39C9.quest_desc: [
+		"Gems drop from tougher enemies once your world tier rises."
+	]
+	quest.6D50C4A883AA39C9.title: "Gems"
+	quest.702C66D4DE84BF23.quest_desc: [
+		"A hand that uses"
+	]
+	quest.702C66D4DE84BF23.title: "Deployer"
+	quest.704EB8EF8E2BBB3E.quest_desc: [
+		"Copper and zinc. Crude from dust, better from the foundry."
+	]
+	quest.704EB8EF8E2BBB3E.title: "Brass"
+	quest.71C153222AF81C4B.quest_desc: [
+		"Research refining thorium into fuel."
 		""
-		"From nightfall, waves of raiders spawn &e30-40 blocks&r from every player who is on the ground. They come for you, and if they can't reach you they &cbreak in&r: about 30 seconds per block."
+		"&7Unlocks: Thorium, Nuclear Fuel&r"
+	]
+	quest.71C153222AF81C4B.title: "Thorium (WIP)"
+	quest.720221F9FDCCF75C.quest_desc: [
+		"Research Fluid Handling to move liquids around."
+	]
+	quest.720221F9FDCCF75C.title: "Fluid Handling"
+	quest.722DA59605CE936D.quest_desc: [
+		"Tools are built from a head, a rod and other parts. Better materials make better tools."
+	]
+	quest.722DA59605CE936D.title: "Advanced Tools"
+	quest.724FA840C63F74A9.quest_desc: [
+		"There is more than one way to play."
 		""
-		"They can only break plain Minecraft blocks. &aChests, furnaces, beds and every block from Create, Create: New Age, the foundry or any other mod are safe&r, and so is obsidian."
+		"Like to roam? Build a mobile base and take your whole factory with you."
 		""
-		"Players &bon an airship or flying&r get no waves. Players close together share one siege."
+		"Rather stay put? Build railways, pipelines and logistics that bring resources to you."
+	]
+	quest.724FA840C63F74A9.title: "Play It Your Way"
+	quest.74DA593F38F448C5.quest_desc: [
+		"A full melting setup needs a Melter, a Solid Fuel Heater, a Foundry Tap and a Casting Table."
+	]
+	quest.74DA593F38F448C5.title: "Melter"
+	quest.758ECC98A01B013B.quest_desc: [
+		"Needed to research the Age of Metallurgy."
+	]
+	quest.758ECC98A01B013B.title: "Low Heat Mechanism"
+	quest.770B89D2BE049779.quest_desc: [
+		"Your first alloy! This is worth automating as soon as possible."
+		"You'll unlock more efficient crafting methods as you progress."
+	]
+	quest.770B89D2BE049779.title: "Andesite Alloy"
+	quest.7742CB8A327A173A.quest_desc: [
+		"Research pumping fluid straight out of lakes."
 		""
-		"&7/silentraids status&r shows when the next one is."
+		"&7Unlocks: Hose Pulley&r"
 	]
-	quest.CF7EF539889F3C85.quest_subtitle: "Read me"
-	quest.CF7EF539889F3C85.title: "The Night Raid"
-	quest.D11F451A37DE5F06.quest_desc: [
-		"Villages float high above the build limit. Land, trade, and see what they sell."
+	quest.7742CB8A327A173A.title: "Hose Pulley"
+	quest.77966FC910315822.quest_desc: [
+		"The part behind almost every early machine."
 	]
-	quest.D11F451A37DE5F06.title: "Sky Village"
-	quest.D1D85BFBAF44A09D.quest_desc: [
-		"Your first sequenced assembly line: deploy, press, repeat."
+	quest.77966FC910315822.title: "Andesite Mechanism"
+	quest.785987D7B0BFCBD3.quest_desc: [
+		"Take heat out of the reactor before it melts down."
 	]
-	quest.D1D85BFBAF44A09D.title: "Precision Mechanism"
-	quest.D258FA6E0B350AD5.quest_desc: [
-		"Turns a build into a moving physics object."
-	]
-	quest.D258FA6E0B350AD5.title: "Physics Assembler"
-	quest.D46561196732649E.quest_desc: [
-		"&c-&r No building or breaking at or above &bY 250&r."
-		"&c-&r The Nether is &b1:1&r with the Overworld. It's a destination, not a shortcut."
-		"&c-&r No elytra and no teleporting."
-		"&c-&r Mob farms don't work. XP comes from exploring."
-		"&c-&r XP is &eknowledge&r: you spend it to research new recipes."
-	]
-	quest.D46561196732649E.title: "Server Rules"
-	quest.D6BFAAAE8DC45F87.quest_desc: [
-		"The ground is yours to build on. The sky is not."
+	quest.785987D7B0BFCBD3.title: "Heat Vents"
+	quest.7864D521B767055B.quest_desc: [
+		"Research bigger water wheels."
 		""
-		"Everything valuable floats above &bY 250&r, where nobody can place or break blocks. To reach it you'll need to build something that flies."
+		"&7Unlocks: Large Water Wheel&r"
+	]
+	quest.7864D521B767055B.title: "Large Water Wheel"
+	quest.788BB18F3C0ED54E.quest_desc: [
+		"Link nearby storage into one place to search and insert."
+	]
+	quest.788BB18F3C0ED54E.title: "Storage Controller"
+	quest.78DDEE12568A6CA8.quest_desc: [
+		"Brass funnels and tunnels filter and split items."
+	]
+	quest.78DDEE12568A6CA8.title: "Smart Logistics"
+	quest.79E9D249FCEF1EF5.quest_desc: [
+		"Fills items with fluid, or pours fluid onto parts on a belt."
+	]
+	quest.79E9D249FCEF1EF5.title: "Spout"
+	quest.79F17970A96B1755.quest_desc: [
+		"Research Blaze Burners, then catch a blaze to heat your boiler."
+	]
+	quest.79F17970A96B1755.title: "Blaze Burners"
+	quest.7A0433782DF2E2A8.quest_desc: [
+		"Faster drill heads that last longer."
+	]
+	quest.7A0433782DF2E2A8.title: "Harder Drills"
+	quest.7A2A0421A4AC63B6.quest_desc: [
+		"Salvage gear you don't need for gem materials."
+	]
+	quest.7A2A0421A4AC63B6.title: "Gemsmithing Tools"
+	quest.7BB91958ACFEBC96.quest_desc: [
+		"Gun designs are only found as blueprints in chests out in the world."
+	]
+	quest.7BB91958ACFEBC96.title: "Gun Blueprints"
+	quest.7D9FA7F98862D08B.quest_desc: [
+		"Research charging items without wires."
 		""
-		"Start like any vanilla world. This book is your guide: it opens new chapters as you find things and learn new ages."
+		"&7Unlocks: Tesla Coil&r"
 	]
-	quest.D6BFAAAE8DC45F87.quest_subtitle: "Read me first"
-	quest.D6BFAAAE8DC45F87.title: "Welcome to Empyrean Engines"
-	quest.D74E43DBFCECFBCF.quest_desc: [
-		"Carry power between buildings."
+	quest.7D9FA7F98862D08B.title: "Tesla Coil (WIP)"
+	quest.7E09AF086457915A.quest_desc: [
+		"Research the Age of Metallurgy."
 	]
-	quest.D74E43DBFCECFBCF.title: "Wiring"
-	quest.DDBC83D1289E3DB3.quest_desc: [
-		"Shelve the researched focus in a chiseled bookshelf two blocks from the table, with a clear block between."
+	quest.7E09AF086457915A.title: "Age of Metallurgy"
+	quest.7E0D6CCF6D85AA7A.quest_desc: [
+		"Research simple propellers, sails and balloons."
 		""
-		"Now put a tool, weapon or armour piece in the table: the buttons list what the shelved foci know. Pick exactly the enchantments you want. Books are never used up."
+		"&7Unlocks: Propeller Bearing, Wooden Propeller, Andesite Propeller, Hot Air Burner, Hot Air Envelopes, Sails&r"
 	]
-	quest.DDBC83D1289E3DB3.title: "Chosen Enchantment"
-	quest.E17A9DE819FE4B0D.quest_desc: [
-		"Picks up and places items between machines."
+	quest.7E0D6CCF6D85AA7A.title: "Basic Propulsion"
+	quest.7E16B7A96474990C.quest_desc: [
+		"Add a socket to gear, then set a gem into it."
 	]
-	quest.E17A9DE819FE4B0D.title: "Mechanical Arm"
-	quest.E3A677EAB095C8E7.quest_desc: [
-		"More power, no river needed."
+	quest.7E16B7A96474990C.title: "Socketing"
+	quest.7F00B421098D6808.quest_desc: [
+		"Limited barrels hold lots of a few items."
 	]
-	quest.E3A677EAB095C8E7.title: "Windmill"
-	quest.E702A41C8850A300.quest_desc: [
-		"Paint your gear any colour you like."
-	]
-	quest.E702A41C8850A300.title: "A Splash of Colour"
-	quest.EBE2E9D7B112391A.quest_desc: [
-		"Blueprints and templates shape the parts. Craft a blueprint for the part you want, then craft it with your material."
-	]
-	quest.EBE2E9D7B112391A.title: "Blueprints"
-	quest.ECC25586EC50AADA.quest_desc: [
-		"Every tool and piece of armour here is built from &eparts&r: a head, a rod, sometimes a binding or grip."
-		"Each part's material decides the stats. Hover a tool and hold Shift to see them."
+	quest.7F00B421098D6808.title: "Drawers"
+	quest.7F0BBF451D7E0E5C.quest_desc: [
+		"Research vehicles that walk on legs."
 		""
-		"Better materials come from exploring. You won't know which metal is best until you find it."
+		"&7Unlocks: Walker Core, Pilot Controls, Leg Hinge, Leg Swivel, Leg Foot, Positioner, Articulation Unit, Stabilization Module&r"
 	]
-	quest.ECC25586EC50AADA.title: "Look Closer at Your Pickaxe"
-	quest.EEA9A940BEB15687.quest_desc: [
-		"Take your ship above &bY 250&r and bring it back in one piece."
+	quest.7F0BBF451D7E0E5C.title: "Walkers"
+	quest.7FBAC6E6949AA702.quest_desc: [
+		"Research Thorium. The ore is found deep underground."
 	]
-	quest.EEA9A940BEB15687.title: "First Flight"
-	quest.EF3A8F11B527ABAD.quest_desc: [
-		"Blow through fire to smelt, through water to wash."
-	]
-	quest.EF3A8F11B527ABAD.title: "Encased Fan"
-	quest.F0E6D2A6339B8D62.quest_desc: [
-		"Each metal gets its own entry here once you hold it. Rumours so far:"
-		"&7-&r Something red runs in the walls of the Nether."
-		"&7-&r Blue veins are said to glitter in the End."
-		"&7-&r Black crystals hide deep below the stone."
-		"&7-&r Some of the best metals aren't mined at all. They're alloyed in the foundry."
-		""
-		"The &eFoundry&r (Alloy Age) casts parts and doubles your ore."
-	]
-	quest.F0E6D2A6339B8D62.quest_subtitle: "Hints for hidden entries"
-	quest.F0E6D2A6339B8D62.title: "Field Notes: Metals"
-	quest.F17E7E05A160CC66.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
-	]
-	quest.F17E7E05A160CC66.title: "Crimson Steel"
-	quest.F20B642B11B151E9.quest_desc: [
-		"Move items between machines."
-	]
-	quest.F20B642B11B151E9.title: "Belts"
-	quest.F23D3779B9A7EA81.quest_desc: [
-		"Grind spare gems into &dgem dust&r at the Salvaging Table, then use the Gem Cutting Table to raise a gem's purity."
-	]
-	quest.F23D3779B9A7EA81.title: "Gem Cutting"
-	quest.F52B627E99FFF93E.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
-	]
-	quest.F52B627E99FFF93E.title: "Bort"
-	quest.F90E583FB003DD52.quest_desc: [
-		"A new material for your gear. Check its stats with Shift."
-	]
-	quest.F90E583FB003DD52.title: "Diamond"
-	quest.FA5E2AA3C9E46332.quest_desc: [
-		"A hand that uses items for you."
-	]
-	quest.FA5E2AA3C9E46332.title: "Deployers"
+	quest.7FBAC6E6949AA702.title: "Thorium"
 }

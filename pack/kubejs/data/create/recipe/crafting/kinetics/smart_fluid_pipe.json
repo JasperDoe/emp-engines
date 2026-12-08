@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:plates/brass"
+    },
+    "P": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "create:fluid_pipe"
+    },
+    "M": {
+      "tag": "emp_engines:airtight_mechanisms"
+    }
+  },
+  "pattern": [
+    " I",
+    "MS",
+    " P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:smart_fluid_pipe"
+  }
+}

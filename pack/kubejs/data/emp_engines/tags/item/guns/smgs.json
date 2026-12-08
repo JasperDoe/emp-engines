@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "pointblank:mp5",
+      "required": false
+    },
+    {
+      "id": "pointblank:mp7",
+      "required": false
+    },
+    {
+      "id": "pointblank:ump45",
+      "required": false
+    },
+    {
+      "id": "pointblank:vector",
+      "required": false
+    },
+    {
+      "id": "pointblank:p90",
+      "required": false
+    },
+    {
+      "id": "pointblank:tmp",
+      "required": false
+    },
+    {
+      "id": "pointblank:ro635",
+      "required": false
+    },
+    {
+      "id": "pointblank:m950",
+      "required": false
+    }
+  ]
+}

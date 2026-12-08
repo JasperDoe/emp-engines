@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Generates the research stage locks (Chapters) from the seeds in tools/questgen/stages.json (edited with
-the research editor, tools/researchedit), then locks everything crafted from a locked item as well.
+Generates the research stage locks (Chapters): one per research node from the "unlocks" lists in the research
+chapter of tools/questgen/book.json (edited in the quest editor), plus the hand-made stages in
+tools/questgen/stages.json (obsidian key, End access; a stage with "off": true there is written empty), then locks everything crafted only from locked items as well.
+/expresearch unlock all lifts every research lock in game, /expresearch lock all puts them back.
 
     python tools/questgen/build_stages.py <mods folder> [<mods folder> ...]
 
@@ -189,13 +191,61 @@ def outputs(r):
     return res
 
 # --------------------------------------------------------------------------
-def build(folders, data=None, stages_path=STAGES_JSON, quiet=False):
-    """Writes the stage files. Returns a summary per stage for the research editor."""
-    ORDER, STAGES = load_stages(stages_path)
+BOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "book.json")
+
+
+def research_seeds(book_path=BOOK):
+    """One lock stage per research node with an "unlocks" list in the research chapter of book.json:
+    {"lock_<key>": {"kind": "lock", "items": [...], "tags": [...], "mods": [...], "except": [...], "title": ...,
+    "depth": ...}}. An "unlocks" entry is an item id, "#<item tag>" or "@<mod id>" (every item of that mod not already
+    locked by an earlier research). A research never locks its own cost items, so they stay visible. Depth is how many research steps
+    lie before the node (its longest chain of parents), so deeper research ranks later."""
+    if not os.path.exists(book_path):
+        return {}
+    with open(book_path, encoding="utf-8") as f:
+        book = json.load(f)
+    ch = next((c for c in book["chapters"] if c.get("research")), None)
+    if not ch:
+        return {}
+    quests = {q["key"]: q for q in ch["quests"]}
+    depth = {}
+    def d(k, seen=()):
+        if k not in depth:
+            ps = [p for p in quests[k].get("dependencies", []) if p in quests and p not in seen]
+            depth[k] = 1 + max((d(p, seen + (k,)) for p in ps), default=0)
+        return depth[k]
+    out = {}
+    for k, q in quests.items():
+        if q.get("unlocks"):
+            u = q["unlocks"]
+            costs = [t["item"] for t in q.get("tasks", []) if t.get("type") == "item" and isinstance(t.get("item"), str)]
+            out["lock_" + k] = {"kind": "lock", "title": q["title"], "depth": d(k),
+                                "items": [i for i in u if i[0] not in "#@"],
+                                "tags": [i[1:] for i in u if i.startswith("#")],
+                                "mods": [i[1:] for i in u if i.startswith("@")],
+                                "except": costs}
+    return out
+
+
+def build(folders, data=None, stages_path=STAGES_JSON, quiet=False, book_path=BOOK):
+    """Writes the stage files. Returns a summary per stage for the research editor.
+
+    Lock stages come from two places: one per research node with an "unlocks" list (book.json, research chapter),
+    and the hand-made ones in stages.json (the obsidian key, End access). An item crafted only from locked items
+    is locked too, to the furthest-along stage among its ingredients (research depth first, hand-made stages after
+    all research). Each item goes in exactly one stage file."""
+    order0, extra = load_stages(stages_path)
     with open(stages_path, encoding="utf-8") as f:
-        gates_off = bool(json.load(f).get("gates_off"))
-    ORDER = [n for n in ORDER if STAGES[n].get("kind", "lock") == "lock"]
-    RANK = {s: i + 1 for i, s in enumerate(ORDER)}
+        cfg = json.load(f)
+    gates_off = bool(cfg.get("gates_off"))
+    retired = cfg.get("retired", [])
+    research = research_seeds(book_path)
+    STAGES = {**research, **extra}
+    ORDER = [n for n in STAGES if STAGES[n].get("kind", "lock") == "lock" and not STAGES[n].get("off")]
+    maxd = max([s["depth"] for s in research.values()] or [0])
+    KEY = {n: ((STAGES[n]["depth"], n) if "depth" in STAGES[n]
+               else (maxd + 1 + (order0.index(n) if n in order0 else len(order0)), n)) for n in ORDER}
+    ORDER.sort(key=KEY.get)
     if data is None:
         data = scan(folders)
     mods, items = data["mods"], data["items"]
@@ -236,82 +286,87 @@ def build(folders, data=None, stages_path=STAGES_JSON, quiet=False):
         return out
 
     # items each stage must never lock (stops the spread there)
-    excepted = {RANK[st]: set(STAGES[st].get("except", [])) for st in ORDER}
+    excepted = {st: set(STAGES[st].get("except", [])) for st in ORDER}
 
     # seeds: listed materials, modded members of listed tags, every item of listed mods
     seed, tagged = {}, defaultdict(list)
+    for st in ORDER:   # listed items first, so a listed item always stays with the research that lists it
+        for i in STAGES[st].get("items", []):
+            seed.setdefault(i, st)
     for st in ORDER:
         s = STAGES[st]
-        for i in s.get("items", []):
-            seed.setdefault(i, st)
         for t in s.get("tags", []):
             for i in sorted(tag_members(t.lstrip("#"))):
-                if not i.startswith("minecraft:") and i not in excepted[RANK[st]] and i not in seed:
+                if not i.startswith("minecraft:") and i not in excepted[st] and i not in seed:
+                    seed[i] = st
+                    tagged[st].append(i)
+        for ns in s.get("mods", []):   # research "@mod": listed item by item, so each item keeps a single stage
+            for i in sorted(items):
+                if i.startswith(ns + ":") and i not in excepted[st] and i not in seed:
                     seed[i] = st
                     tagged[st].append(i)
         for ns in s.get("namespaces", []):
             for i in items:
-                if i.startswith(ns + ":") and i not in excepted[RANK[st]]:
+                if i.startswith(ns + ":") and i not in excepted[st]:
                     seed.setdefault(i, st)
-    rank = {i: RANK[st] for i, st in seed.items()}
+    lock = dict(seed)   # item -> the stage it's locked to
 
-    def item_rank(i):
-        if i.startswith("minecraft:"):
-            return 0
-        return rank.get(i, 0)
+    def earliest(stages):
+        """None (free) if any is free, else the least far-along stage."""
+        best = None
+        for st in stages:
+            if st is None:
+                return None
+            if best is None or KEY[st] < KEY[best]:
+                best = st
+        return best
 
-    tag_cache = {}
-    def tag_rank(t, seen=()):
+    def item_stage(i):
+        return None if i.startswith("minecraft:") else lock.get(i)
+
+    def tag_stage(t, seen=()):
         members = tags.get(t)
         if not members:
-            return 0
-        best = None
-        for m in members:
-            if m.startswith("#"):
-                r = 0 if m[1:] in seen else tag_rank(m[1:], seen + (t,))
-            else:
-                r = item_rank(m)
-            best = r if best is None else min(best, r)
-            if best == 0:
-                break
-        return best or 0
+            return None
+        return earliest((None if m[1:] in seen else tag_stage(m[1:], seen + (t,))) if m.startswith("#")
+                        else item_stage(m) for m in members)
 
-    def slot_rank(s):
-        best = None
-        for a in s:
-            if a is None:
-                r = 0
-            elif a[0] == "i":
-                r = item_rank(a[1])
-            else:
-                r = tag_rank(a[1])
-            best = r if best is None else min(best, r)
-            if best == 0:
-                break
-        return best or 0
+    def slot_stage(s):
+        return earliest(None if a is None else item_stage(a[1]) if a[0] == "i" else tag_stage(a[1]) for a in s)
 
-    changed = True
-    rounds = 0
+    def recipe_stage(sl):
+        """The furthest-along stage any slot needs (None if every slot is free)."""
+        worst = None
+        for s in sl:
+            st = slot_stage(s)
+            if st is not None and (worst is None or KEY[st] > KEY[worst]):
+                worst = st
+        return worst
+
+    changed, rounds = True, 0
     while changed and rounds < 50:
         changed, rounds = False, rounds + 1
         for out, rs in recipes.items():
             if out in seed or out.startswith("minecraft:"):
                 continue
-            r = min(max([slot_rank(s) for s in sl] or [0]) for sl in rs)
-            if r and out in excepted.get(r, ()):
+            st = earliest(recipe_stage(sl) for sl in rs)   # the cheapest way to make it decides
+            if st is None or out in excepted.get(st, ()):
                 continue
-            if r > rank.get(out, 0):
-                rank[out] = r
+            if out not in lock or KEY[st] > KEY[lock[out]]:
+                lock[out] = st
                 changed = True
 
     derived = defaultdict(list)
-    for i, r in rank.items():
-        if r and i not in seed:
-            derived[ORDER[r - 1]].append(i)
+    for i, st in lock.items():
+        if i not in seed:
+            derived[st].append(i)
 
     os.makedirs(SDIR, exist_ok=True)
+    # this writes the research locks (lock_*), the stages.json stages and removes retired ones; other stage files
+    # (the gun classes from tools/guns/build_guns.py) are left alone
     for f in os.listdir(SDIR):
-        if f.endswith(".json"):
+        name = f[:-5]
+        if f.endswith(".json") and ((name.startswith("lock_") and name not in STAGES) or name in retired):
             os.remove(os.path.join(SDIR, f))
     report = [f"Scanned {len(data['recipes'])} recipes, {len(items)} items, {len(tags)} item tags", ""]
     if gates_off:
@@ -326,17 +381,18 @@ def build(folders, data=None, stages_path=STAGES_JSON, quiet=False):
         else:
             ns = s.get("namespaces", [])
             listed = list(s.get("items", [])) + tagged.get(name, [])
-            extra = sorted(i for i in derived.get(name, []) if i.split(":")[0] not in ns)
-            out = {"restrictions": dict(LOCK), "items": listed + extra}
+            extra_items = sorted(i for i in derived.get(name, []) if i.split(":")[0] not in ns)
+            out = {"restrictions": dict(LOCK), "items": listed + extra_items}
             if ns:
                 out["namespaces"] = ns
-            report.append(f"== {name}: {len(listed)} listed + {len(extra)} crafted from them"
+            title = s.get("title", name)
+            report.append(f"== {title} ({name}): {len(listed)} listed + {len(extra_items)} crafted from them"
                           + (f", whole mods: {', '.join(ns)}" if ns else ""))
-            report += [f"  {i}" for i in extra]
+            report += [f"  {i}" for i in extra_items]
             report.append("")
-            summary["stages"][name] = {"kind": "lock", "listed": listed, "derived": extra, "namespaces": ns,
+            summary["stages"][name] = {"kind": "lock", "listed": listed, "derived": extra_items, "namespaces": ns,
                                        "mod_items": sorted(i for i in items if i.split(":")[0] in ns)}
-        if gates_off:
+        if gates_off or s.get("off"):   # "off": true on a stages.json stage keeps its file empty
             out = ({"restrictions": {"preventTravel": True}, "dimensions": []} if "dimensions" in out
                    else {"restrictions": dict(LOCK), "items": [], "namespaces": []})
         with open(os.path.join(SDIR, name + ".json"), "w", encoding="utf-8", newline="\n") as f:

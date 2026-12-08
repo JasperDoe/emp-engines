@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Superheating",
+  "description": "Research running blazes extra hot.",
+  "icon": "create:blaze_cake",
+  "x": 7,
+  "y": 7,
+  "parents": [
+    "emp_engines:research_blaze_burners"
+  ],
+  "xp": 26,
+  "samples": [
+    {
+      "item": "create:blaze_burner",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 24,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_superheated"
+  ],
+  "locks": [
+    "emp_engines:lock_research_superheated"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "create_new_age:thorium",
+    "create_new_age:nuclear_fuel",
+    "create_new_age:radioactive_thorium"
+  ]
+}

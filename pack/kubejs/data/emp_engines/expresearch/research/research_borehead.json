@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Mining Vehicles",
+  "description": "Research vehicles that tunnel through rock.",
+  "icon": "offroad:borehead_bearing",
+  "x": 6,
+  "y": 6,
+  "parents": [
+    "emp_engines:research_crushing_wheels"
+  ],
+  "xp": 26,
+  "samples": [
+    {
+      "item": "create:mechanical_drill",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 32,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_borehead"
+  ],
+  "locks": [
+    "emp_engines:lock_research_borehead"
+  ]
+}

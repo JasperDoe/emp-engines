@@ -7,6 +7,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -38,8 +39,10 @@ public final class ModRegistry {
             () -> new ResearchTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD)));
     public static final DeferredItem<BlockItem> RESEARCH_TABLE_ITEM = ITEMS.registerSimpleBlockItem(RESEARCH_TABLE);
 
-    /** Blank blueprint: the input of every research. */
-    public static final DeferredItem<Item> BLUEPRINT = ITEMS.registerSimpleItem("blueprint", new Item.Properties());
+    /** What goes in the Research Table's input slot (one is used per research): item tag expresearch:research_blueprints,
+     *  filled by the pack (Silent Gear's Blueprint Paper). */
+    public static final TagKey<Item> RESEARCH_BLUEPRINTS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(ExpResearch.MODID, "research_blueprints"));
     public static final DeferredItem<ResearchedBlueprintItem> RESEARCHED_BLUEPRINT = ITEMS.register("researched_blueprint",
             () -> new ResearchedBlueprintItem(new Item.Properties().stacksTo(16)));
 
@@ -51,7 +54,6 @@ public final class ModRegistry {
             .icon(() -> new ItemStack(RESEARCH_TABLE_ITEM.get()))
             .displayItems((params, out) -> {
                 out.accept(RESEARCH_TABLE_ITEM.get());
-                out.accept(BLUEPRINT.get());
             })
             .build());
 

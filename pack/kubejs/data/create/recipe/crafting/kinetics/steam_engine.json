@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "c:plates/gold"
+    },
+    "M": {
+      "tag": "emp_engines:low_heat_mechanisms"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    }
+  },
+  "pattern": [
+    "P",
+    "M",
+    "C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:steam_engine"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "emp_engines:auto_cluttered_kitchen_set_x_counter_inner_corner",
+  "name": "Inner Counter",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:kitchen_set_brown_counter_inner_corner",
+    "cluttered:kitchen_set_pink_counter_inner_corner",
+    "cluttered:kitchen_set_purple_counter_inner_corner",
+    "cluttered:kitchen_set_white_counter_inner_corner",
+    "cluttered:kitchen_set_yellow_counter_inner_corner"
+  ]
+}

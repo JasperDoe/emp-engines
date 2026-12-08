@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_windows",
+  "name": "Locometal Windows",
+  "type": "remi:group",
+  "regexes": [
+    "railways:.*locometal.*window.*"
+  ],
+  "priority": 6
+}

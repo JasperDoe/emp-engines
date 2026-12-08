@@ -1,0 +1,6 @@
+{
+  "entity": "#estrogen:urine_giving",
+  "fluid": "estrogen:horse_urine",
+  "amount": 250,
+  "cooldown": 1200
+}

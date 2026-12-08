@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:sophisticated_stack_upgrades",
+  "name": "Stack Upgrades",
+  "type": "remi:group",
+  "regexes": [
+    "sophisticatedstorage:stack_(up|down)grade_.*"
+  ],
+  "priority": 17
+}

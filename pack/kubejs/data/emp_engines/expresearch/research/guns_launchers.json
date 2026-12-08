@@ -1,0 +1,14 @@
+{
+  "category": "emp_engines:armory",
+  "title": "Launchers",
+  "description": "Lets your team build launchers at the Point Blank workstation. Found only as a blueprint in chests out in the world.",
+  "icon": "pointblank:smaw",
+  "x": 4,
+  "y": 0,
+  "parents": [],
+  "xp": 0,
+  "samples": [],
+  "locks": [
+    "emp_engines:guns_launchers"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Tesla Coil (WIP)",
+  "description": "Research charging items without wires.",
+  "icon": "createaddition:tesla_coil",
+  "x": 12,
+  "y": 2,
+  "parents": [
+    "emp_engines:research_accumulator"
+  ],
+  "xp": 34,
+  "samples": [
+    {
+      "item": "createaddition:modular_accumulator",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 96,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_tesla_coil"
+  ],
+  "locks": [
+    "emp_engines:lock_research_tesla_coil"
+  ]
+}

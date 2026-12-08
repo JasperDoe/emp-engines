@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Hose Pulley",
+  "description": "Research pumping fluid straight out of lakes.",
+  "icon": "create:hose_pulley",
+  "x": 2,
+  "y": 3,
+  "parents": [
+    "emp_engines:age_of_copper"
+  ],
+  "xp": 10,
+  "samples": [
+    {
+      "item": "create:mechanical_pump",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:rope_hose"
+  ],
+  "locks": [
+    "emp_engines:lock_rope_hose"
+  ]
+}

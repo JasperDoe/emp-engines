@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_tracks",
+  "name": "Tracks",
+  "type": "remi:group",
+  "regexes": [
+    "railways:track_.*"
+  ],
+  "priority": 5
+}

@@ -1,0 +1,408 @@
+{
+  "values": [
+    {
+      "id": "createmechanisms:advanced_experience_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:advanced_fluid_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:advanced_heat_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:advanced_precision_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:advanced_storage_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:atuned_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:blazegold_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:blazing_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:blod_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:blood_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:celestigem_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:computing_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:cured_enderiam_rubber",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:cured_rubber",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:dark_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:diamond_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:eclipse_alloy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:enderiam_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:enderiam_fluid_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:enderiam_heat_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:enderiam_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:enderiam_rubber",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:enderiam_storage_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:equivalence_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:experience_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:ferricore_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:golden_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:hardened_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_advanced_experience_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_advanced_fluid_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_advanced_heat_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_advanced_precision_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_advanced_storage_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_atuned_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_blazegold_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_blazing_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_blood_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_celestigem_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_computing_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_dark_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_diamond_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_eclipse_alloy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_enderiam_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_enderiam_fluid_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_enderiam_heat_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_enderiam_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_enderiam_storage_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_equivalence_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_experience_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_ferricore_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_golden_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_hardened_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_iron_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_light_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_logic_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_menril_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_netherite_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_niotic_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_nitro_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_nuclear_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_other_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_redstone_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_rubber_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_sculk_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_soul_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_source_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_spirited_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_storage_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_uranium_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_void_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:incomplete_zinc_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:iron_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:light_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:logic_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:menril_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:netherite_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:niotic_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:nitro_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:nuclear_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:other_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:redstone_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:rubber",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:rubber_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:sculk_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:soul_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:source_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:spirited_energy_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:storage_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:uranium_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:void_mechanism",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:zinc_mechanism",
+      "required": false
+    },
+    {
+      "id": "estrogen:moth_elytra",
+      "required": false
+    },
+    {
+      "id": "minecraft:elytra",
+      "required": false
+    },
+    {
+      "id": "silentgear:crude_mixer",
+      "required": false
+    },
+    {
+      "id": "silentgear:elytra",
+      "required": false
+    },
+    {
+      "id": "silentgear:elytra_blueprint",
+      "required": false
+    },
+    {
+      "id": "silentgear:elytra_template",
+      "required": false
+    },
+    {
+      "id": "silentgear:elytra_wings",
+      "required": false
+    },
+    {
+      "id": "silentgear:metal_press",
+      "required": false
+    },
+    {
+      "id": "silentgear:sheet_metal",
+      "required": false
+    },
+    {
+      "id": "silentgear:super_mixer",
+      "required": false
+    }
+  ]
+}

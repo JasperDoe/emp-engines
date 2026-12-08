@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "tieredfoundry:item/gold_cast_wire"
+    "layer0": "tieredfoundry:item/gold_cast_part_fishing_reel_and_hook"
   }
 }

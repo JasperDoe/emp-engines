@@ -127,7 +127,7 @@ image { image-rendering: pixelated; }
 // ---------------------------------------------------------------------------------------------
 const U = 56;                                  // pixels per quest unit at zoom 1
 const SHAPES = ["", "circle", "square", "rsquare", "diamond", "pentagon", "hexagon", "octagon", "heart", "gear", "none"];
-const TASK_TYPES = ["item", "checkmark", "gamestage", "dimension", "structure"];
+const TASK_TYPES = ["item", "checkmark", "xp", "gamestage", "dimension", "structure"];
 let book = null, items = [], itemMap = new Map(), mods = {}, knownNs = new Set();
 let cur = 0;                                   // chapter index
 let sel = new Set();                           // selected quest keys
@@ -470,6 +470,7 @@ function newTask(type) {
     case "gamestage": return { type: "gamestage", stage: "emp_engines:" };
     case "dimension": return { type: "dimension", dimension: "minecraft:the_nether" };
     case "structure": return { type: "structure", structure: "minecraft:village_plains" };
+    case "xp": return { type: "xp", value: 5 };
     default: return { type: "checkmark" };
   }
 }
@@ -481,11 +482,15 @@ function renderTasks(q) {
     else if (t.type === "checkmark") body = `<span class="note">✓ Checkmark: the player ticks it themselves.</span>`;
     else if (t.type === "gamestage") body = `<input data-tf="${i}" data-k="stage" value="${esc(t.stage)}" placeholder="emp_engines:andesite"><span class="note">Completes when the player gets this stage (Chapters research grants these).</span>`;
     else if (t.type === "dimension") body = `<input data-tf="${i}" data-k="dimension" value="${esc(t.dimension)}" placeholder="minecraft:the_nether">`;
-    else body = `<input data-tf="${i}" data-k="structure" value="${esc(t.structure)}" placeholder="minecraft:village_plains">`;
+    else if (t.type === "xp") body = `<div class="row"><span class="shrink note">Levels</span><input type="number" min="1" data-tx="${i}" value="${t.value || 1}"><span class="shrink"><input type="checkbox" data-tp="${i}" ${t.points ? "checked" : ""}> points</span></div><span class="note">Experience the player hands in (levels, or raw points if ticked).</span>`;
+    else if (t.type === "structure") body = `<input data-tf="${i}" data-k="structure" value="${esc(t.structure)}" placeholder="minecraft:village_plains">`;
+    else body = `<span class="note">This editor doesn't edit "${esc(t.type)}" tasks; it's kept exactly as it is.</span>`;
     return `<div class="task"><div><div class="note" style="margin-bottom:3px">${i + 1}. ${t.type}</div>${body}</div><div style="display:flex;flex-direction:column;gap:3px"><button data-tu="${i}" title="Move up">↑</button><button class="danger" data-td="${i}" title="Remove">✕</button></div></div>`;
   }).join("") || `<span class="note">No tasks: add one (a quest needs at least one).</span>`;
   box.querySelectorAll("[data-ti]").forEach(b => b.onclick = () => { const t = q.tasks[+b.dataset.ti]; pick(t.item, id => { if (id) change(() => t.item = id); }, { noClear: true }); });
   box.querySelectorAll("[data-tc]").forEach(inp => inp.onchange = () => change(() => { const t = q.tasks[+inp.dataset.tc], n = Math.max(1, Math.round(+inp.value || 1)); if (n === 1) delete t.count; else t.count = n; }));
+  box.querySelectorAll("[data-tx]").forEach(inp => inp.onchange = () => change(() => { q.tasks[+inp.dataset.tx].value = Math.max(1, Math.round(+inp.value || 1)); }));
+  box.querySelectorAll("[data-tp]").forEach(inp => inp.onchange = () => change(() => { const t = q.tasks[+inp.dataset.tp]; if (inp.checked) t.points = true; else delete t.points; }));
   box.querySelectorAll("[data-tf]").forEach(inp => inp.onchange = () => change(() => q.tasks[+inp.dataset.tf][inp.dataset.k] = inp.value.trim()));
   box.querySelectorAll("[data-td]").forEach(b => b.onclick = () => change(() => q.tasks.splice(+b.dataset.td, 1)));
   box.querySelectorAll("[data-tu]").forEach(b => b.onclick = () => change(() => { const i = +b.dataset.tu; if (i > 0) [q.tasks[i - 1], q.tasks[i]] = [q.tasks[i], q.tasks[i - 1]]; }));

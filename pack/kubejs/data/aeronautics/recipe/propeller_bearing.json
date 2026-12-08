@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "tag": "emp_engines:crude_mechanisms"
+    }
+  },
+  "pattern": [
+    " A ",
+    "MS ",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeronautics:propeller_bearing"
+  }
+}

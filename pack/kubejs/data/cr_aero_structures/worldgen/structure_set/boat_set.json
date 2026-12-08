@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "cr_aero_structures:boat",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 987654321,
+    "spacing": 50,
+    "separation": 25,
+    "frequency": 0.35,
+    "frequency_reduction_method": "default"
+  }
+}

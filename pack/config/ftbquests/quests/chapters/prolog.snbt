@@ -1,0 +1,194 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "prolog"
+	group: ""
+	icon: {
+		count: 1
+		id: "minecraft:book"
+	}
+	id: "7946A421FC2C3FCC"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "minecraft:book"
+			}
+			id: "617081294127E2E4"
+			rewards: [
+				{
+					id: "1A9C7B0022F2D749"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "1B6AAAFA6454FC1A"
+					type: "checkmark"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"36D6F2DE733FC968"
+			]
+			icon: {
+				count: 1
+				id: "ftbquests:book"
+			}
+			id: "3DAAF0485145B944"
+			rewards: [
+				{
+					id: "4C10C1EEAC7598D1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "00F7FDC9786607C3"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"617081294127E2E4"
+			]
+			icon: {
+				count: 1
+				id: "create:cogwheel"
+			}
+			id: "36D6F2DE733FC968"
+			rewards: [
+				{
+					id: "3B6F977DA6441917"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "62E6B68C9615230E"
+					type: "checkmark"
+				}
+			]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"36D6F2DE733FC968"
+			]
+			icon: {
+				count: 1
+				id: "create:wrench"
+			}
+			id: "724FA840C63F74A9"
+			rewards: [
+				{
+					id: "06C4BB833399EB09"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "583FD43DE89293EB"
+					type: "checkmark"
+				}
+			]
+			x: 7.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"3DAAF0485145B944"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:compass"
+			}
+			id: "3E9BCA383F5A7E72"
+			rewards: [
+				{
+					id: "68EB398640653B4C"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "5845C8318575AA96"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"3DAAF0485145B944"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:map"
+			}
+			id: "49064EE9BEACB72C"
+			rewards: [
+				{
+					id: "7806622E82E0BB05"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "08074A1C85C385C7"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"724FA840C63F74A9"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:note_block"
+			}
+			id: "567EECF4E455189D"
+			rewards: [
+				{
+					id: "7ADFB3F0F6EE428C"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3A759E3B5BB25149"
+					type: "checkmark"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+	]
+}

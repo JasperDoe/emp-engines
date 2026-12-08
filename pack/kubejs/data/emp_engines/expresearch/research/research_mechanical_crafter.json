@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Mechanical Crafters",
+  "description": "Research machines that craft large recipes.",
+  "icon": "create:mechanical_crafter",
+  "x": 5,
+  "y": 3,
+  "parents": [
+    "emp_engines:brass_age"
+  ],
+  "xp": 22,
+  "samples": [
+    {
+      "item": "create:electron_tube",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_mechanical_crafter"
+  ],
+  "locks": [
+    "emp_engines:lock_research_mechanical_crafter"
+  ]
+}

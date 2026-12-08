@@ -1,0 +1,35 @@
+{
+  "category": "emp_engines:research",
+  "title": "Exploration Age (WIP)",
+  "description": "Research the launcher and the way into the Etheric Skies.",
+  "icon": "emp_engines:vector_planar_computer",
+  "x": 8,
+  "y": 4,
+  "parents": [
+    "emp_engines:brass_age"
+  ],
+  "xp": 26,
+  "samples": [
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 32,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 32,
+      "keep": false
+    },
+    {
+      "item": "createmechanisms:physics_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:exploration_age"
+  ],
+  "locks": [
+    "emp_engines:lock_exploration_age"
+  ]
+}

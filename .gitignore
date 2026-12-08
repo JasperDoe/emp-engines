@@ -28,6 +28,8 @@ tools/questedit/.cache/
 tools/questgen/book.json.bak
 __pycache__/
 tools/researchedit/.backup/
+tools/recipeedit/.cache/
+tools/recipeedit/.backup/
 
 # Claude helper launchers (local only)
 _*.bat

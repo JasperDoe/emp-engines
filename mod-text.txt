@@ -1,0 +1,1096 @@
+EMPYREAN ENGINES - ALL TEXT IN OUR MODS (quest text left out)
+Made 2026-12-01 from the mod sources and jars.
+
+How to read this:
+  key = text        a line in a language file (assets/<mod>/lang/en_us.json). Keep the key, rewrite the text.
+                    %s / %d / %1$s are filled in by the game (a name, a number). Keep them.
+  line N: text      text written straight into the Java code at that line.
+  line N: CODE: ... the line is built from pieces; the whole code line is shown so you can see how it joins up.
+  (compiled)        Silent Raids, Estrogen Deer and Weathered Maps: their source isn't on this side yet, so
+                    text comes out of the built jar. Pieces of one sentence show up as separate lines, in order.
+
+Sections per mod: names and translations (lang file), then text in code (chat, tooltips, EMI, ponder, screens),
+then config file comments.
+
+====================================================================================================
+EMPYREAN ENGINES  (emp_engines)
+====================================================================================================
+
+--- Names and translations: main/resources/assets/emp_engines/lang/en_us.json (59) ---
+  itemGroup.emp_engines = Create: Empyrean Engines
+
+  item.emp_engines.resonant_antenna_t1 = Resonant Antenna
+  item.emp_engines.resonant_antenna_t2 = Tuned Resonant Antenna
+  item.emp_engines.resonant_antenna_t3 = Etheric Resonant Antenna
+  item.emp_engines.obsidian_key = Obsidian Key
+  item.emp_engines.obsidian_key.tooltip = Fits the keyhole in a nether portal's frame
+  item.emp_engines.fragmented_obsidian_key = Fragmented Obsidian Key
+  item.emp_engines.fragmented_obsidian_key.tooltip = Can be researched
+  item.emp_engines.navigational_data = Navigational Data
+  item.emp_engines.navigational_data.target = Destination: %s
+  item.emp_engines.navigational_data.blank = Blank
+  item.emp_engines.navigational_data.tooltip = Put it in a Navigation Console before launch: the ship arrives right next to it. Used up.
+  item.emp_engines.astral_eye_mold_fragment = Astral Eye Mold Fragment
+  item.emp_engines.umbral_eye_mold_fragment = Umbral Eye Mold Fragment
+  item.emp_engines.gilded_eye_mold_fragment = Gilded Eye Mold Fragment
+  item.emp_engines.eye_mold_fragment.tooltip = One of three pieces of an Ancient Eye Mold
+  item.emp_engines.diamond_plate = Diamond Plate
+  item.emp_engines.netherite_plate = Netherite Plate
+  item.emp_engines.copper_dust = Copper Dust
+  item.emp_engines.zinc_dust = Zinc Dust
+  item.emp_engines.brass_dust = Brass Dust
+
+  block.emp_engines.resonance_pylon_t1 = Resonance Pylon
+  block.emp_engines.resonance_pylon_t2 = Tuned Resonance Pylon
+  block.emp_engines.resonance_pylon_t3 = Etheric Resonance Pylon
+  block.emp_engines.vector_planar_computer = Navigation Console
+  block.emp_engines.return_anchor = Return Anchor
+  block.emp_engines.launcher_input = Launcher Shaft Input
+  block.emp_engines.obsidian_keyhole = Obsidian Keyhole
+  block.emp_engines.obsidian_keyhole.wont_light = This doesn't seem to work...
+  block.emp_engines.obsidian_keyhole.locked = A hole seems to be in this block of obsidian. Maybe searching other portals would yield answers on the key.
+  block.emp_engines.obsidian_keyhole.fragment = The key is too broken to turn.
+  block.emp_engines.obsidian_keyhole.unlocked = The key turns with a heavy click. The portal will light now.
+  block.emp_engines.obsidian_keyhole.already_open = The keyhole is already unlocked.
+
+  biome.emp_engines.amethyst_expanse = Amethyst Expanse
+  biome.emp_engines.azure_wilds = Azure Wilds
+  biome.emp_engines.twilight_shards = Twilight Shards
+  biome.emp_engines.pale_remnant = Pale Remnant
+  biome.emp_engines.cherry_rift = Cherry Rift
+  biome.emp_engines.gilded_grove = Gilded Grove
+  biome.emp_engines.pale_forest = Pale Forest
+  biome.emp_engines.sky_meadow = Sky Meadow
+  biome.emp_engines.sky_oakwood = Sky Oakwood
+  biome.emp_engines.sky_desert = Sky Desert
+  biome.emp_engines.sky_jungle = Sky Jungle
+
+  emp_engines.ponder.launcher.header = Building a Skyward Launcher
+  emp_engines.ponder.launcher.text_1 = Fill a square with blocks of quartz. The ship will rest over it.
+  emp_engines.ponder.launcher.text_2 = Surround it with a ring of brass casing, corners included
+  emp_engines.ponder.launcher.text_3 = Stand a Resonance Pylon on top of each corner. The weakest pylon decides how long the run in the Etheric Skies lasts.
+  emp_engines.ponder.launcher.text_4 = Place the Navigation Console on top of the ring. Right-click it for its screen: run length, weight limit, charge and destination.
+  emp_engines.ponder.launcher.text_5 = Wrench a face of the ring to open that casing into a shaft input, then feed it rotation
+  emp_engines.ponder.launcher.text_6 = Rotation charges the launcher: the pylons glow brighter and their rings spin faster. Heavier ships need more charge, and every input on the ring adds to the rate.
+  emp_engines.ponder.launcher.text_7 = Bring a ship over the platform
+  emp_engines.ponder.launcher.text_8 = When it is fully charged, a redstone signal starts the countdown
+  emp_engines.ponder.launcher.text_9 = Beams of light land on the pylons, circle the ship until it's walled in light, and it's thrown up through the clouds into the Etheric Skies. The charge is spent, ready for the next launch.
+
+  gui.emp_engines.console.nav_slot = Nav data
+
+  message.emp_engines.sky_village_protected = Sky villages can't be broken or built on.
+  message.emp_engines.gun_locked = You haven't learned to build %s yet: find its class blueprint out in the world
+  message.emp_engines.research_loot_only = This is only found as a blueprint in chests out in the world
+  message.emp_engines.high_winds = High winds! Get under a roof or into a ship
+
+--- Text in code ---
+  [dev/empengines/engines/block/VectorPlanarComputerBlockEntity.java]
+    line 167: Wrench a brass casing in the ring to make a shaft input, then feed it rotation.
+    line 180: Too heavy: the ship weighs %.0f, this platform lifts %.0f. Make it lighter or the platform bigger.
+    line 253: Not fully charged yet.
+    line 254: No ship above the platform.
+    line 256: Too heavy: the ship weighs %.0f, this platform lifts %.0f. Make it lighter or the platform bigger.
+    line 301: The platform was broken.
+    line 304: The ship left the platform.
+    line 407: Launch in progress.
+    line 412: No launch platform found.
+    line 416: CODE: player.displayClientMessage(Component.literal("Platform " + w + " x " + d + ", pylon tier " + platform.tier()
+    line 417: CODE: + " (" + Config.runMinutes(platform.tier()) + " minute run)").withStyle(ChatFormatting.AQUA), false);
+    line 418: CODE: player.displayClientMessage(Component.literal(inputs.size() + (inputs.size() == 1 ? " shaft input" : " shaft inputs")
+    line 419: CODE: + (inputRpm > 0 ? ", " + inputRpm + " RPM in" : ", no rotation")), false);
+    line 420: CODE: player.displayClientMessage(Component.literal(shipId == null ? "No ship above the platform." : String.format("Ship mass %.0f", shipMass)), false);
+    line 421: Charge %d%%
+    line 422: CODE: + (charge >= required ? " - ready. Apply a redstone signal to launch." : "")), false);
+
+  [dev/empengines/engines/client/NavigationConsoleScreen.java]
+    line 73: NO SIGNAL
+    line 78: > LAUNCH IN PROGRESS
+    line 82: > NO PLATFORM
+    line 87: CODE: line(g, x, y, "RUN", runMinutes(tier) + " min  (" + TIERS[tier] + " pylons)", TEXT);
+    line 91: CODE: line(g, x, y + 10, "WEIGHT", ship ? String.format("%.0f / %.0f", mass, limit) : "no ship / " + String.format("%.0f", limit),
+    line 107: READY - apply redstone to launch
+    line 108: CODE: else if (c.inputRpm() > 0) { status = "Charging: " + c.inputRpm() + " RPM in from " + c.inputCount() + " input" + (c.inputCount() == 1 ? "" : "s"); colour = DIM; }
+    line 109: No rotation reaching the shaft inputs
+
+  [dev/empengines/engines/client/UiTheme.java]
+    line 40: CODE: .executes(c -> { c.getSource().sendSystemMessage(Component.literal("UI theme: " + current() + ". Use /uitheme grey, light or dark.")); return 1; })
+    line 75: CODE: source.sendFailure(Component.literal("Unknown theme: " + theme + " (grey, light or dark)"));
+    line 89: CODE: source.sendFailure(Component.literal("The " + t + " UI pack isn't installed (resourcepacks folder)."));
+    line 106: CODE: source.sendSystemMessage(Component.literal("UI theme is already " + t + "."));
+    line 110: CODE: source.sendSystemMessage(Component.literal("UI theme: " + t + " (reloading resources...)").withStyle(ChatFormatting.GRAY));
+
+  [dev/empengines/engines/client/ponder/LauncherScenes.java]
+    line 33: CODE: scene.title("launcher", "Building a Skyward Launcher");
+    line 53: Fill a square with blocks of quartz. The ship will rest over it.
+    line 61: Surround it with a ring of brass casing, corners included
+    line 69: Stand a Resonance Pylon on top of each corner. The weakest pylon decides how long the run in the Etheric Skies lasts.
+    line 77: Place the Navigation Console on top of the ring. Right-click it for its screen: run length, weight limit, charge and destination.
+    line 92: Wrench a face of the ring to open that casing into a shaft input, then feed it rotation
+    line 97: Rotation charges the launcher: the pylons glow brighter and their rings spin faster. Heavier ships need more charge, and every input on the ring adds to the rate.
+    line 111: Bring a ship over the platform
+    line 121: When it is fully charged, a redstone signal starts the countdown
+    line 135: Beams of light land on the pylons, circle the ship until it's walled in light, and it's thrown up through the clouds into the Etheric Skies. The charge is spent, ready for the next launch.
+
+  [dev/empengines/engines/launch/Platform.java]
+    line 59: Place the computer on top of the brass casing ring of a launch platform.
+    line 84: The ring under the computer needs a Resonance Pylon standing on each of its corners.
+    line 104: The platform is too small (at least 5 by 5).
+    line 112: CODE: if (!isRing(s)) { why[0] = "The ring must be brass casing all round, corners too (gap at " + x + ", " + y + ", " + z + ")."; return null; }
+    line 115: Each corner of the ring needs a Resonance Pylon on top.
+    line 120: CODE: why[0] = "The centre must be filled with quartz blocks (gap at " + x + ", " + y + ", " + z + ")."; return null;
+
+  [dev/empengines/engines/raid/Gallery.java]
+    line 80: CODE: if (found.isEmpty()) { why[0] = "No structure " + def.structure + " (is its mod installed?)"; return null; }
+    line 136: CODE: .append(Component.literal("\n" + (def.configured() ? "configured" : "not configured")
+    line 137: CODE: + (def.configured() && !def.enabled ? ", disabled" : "")).withStyle(def.configured() ? ChatFormatting.GREEN : ChatFormatting.RED));
+    line 192: Markers only count inside a gallery ship's quartz outline.
+    line 197: CODE: p.displayClientMessage(Component.literal("Start with /skyraid config " + e.ship + " first.").withStyle(ChatFormatting.RED), true);
+    line 205: CODE: p.displayClientMessage(Component.literal(t.label + " placed" + (facing != null ? ", front: " + facing.getName() : "")).withStyle(ChatFormatting.GREEN), true);
+    line 216: CODE: if (e == null || s == null) { why[0] = "Not configuring " + def.name + ". Run /skyraid config " + def.name + " first."; return null; }
+    line 220: Place a Helm (red concrete), facing the front of the ship.
+    line 222: Place at least one Port Hook (black concrete) or Starboard Hook (green concrete).
+    line 225: Place at least one Raider Post (light gray concrete).
+    line 248: Couldn't write the ship's design: 
+    line 258: Couldn't write the ship's file: 
+    line 283: CODE: out.add(Component.literal(d.size[0] + " x " + d.size[1] + " x " + d.size[2] + ", " + d.blocks + " blocks"
+    line 284: CODE: + (d.customDesign() ? " (your gallery design)" : " (as its structure file)")));
+    line 286: Not configured: /skyraid config 
+    line 289: Front: %s   Top speed %.0f blocks/s   Turn %.0f deg/s   0 to top speed in 4 s
+    line 292: CODE: out.add(Component.literal("Crew " + d.posts.size() + " + captain (" + archers + (archers == 1 ? " archer" : " archers") + " stay aboard, "
+    line 293: CODE: + (d.posts.size() - archers) + " + captain board)" + (d.witches.isEmpty() ? "" : ", " + d.witches.size() + (d.witches.size() == 1 ? " witch" : " witches"))));
+    line 294: CODE: out.add(Component.literal("Hooks: " + d.hooksPort.size() + " port, " + d.hooksStarboard.size() + " starboard"
+    line 295: CODE: + (d.hooksPort.isEmpty() || d.hooksStarboard.isEmpty() ? " (always comes up on the " + (d.hooksPort.isEmpty() ? "starboard" : "port") + " side)" : " (comes up on either side)")
+    line 296: CODE: + ", loot hold: " + (d.hold == null ? "first barrel or chest" : "marked")));
+    line 297: CODE: out.add(Component.literal(d.enabled ? "Status: ready for raids" : "Status: configured but disabled (/skyraid ships enable " + d.name + ")")
+
+  [dev/empengines/engines/raid/MarkerKit.java]
+    line 26: CODE: "The front is the way you face when you place it.", "The captain (with the banner) stands here."),
+    line 27: Port Hook
+    line 28: CODE: "A boarding rope fires from here, on the ship's left (port).", "Used when the raider comes up with its left side to you."),
+    line 29: Starboard Hook
+    line 30: CODE: "A boarding rope fires from here, on the ship's right (starboard).", "Used when the raider comes up with its right side to you."),
+    line 31: Raider Post
+    line 32: CODE: "One raider stands here before boarding.", "The number of posts is the crew size."),
+    line 33: Witch Post
+    line 34: CODE: "A witch stands here and throws Mining Fatigue.", "Optional."),
+    line 35: Loot Hold
+    line 36: CODE: "A barrel goes here for stolen loot.", "Optional (else the first barrel or chest).");
+
+  [dev/empengines/engines/raid/Raid.java]
+    line 129: Sky Raid
+    line 151: CODE: if (!def.configured()) { why[0] = def.name + " isn't configured (/skyraid config " + def.name + ")."; return null; }
+    line 170: No open deck to land on.
+    line 279: The ship was lost.
+    line 302: A raider ship is closing in!
+    line 313: CODE: outcome = gotLoot ? "The raiders got away with your cargo. Chase them down!" : "The boarding lines are cut - the raider ship is breaking off!";
+    line 323: The raider ship couldn't catch you.
+    line 338: derelict, now an ordinary ship
+    line 394: The anchors missed.
+    line 415: Boarding lines! Break the anchors!
+    line 458: CODE: outcome = gotLoot ? "The raiders got away with your cargo. Chase them down!" : "The raid was repelled.";
+    line 465: CODE: if (!lootersBusy) { outcome = gotLoot ? "The raiders got away with your cargo. Chase them down!" : "The raid was repelled."; retreat(); }
+    line 467: The raiders gave up.
+    line 474: You're overwhelmed - the raiders are going for your cargo!
+    line 516: The raiders are getting away!
+    line 542: CODE: outcome = gotLoot ? "The raiders got away with your cargo. Chase them down!" : "The raiders got away.";
+    line 548: The raider crew is gone - her hold is yours for the taking.
+    line 549: Sky Raid - Victory
+    line 562: CODE: finishBar(gotLoot ? "Sky Raid - Defeat" : escaped ? "Sky Raid - Raiders Escaped" : "Sky Raid - Victory", !gotLoot && !escaped);
+    line 585: CODE: String name = phase == Phase.ESCAPE ? "Sky Raid - The raiders are getting away!" : "Sky Raid - Raiders Remaining: " + count;
+    line 860: CODE: return raider.def.name + ": phase " + phase + ", " + up + "/" + ropes.size() + " ropes up, " + alive + " raiders alive, "
+    line 861: CODE: + waiting + " waiting to board, looting " + looting + ", loot taken " + gotLoot + "\nflight: " + flight.status()
+    line 862: CODE: + (target() == null ? "" : String.format(", hooks %s", hooksFacing(target()) <= 0 ? "face you" : "FACE AWAY (helm facing wrong?)"));
+
+  [dev/empengines/engines/raid/RaidCommands.java]
+    line 94: CODE: if (d == null) c.getSource().sendFailure(Component.literal("No raider ship called " + name + ". See /skyraid ships."));
+    line 121:  (no structure file)
+    line 127: CODE: ok(c, "Gallery: " + placed + " ships placed in a row east of you. /skyraid config <ship> to set one up.");
+    line 128: CODE: if (!failed.isEmpty()) c.getSource().sendFailure(Component.literal("Couldn't place: " + String.join(", ", failed)));
+    line 138: CODE: c.getSource().sendFailure(Component.literal("Couldn't place " + d.name + ": " + why[0]));
+    line 150:  isn't in the gallery. /skyraid gallery 
+    line 160: CODE: ok(c, "Gallery cleared (" + n + " ships).");
+    line 175: CODE: c.getSource().sendFailure(Component.literal("Couldn't place " + d.name + ": " + why[0]));
+    line 181: CODE: ok(c, "Configuring " + d.name + ". Place the marker blocks on it:");
+    line 182:  Helm (red): face the ship's front as you place it; the captain stands here
+    line 183:  Boarding Hook (black): where each rope fires from, on the side to face the player
+    line 184:  Raider Post (light gray): one per crew member (about a quarter stay aboard as archers)
+    line 185:  Witch Post (purple, optional), Loot Hold (brown, optional)
+    line 186: CODE: ok(c, "Then /skyraid config " + d.name + " save");
+    line 197: Not saved: 
+    line 198: CODE: ok(c, "Saved to config/emp_engines/raider_ships/" + d.name + ".json");
+    line 207: CODE: ok(c, "Stopped configuring " + d.name + " (nothing saved).");
+    line 215: Couldn't delete: 
+    line 220: CODE: ok(c, d.name + " forgotten" + (fresh == null ? " (it was only in the saved files, so it's gone from the list)." : "; it can't raid until configured again."));
+    line 229: Couldn't save: 
+    line 230: CODE: ok(c, d.name + (speed ? " top speed " + v + " blocks/s" : " turn rate " + v + " deg/s") + ".");
+    line 238:  raider ships:
+    line 240: CODE: String status = !d.configured() ? "not configured" : d.enabled ? "ready" : "disabled";
+    line 243: CODE: .append(Component.literal(d.configured() ? String.format("  (%.0f b/s, crew %d + captain)", d.speed, d.posts.size()) : "").withStyle(ChatFormatting.GRAY)), false);
+    line 259: Couldn't save: 
+    line 261: CODE: ok(c, d.name + (on ? " is in the raid pool" + (d.configured() ? "." : " (once it's configured).") : " is out of the raid pool."));
+    line 278: Stand on a ship first.
+    line 279: That ship is already being raided.
+    line 283: CODE: if (def == null) { c.getSource().sendFailure(Component.literal("No raider ship called " + name + ".")); return 0; }
+    line 286: No raider ship is ready. Set one up with /skyraid gallery and /skyraid config.
+    line 291: No raid: 
+    line 293: CODE: c.getSource().sendSuccess(() -> Component.literal("Raid started: " + def.name + ", " + (raid.raider.posts.size() - archers + 1)
+    line 294: CODE: + " boarders (with the captain), " + archers + " archers, " + raid.raider.witches.size() + " witches, up to "
+    line 295:  ropes.
+    line 303: No raid on this ship.
+    line 311: Looters will go for the chests at the next check.
+    line 326: stopped by command
+    line 328: Raid stopped.
+
+  [dev/empengines/engines/raid/RaidManager.java]
+    line 55: The boarding line won't give - break the anchor!
+    line 160: server stopping
+
+  [dev/empengines/engines/raid/RaiderFlight.java]
+    line 213: CODE: return (locked ? "LOCKED alongside" : String.format("%.1f blocks off, heading off by %.0f deg, rel speed %.1f", lastGap, lastYawErr, lastSpeed))
+    line 214: CODE: + String.format(", top %.0f b/s, turn %.0f deg/s", top, Math.toDegrees(turn)) + (climbing ? ", climbing over something" : "");
+
+  [dev/empengines/engines/raid/RaiderShip.java]
+    line 67: CODE: if (found.isEmpty()) { why[0] = "No structure " + def.structure + " (is its mod installed?)"; return null; }
+    line 72: The air there isn't clear.
+    line 91: The structure is empty.
+    line 93: Sable couldn't assemble it.
+
+  [dev/empengines/engines/raid/ShipControls.java]
+    line 76: CODE: return engines.size() + " engines, " + (lift.size() + thrust.size()) + " throttles, " + wheels.size() + " wheels";
+
+  [dev/empengines/engines/sky/SkyRuns.java]
+    line 127: THE ETHERIC SKIES
+    line 128:  minutes until the dimension destabilises
+    line 131: CODE: ? Component.literal("Navigational data: the " + targetName + " lies just west of here.").withStyle(ChatFormatting.AQUA)
+    line 132: CODE: : Component.literal("The navigational data couldn't find the " + targetName + ".").withStyle(ChatFormatting.GRAY));
+    line 274: Dimension stability
+    line 280: Dimension stability  %d:%02d
+    line 286: DIMENSION DESTABILISING
+    line 287: ESCAPE NOW
+    line 297: The Etheric Skies collapsed around you.
+
+--- Config file comments ---
+  [dev/empengines/engines/Config.java]
+    line 15: The Skyward Launcher: building it, charging it and the launch itself.
+    line 18: Stress (SU) each Launcher Shaft Input (a wrenched ring casing) takes, per RPM fed into it.
+    line 19: Higher = launchers need bigger kinetic setups to charge. 0 = free.
+    line 22: Charge every launch needs, before the ship's weight is added.
+    line 23: Each input adds (its RPM / 8) charge every tick, so 20000 is about 40 s with one input at 256 RPM.
+    line 26: Extra charge needed per unit of ship mass (Sable's mass, shown when you right-click the computer).
+    line 27: Higher = big ships take much longer to charge than small ones.
+    line 30: Weight limit: how much ship mass (Sable's mass) each platform tile lifts. The limit is the
+    line 31: platform's area times this: 6.4 gives 160 on the smallest (5 x 5) platform, 518 on 9 x 9, ~7000 on 33 x 33.
+    line 32: A ship over the limit can't launch.
+    line 35: Largest launch platform, in blocks along one side (ring included). Bigger platforms take bigger ships.
+    line 38: Height of the cloud layer: where the launch breaks through (with a ripple) and the beams switch to
+    line 39: drawing through clouds. The pack's shader clouds sit at 224.
+    line 42: Height the thrown part of a launch carries the ship to, before it coasts and fades to white.
+    line 43: Keep it a little above cloudHeight so the ship breaks out over the clouds. Capped by the world's height.
+    line 46: Runs in the Etheric Skies: how long they last and how you leave.
+    line 49: Minutes a run lasts when the launcher's weakest pylon is tier 1 (Resonance Pylon).
+    line 52: Minutes a run lasts when the weakest pylon is tier 2.
+    line 55: Minutes a run lasts when all pylons are tier 3.
+    line 58: When the 'DIMENSION DESTABILISING' warnings start, in seconds before the run collapses.
+    line 61: Falling below this height in the Etheric Skies drops you back into the Overworld sky.
+    line 64: Height you reappear at in the Overworld after falling out of the Etheric Skies.
+    line 67: Sky Raiders: boarding raids by raider airships. They start on their own against players on a ship high up,
+    line 68: CODE: "with Bad Omen at once, or by /skyraid start.").push("raids"); }
+    line 71: Raider ships offered in the gallery (/skyraid gallery), as structure ids from installed mods. Any airship
+    line 72: file works: raiders fly by magic and its controls only put on a show. A ship only raids once it's been set
+    line 73: up with /skyraid config, which saves config/emp_engines/raider_ships/<name>.json (and .nbt with its blocks);
+    line 74: ships saved there are offered even if they're not listed here.
+    line 78: Gap in blocks between the raider ship's hull and yours while it's locked alongside.
+    line 79: Smaller = shorter ropes, easier to jump across; bigger = longer rope walk.
+    line 82: Your crew is overwhelmed (looters go for your chests) when boarders on your deck outnumber the players
+    line 83: aboard by this many. (Nobody aboard for 20 s also counts.)
+    line 86: Stacks each looter can carry off per trip. 0 = they never take anything.
+    line 89: How far a boarding rope dips in the middle, as a fraction of its length (0.06 = a 20 block rope dips 1.2).
+    line 90: Keep it small: players can walk along the ropes, and a deep dip makes the ends too steep.
+    line 93: Seconds to break a boarding connector (either end of a rope), whatever the tool. Creative is instant.
+    line 96: Seconds to break one with Mining Fatigue on you (the raiders' witch throws it). Milk clears it.
+    line 99: A raider this many blocks clear of both ships (fallen or knocked off) is no longer part of the raid:
+    line 100: it's removed and counts as dead for the raid bar.
+    line 103: Raids start on their own against players on a ship high enough (see raidMinY). false = only by command
+    line 104: (and Bad Omen still does nothing).
+    line 107: Average minutes of time on a ship, high enough, between raids for one player. The chance starts at zero
+    line 108: after a raid and rises the longer you go without one, so raids are rare at first and close to certain
+    line 109: after about twice this. Each player keeps their own clock; any one of a crew can bring a raid on the
+    line 110: whole ship, so a crew of several is raided more often (2 players about every 42 min, 3 about every 35).
+    line 113: Raids only start on players at or above this height in the Overworld (and other dimensions), so low
+    line 114: transport and test flights are left alone. The clouds are at 224.
+    line 117: The same height in the Etheric Skies, where the islands sit between Y 60 and 196 (0 = any height).
+    line 120: A player with Bad Omen (an Ominous Bottle) on a ship high enough brings a raid at once, using up the effect.
+    line 123: Most raids at once on the whole server (each raider ship is another physics body).
+    line 126: Nether portal keys: a portal frame gets a keyhole and won't light until an Obsidian Key is used on it.
+    line 129: Nether portals need a key. false = portals light as normal.
+    line 132: Portals built in the Nether light without a key (so nobody is stranded there).
+    line 135: EXP Research.
+    line 138: Research categories that can't be researched at the Research Table: their Researched Blueprints
+    line 139: are only found in chests (tools/guns/build_guns.py puts gun blueprints in chests).
+    line 142: Sable Ragdolls: dead mobs' ragdolls.
+    line 145: Seconds a dead mob's ragdoll lies before it despawns (Sable Ragdolls' own default is 5).
+    line 148: Map Atlases: how many maps one item adds when crafted into an atlas.
+    line 151: Maps added by one empty map.
+    line 154: Maps added by one item in tag emp_engines:atlas_paper (paper), when Map Atlases accepts paper.
+    line 157: Stripping logs with an axe sometimes gives bark. Which logs: item/block tags emp_engines:bark_logs
+    line 161: Chance (0 to 1) that stripping a log gives one bark.
+    line 164: High winds: a soft cap on building tall. Above startY gusts push players sideways and now and then
+    line 166: CODE: "ship are never pushed, the ship drifts gently with the wind instead.").push("winds"); }
+    line 169: High winds on or off.
+    line 172: Dimensions with high winds.
+    line 175: Height the wind starts at (the clouds are at 224).
+    line 178: Height the wind reaches full strength at.
+    line 181: Push of a gust at full strength, added to the player's motion twice a second (blocks per tick).
+    line 182: Sneaking halves it.
+    line 185: How often a strong gust lifts and throws an exposed player at full strength (average per minute).
+    line 194: How far above a player a block still counts as a roof (half the shelter).
+    line 197: How far around a player blocks still count as walls (the other half, checked in 8 directions).
+    line 200: Speed ships drift with the wind at full strength (blocks per second). 0 = ships aren't moved.
+    line 203: Ships heavier than this (Sable's mass) drift less: a ship twice as heavy drifts half as fast.
+    line 207: Wind sound for light gusts and the background wind (also on ship decks and in partial shelter).
+    line 210: Wind sound once the gusts are pushing hard (wind at or above midWindLevel).
+    line 213: How strong the wind on a player has to be (0 to 1: height, exposure and gusting together) for midWindSound.
+    line 216: Sound of a gust at full force lifting and throwing a player.
+
+====================================================================================================
+EXP RESEARCH  (expresearch)
+====================================================================================================
+
+--- Names and translations: main/resources/assets/expresearch/lang/en_us.json (21) ---
+  itemGroup.expresearch = EXP Research
+
+  block.expresearch.research_table = Research Table
+
+  item.expresearch.researched_blueprint = Researched Blueprint
+  item.expresearch.researched_blueprint.named = Blueprint: %s
+
+  container.expresearch.research_table = Research Table
+
+  expresearch.tooltip.use = Right-click to learn it for you and your team
+  expresearch.screen.pick = Pick a research in the tree
+  expresearch.screen.known = Already researched
+  expresearch.screen.xp = Cost: %s XP
+  expresearch.screen.research = Research
+  expresearch.msg.unlocked = %s learned: %s
+  expresearch.msg.already_known = Your team already knows this
+  expresearch.msg.needs_parents = Research the earlier steps first
+  expresearch.msg.needs_blueprint = Put blueprint paper in the left slot
+  expresearch.msg.output_full = Take the finished blueprint out first
+  expresearch.msg.needs_xp = Not enough XP (needs %s points)
+  expresearch.msg.needs_samples = Missing sample items
+  expresearch.msg.unknown = This blueprint's research no longer exists
+  expresearch.screen.blueprint_slot = Blueprint paper goes here: one is used per research
+  expresearch.msg.locks_lifted = Research locks lifted: every item and recipe is available to everyone. /expresearch lock all puts them back.
+  expresearch.msg.locks_restored = Research locks restored: items unlock through research again.
+
+--- Text in code ---
+  [dev/empengines/expresearch/command/ResearchCommands.java]
+    line 26: CODE: c.getSource().sendSuccess(() -> Component.literal(ok ? "Unlocked " + id : "Nothing changed (unknown or already unlocked)"), true);
+    line 36: CODE: c.getSource().sendSuccess(() -> Component.literal(ok ? "Revoked " + id : "Nothing changed"), true);
+    line 45: CODE: c.getSource().sendSuccess(() -> Component.literal("Unlocked " + count + " research for " + p.getName().getString() + "'s team"), true);
+    line 61: Team research: 
+
+====================================================================================================
+RESEARCH ENCHANTING  (researchenchanting)
+====================================================================================================
+
+--- Names and translations: main/resources/assets/researchenchanting/lang/en_us.json (86) ---
+  item.researchenchanting.research_focus = Research Focus
+  item.researchenchanting.research_focus.named = %s Focus
+  item.researchenchanting.research_focus.researching = Researching %s: %s/%s
+  item.researchenchanting.research_focus.empty = Nothing researched yet. Place it in an enchanting table to open its research tree.
+  item.researchenchanting.research_focus.shelve = Shelve it in a chiseled bookshelf near an enchanting table to enchant with it.
+  item.researchenchanting.research_notes = Research Notes
+  item.researchenchanting.research_notes.use = Put it in a container next to an enchanting table while this enchantment is being researched (this level or lower): it pays for the whole level.
+  item.researchenchanting.research_focus.unbound = Put a plain book and lapis in an enchanting table to bind one.
+  item.researchenchanting.book_hint = Put in an enchanting table with lapis to bind it into a Research Focus.
+
+  focus.researchenchanting.melee_offensive = Melee Offensive
+  focus.researchenchanting.melee_utility = Melee Utility
+  focus.researchenchanting.melee_elemental = Melee Elemental
+  focus.researchenchanting.armour_defensive = Armour Defensive
+  focus.researchenchanting.armour_mobility = Armour Mobility
+  focus.researchenchanting.tools_mining = Tools Mining
+  focus.researchenchanting.tools_gathering = Tools Gathering
+  focus.researchenchanting.gear.melee = Melee weapons
+  focus.researchenchanting.gear.ranged = Bows, crossbows and tridents
+  focus.researchenchanting.gear.armour = Armour
+  focus.researchenchanting.gear.tools = Tools and fishing rods
+  focus.researchenchanting.archery = Archery
+  focus.researchenchanting.trick_shots = Trick Shots
+  focus.researchenchanting.tides = Tides
+  focus.researchenchanting.gear.sword = Swords, axes and maces
+  focus.researchenchanting.gear.bow = Bows
+  focus.researchenchanting.gear.crossbow = Crossbows
+  focus.researchenchanting.gear.trident = Tridents
+
+  enchantment.researchenchanting.rending = Rending
+  enchantment.researchenchanting.rending.desc = Each hit strips 2, 3 or 4 armour points from the target for 6 seconds, stacking up to 3 hits.
+  enchantment.researchenchanting.hookshot = Hookshot
+  enchantment.researchenchanting.hookshot.desc = Sneak and use to fire a grapple that pulls you to the block you aim at (10, 16 or 22 blocks). 4 second cooldown, no fall damage after.
+  enchantment.minecraft.smite.desc = 5, 10 or 15% chance a hit calls lightning down on the target. 8 second cooldown. The lightning never sets blocks alight.
+  enchantment.minecraft.bane_of_arthropods = Boon of Arthropods
+  enchantment.minecraft.bane_of_arthropods.desc = Killing a mob summons 1, 2 or 3 silverfish that fight monsters for you for 20 seconds, then crumble.
+
+  effect.researchenchanting.rended = Rended
+
+  gui.researchenchanting.open_tree = Research tree
+  gui.researchenchanting.open_tree_tip = Open this focus's research tree. A book holds one enchantment: researching another line replaces it.
+  gui.researchenchanting.idle = No research running
+  gui.researchenchanting.feed = Needs %s more %s from a chest, barrel or vault within 3 blocks of the table.
+  gui.researchenchanting.already = Already has %s
+  gui.researchenchanting.conflicts = Conflicts with %s
+  gui.researchenchanting.need_lapis = Needs %s lapis lazuli
+  gui.researchenchanting.nothing_offered = No researched focus on the chiseled bookshelves around the table offers anything for this item.
+  gui.researchenchanting.enchant_cost = %s XP levels and %s lapis lazuli
+  gui.researchenchanting.lower = Right-click to pick a lower level
+  gui.researchenchanting.hint_empty = Place a plain book to bind it, a focus book to research it, or any item to enchant it.
+  gui.researchenchanting.node.done = Researched
+  gui.researchenchanting.node.active = Researching: %s/%s %s
+  gui.researchenchanting.node.feed = Put the resource in a chest, barrel or vault within 3 blocks of the table.
+  gui.researchenchanting.node.cost = Costs %s %s
+  gui.researchenchanting.node.xp = and %s XP levels to start
+  gui.researchenchanting.node.click = Click to start researching
+  gui.researchenchanting.node.busy = Finish the research already paid into first
+  gui.researchenchanting.node.opens_at = Opens once %s is researched
+  gui.researchenchanting.node.previous = Research the level before first
+  gui.researchenchanting.hint_no_books = No focus books on nearby chiseled shelves offer anything for this. Bind a plain book here to start one.
+  gui.researchenchanting.hint_lapis = Needs lapis lazuli
+  gui.researchenchanting.hint_xp = Needs %s XP levels
+  gui.researchenchanting.hint_starved = Needs %s within 3 blocks
+  gui.researchenchanting.holds = Holds %s
+  gui.researchenchanting.holds_nothing = Holds nothing yet
+  gui.researchenchanting.echo_begin = Click a button to begin
+  gui.researchenchanting.echo_watch = Round %s/%s: watch
+  gui.researchenchanting.echo_turn = Round %s/%s: your turn %s/%s
+  gui.researchenchanting.echo_title = Echo
+  gui.researchenchanting.echo_rules = The buttons light up in an order. Repeat it. Each round is one step longer; a wrong press costs a lapis and plays the round again.
+  gui.researchenchanting.glyph_unknown = ???
+  gui.researchenchanting.echo_cost = %s XP levels when the book is bound
+  gui.researchenchanting.tree_title = %s
+  gui.researchenchanting.node.replaces = Replaces %s on this book
+  gui.researchenchanting.node.confirm = Click again to replace %s
+
+  message.researchenchanting.researched = Researched %s
+  message.researchenchanting.finish_first = Finish researching %s first
+  message.researchenchanting.bound = Bound: %s
+  message.researchenchanting.busy = The table is enchanting. Wait for it to finish.
+  message.researchenchanting.enchanted = %s: %s
+
+  emi.category.researchenchanting.research = Enchantment Research
+  emi.researchenchanting.xp = +%s XP levels
+  emi.info.researchenchanting.table1 = Put a plain book and lapis in an enchanting table and play Echo (repeat the order the buttons light up) to bind it into a random Research Focus.
+  emi.info.researchenchanting.table2 = Put the focus back in the table and pick a level in its research tree. The table pulls that level's resource from chests, barrels or vaults within 3 blocks (one level below the table up to one above). A book holds one enchantment.
+  emi.info.researchenchanting.table3 = Shelve researched foci in chiseled bookshelves around the table (up to 3 blocks out, at the table's level or one up, with clear blocks between). Plain bookshelves do nothing.
+  emi.info.researchenchanting.table4 = Put any item in the table to enchant it with what the shelved foci know: XP levels for the levels added, plus 1 lapis. Books are never used up.
+  emi.info.researchenchanting.notes = Enchanted books from loot and trades become Research Notes. Feed one to the table while researching its enchantment (that level or lower) to finish the level at once.
+  emi.researchenchanting.bind = Bind a book
+  emi.researchenchanting.bind_how = Repeat the order the buttons light
+
+  particle.researchenchanting.glyph = Enchanting Glyph
+
+--- Config file comments ---
+  [dev/empengines/researchenchanting/Config.java]
+    line 12: Researching enchantment levels at the enchanting table.
+    line 15: Items of its resource that level I of an enchantment costs to research.
+    line 18: Each level costs this many times the level before (4 = 10, 40, 160, 640, 2560).
+    line 21: XP levels paid when a research starts, per enchantment level (Sharpness III costs 3x this).
+    line 24: Ticks between pulls of resource from the containers next to the table.
+    line 27: A research takes at least this many pulls, however much is waiting in the containers,
+    line 28: so 2560 iron at 100 pulls of 10 ticks takes 50 seconds with a full chest.
+    line 31: Binding a book into a research focus with the Echo minigame: the table lights its buttons
+    line 32: CODE: "in a sequence and the player repeats it.").push("binding"); }
+    line 35: XP levels paid when the book is bound.
+    line 38: Rounds to repeat; each is one step longer than the last.
+    line 41: Steps in the first round.
+    line 44: Ticks each step of the sequence lights for (20 = one second).
+    line 47: Every this many books in the chiseled bookshelves around the table play the sequence 3 ticks a step slower,
+    line 48: up to 4 times.
+    line 51: Enchanting an item with researched books.
+    line 54: Lapis lazuli per enchantment added or raised. XP levels paid are the levels added.
+    line 58: Ticks an enchantment takes. The menu closes and the table works on the item while everyone watches.
+
+====================================================================================================
+TIERED FOUNDRY  (tieredfoundry)
+====================================================================================================
+
+--- Names and translations: main/resources/assets/tieredfoundry/lang/en_us.json (243) ---
+  itemGroup.tieredfoundry = Tiered Foundry
+
+  block.tieredfoundry.fire_bricks = Fire Bricks
+  block.tieredfoundry.fire_brick_wall = Fire Brick Wall
+  block.tieredfoundry.foundry_controller = Foundry Controller
+  block.tieredfoundry.solid_fuel_heater = Solid Fuel Heater
+  block.tieredfoundry.lava_heater = Lava Heater
+  block.tieredfoundry.air_duct = Air Intake
+  block.tieredfoundry.foundry_drain = Fluid I/O Port
+  block.tieredfoundry.foundry_tap = Foundry Tap
+  block.tieredfoundry.casting_table = Casting Table
+  block.tieredfoundry.casting_basin = Casting Basin (retired)
+  block.tieredfoundry.item_input_hatch = Item Input Hatch
+  block.tieredfoundry.additive_input = Additive Input
+  block.tieredfoundry.foundry_glass = Reinforced Foundry Glass
+  block.tieredfoundry.foundry_agitator = Foundry Agitator
+  block.tieredfoundry.molten_cauldron = Cauldron
+  block.tieredfoundry.molten_iron = Molten Iron
+  block.tieredfoundry.molten_gold = Molten Gold
+  block.tieredfoundry.molten_copper = Molten Copper
+  block.tieredfoundry.molten_zinc = Molten Zinc
+  block.tieredfoundry.molten_brass = Molten Brass
+  block.tieredfoundry.molten_netherite = Molten Netherite
+  block.tieredfoundry.molten_ancient_debris = Molten Ancient Debris
+  block.tieredfoundry.molten_crimson_iron = Molten Crimson Iron
+  block.tieredfoundry.molten_azure_silver = Molten Azure Silver
+  block.tieredfoundry.molten_blaze_gold = Molten Blaze Gold
+  block.tieredfoundry.molten_crimson_steel = Molten Crimson Steel
+  block.tieredfoundry.molten_azure_electrum = Molten Azure Electrum
+  block.tieredfoundry.molten_tyrian_steel = Molten Tyrian Steel
+  block.tieredfoundry.molten_diamond = Molten Diamond
+  block.tieredfoundry.molten_shulker = Molten Shulker
+  block.tieredfoundry.molten_blaze = Molten Blaze
+  block.tieredfoundry.molten_magma_cream = Molten Magma Cream
+  block.tieredfoundry.molten_ender = Molten Ender
+  block.tieredfoundry.molten_gun_metal = Molten Gun Metal
+  block.tieredfoundry.molten_glass = Molten Glass
+  block.tieredfoundry.molten_horse_glue = Molten Horse Glue
+  block.tieredfoundry.molten_deer_glue = Molten Deer Glue
+
+  item.tieredfoundry.fire_clay = Fire Clay
+  item.tieredfoundry.fire_brick = Fire Brick
+  item.tieredfoundry.crushed_calcite = Crushed Calcite
+  item.tieredfoundry.horse_glue = Horse Glue
+  item.tieredfoundry.deer_glue = Deer Glue
+  item.tieredfoundry.animal_glue.super = Super Glue
+  item.tieredfoundry.animal_glue.honey = Honey Glue
+  item.tieredfoundry.gold_cast = Gold Cast
+  item.tieredfoundry.gold_cast.ingot = Gold Ingot Cast
+  item.tieredfoundry.gold_cast.nugget = Gold Nugget Cast
+  item.tieredfoundry.gold_cast.plate = Gold Plate Cast
+  item.tieredfoundry.gold_cast.gem = Gold Gem Cast
+  item.tieredfoundry.gold_cast.ball = Gold Ball Cast
+  item.tieredfoundry.gold_cast.part = Gold %s Cast
+  item.tieredfoundry.sand_cast = Sand Cast
+  item.tieredfoundry.sand_cast.ingot = Sand Ingot Cast
+  item.tieredfoundry.sand_cast.nugget = Sand Nugget Cast
+  item.tieredfoundry.sand_cast.plate = Sand Plate Cast
+  item.tieredfoundry.sand_cast.gem = Sand Gem Cast
+  item.tieredfoundry.sand_cast.ball = Sand Ball Cast
+  item.tieredfoundry.sand_cast.part = Sand %s Cast
+  item.tieredfoundry.molten_iron_bucket = Molten Iron Bucket
+  item.tieredfoundry.molten_gold_bucket = Molten Gold Bucket
+  item.tieredfoundry.molten_copper_bucket = Molten Copper Bucket
+  item.tieredfoundry.molten_zinc_bucket = Molten Zinc Bucket
+  item.tieredfoundry.molten_brass_bucket = Molten Brass Bucket
+  item.tieredfoundry.molten_netherite_bucket = Molten Netherite Bucket
+  item.tieredfoundry.molten_ancient_debris_bucket = Molten Ancient Debris Bucket
+  item.tieredfoundry.molten_crimson_iron_bucket = Molten Crimson Iron Bucket
+  item.tieredfoundry.molten_azure_silver_bucket = Molten Azure Silver Bucket
+  item.tieredfoundry.molten_blaze_gold_bucket = Molten Blaze Gold Bucket
+  item.tieredfoundry.molten_crimson_steel_bucket = Molten Crimson Steel Bucket
+  item.tieredfoundry.molten_azure_electrum_bucket = Molten Azure Electrum Bucket
+  item.tieredfoundry.molten_tyrian_steel_bucket = Molten Tyrian Steel Bucket
+  item.tieredfoundry.molten_diamond_bucket = Molten Diamond Bucket
+  item.tieredfoundry.molten_shulker_bucket = Molten Shulker Bucket
+  item.tieredfoundry.molten_blaze_bucket = Molten Blaze Bucket
+  item.tieredfoundry.molten_magma_cream_bucket = Molten Magma Cream Bucket
+  item.tieredfoundry.molten_ender_bucket = Molten Ender Bucket
+  item.tieredfoundry.molten_gun_metal_bucket = Molten Gun Metal Bucket
+  item.tieredfoundry.molten_glass_bucket = Molten Glass Bucket
+  item.tieredfoundry.molten_horse_glue_bucket = Molten Horse Glue Bucket
+  item.tieredfoundry.molten_deer_glue_bucket = Molten Deer Glue Bucket
+
+  message.tieredfoundry.glue_super = Super Glue
+  message.tieredfoundry.glue_honey = Honey Glue
+  message.tieredfoundry.not_linked = Not part of a formed foundry
+  message.tieredfoundry.filter_set = Only accepts %s
+  message.tieredfoundry.filter_cleared = Filter cleared
+  message.tieredfoundry.port_lava = Lava input (ring around the heaters)
+  message.tieredfoundry.port_molten = Molten metal in and out
+
+  fluid.tieredfoundry.molten_iron = Molten Iron
+  fluid.tieredfoundry.molten_gold = Molten Gold
+  fluid.tieredfoundry.molten_copper = Molten Copper
+  fluid.tieredfoundry.molten_zinc = Molten Zinc
+  fluid.tieredfoundry.molten_brass = Molten Brass
+  fluid.tieredfoundry.molten_netherite = Molten Netherite
+  fluid.tieredfoundry.molten_ancient_debris = Molten Ancient Debris
+  fluid.tieredfoundry.molten_crimson_iron = Molten Crimson Iron
+  fluid.tieredfoundry.molten_azure_silver = Molten Azure Silver
+  fluid.tieredfoundry.molten_blaze_gold = Molten Blaze Gold
+  fluid.tieredfoundry.molten_crimson_steel = Molten Crimson Steel
+  fluid.tieredfoundry.molten_azure_electrum = Molten Azure Electrum
+  fluid.tieredfoundry.molten_tyrian_steel = Molten Tyrian Steel
+  fluid.tieredfoundry.molten_diamond = Molten Diamond
+  fluid.tieredfoundry.molten_shulker = Molten Shulker
+  fluid.tieredfoundry.molten_blaze = Molten Blaze
+  fluid.tieredfoundry.molten_magma_cream = Molten Magma Cream
+  fluid.tieredfoundry.molten_ender = Molten Ender
+  fluid.tieredfoundry.molten_gun_metal = Molten Gun Metal
+  fluid.tieredfoundry.molten_glass = Molten Glass
+  fluid.tieredfoundry.molten_horse_glue = Molten Horse Glue
+  fluid.tieredfoundry.molten_deer_glue = Molten Deer Glue
+
+  fluid_type.tieredfoundry.molten_iron = Molten Iron
+  fluid_type.tieredfoundry.molten_gold = Molten Gold
+  fluid_type.tieredfoundry.molten_copper = Molten Copper
+  fluid_type.tieredfoundry.molten_zinc = Molten Zinc
+  fluid_type.tieredfoundry.molten_brass = Molten Brass
+  fluid_type.tieredfoundry.molten_netherite = Molten Netherite
+  fluid_type.tieredfoundry.molten_ancient_debris = Molten Ancient Debris
+  fluid_type.tieredfoundry.molten_crimson_iron = Molten Crimson Iron
+  fluid_type.tieredfoundry.molten_azure_silver = Molten Azure Silver
+  fluid_type.tieredfoundry.molten_blaze_gold = Molten Blaze Gold
+  fluid_type.tieredfoundry.molten_crimson_steel = Molten Crimson Steel
+  fluid_type.tieredfoundry.molten_azure_electrum = Molten Azure Electrum
+  fluid_type.tieredfoundry.molten_tyrian_steel = Molten Tyrian Steel
+  fluid_type.tieredfoundry.molten_diamond = Molten Diamond
+  fluid_type.tieredfoundry.molten_shulker = Molten Shulker
+  fluid_type.tieredfoundry.molten_blaze = Molten Blaze
+  fluid_type.tieredfoundry.molten_magma_cream = Molten Magma Cream
+  fluid_type.tieredfoundry.molten_ender = Molten Ender
+  fluid_type.tieredfoundry.molten_gun_metal = Molten Gun Metal
+  fluid_type.tieredfoundry.molten_glass = Molten Glass
+  fluid_type.tieredfoundry.molten_horse_glue = Molten Horse Glue
+  fluid_type.tieredfoundry.molten_deer_glue = Molten Deer Glue
+
+  tooltip.tieredfoundry.gold_cast = Reusable. Place on a casting table and pour.
+  tooltip.tieredfoundry.sand_cast = Breaks after one pour.
+
+  screen.tieredfoundry.title = Brick Foundry
+  screen.tieredfoundry.title_fire = Fire Brick Foundry
+  screen.tieredfoundry.title_unformed = Brick Foundry (not formed)
+  screen.tieredfoundry.help = Build behind it: an air interior up to 7×7×8 over a floor of heaters, ringed by bricks (air intakes in the ring), walls of bricks and fluid ports, brick walls up every corner, all one kind of brick.
+  screen.tieredfoundry.mb = %s
+  screen.tieredfoundry.total = Total %s / %s
+  screen.tieredfoundry.pours_first = Fluid ports pour this first
+  screen.tieredfoundry.click_bottom = Click to pour this first
+  screen.tieredfoundry.heat = Heat %s° (heading for %s°)
+  screen.tieredfoundry.max_heat = These bricks take up to %s°
+  screen.tieredfoundry.heat_loss = Loses %s° a second when the heaters stop (better bricks and more fans: slower)
+  screen.tieredfoundry.fan = Fan blowing at %s RPM: hotter
+  screen.tieredfoundry.no_fan = No fan: blow a Create fan into an air intake for more heat
+  screen.tieredfoundry.agitator = %s×%s agitator at %s RPM: alloying on
+  screen.tieredfoundry.agitator_slow = Agitator at %s RPM: too slow to mix
+  screen.tieredfoundry.no_agitator = No agitator: alloying needs a %s-layer Foundry Agitator turning inside
+  screen.tieredfoundry.lava = Lava %s / %s mB
+  screen.tieredfoundry.lava_hint = Fill through a fluid port in the ring around the heaters (the bottom row)
+  screen.tieredfoundry.burning = Burning: %s%% of this fuel left
+  screen.tieredfoundry.not_burning = Not burning
+  screen.tieredfoundry.fans = %s fans blowing at %s RPM
+  screen.tieredfoundry.melts_at = Melts at %s°
+  screen.tieredfoundry.melts_to = Into %s of %s
+  screen.tieredfoundry.too_cold = Too cold to melt yet
+  screen.tieredfoundry.full_yield = %s° for %s× yield
+
+  status.tieredfoundry.unchecked = Checking…
+  status.tieredfoundry.ok = Running
+  status.tieredfoundry.no_interior = The block behind the controller must be air (the inside of the foundry)
+  status.tieredfoundry.too_wide = The inside is wider than 7 blocks
+  status.tieredfoundry.blocked_interior = Something is in the way inside the foundry
+  status.tieredfoundry.bad_floor = Floor block at %s must be a heater: the whole floor under the inside is heaters
+  status.tieredfoundry.bad_ring = Block at %s, in the ring around the heaters, must be bricks, an air intake, or a fluid port (lava input)
+  status.tieredfoundry.bad_corner = Corner at %s must be a wall of the foundry's bricks (Brick Wall, or Fire Brick Wall for fire bricks)
+  status.tieredfoundry.mixed_heaters = Mixed heaters at %s: the floor is all solid fuel heaters or all lava heaters
+  status.tieredfoundry.bad_wall = Wall block at %s must be bricks, a fluid port or a hatch
+  status.tieredfoundry.two_controllers = A second controller is in the wall at %s
+  status.tieredfoundry.mixed_bricks = Mixed bricks at %s: use one kind throughout
+  status.tieredfoundry.shared_part = The block at %s belongs to another foundry
+  status.tieredfoundry.no_heaters = No heaters in the floor
+  status.tieredfoundry.lava_needs_fire_bricks = Lava heaters only work in a fire brick foundry
+  status.tieredfoundry.no_fuel = Out of fuel: put fuel in a solid fuel heater
+  status.tieredfoundry.no_lava = Out of lava: pipe lava into a fluid port in the ring around the heaters
+  status.tieredfoundry.no_fuel_or_lava = Out of fuel and lava
+  status.tieredfoundry.full = Full: drain some metal out
+  status.tieredfoundry.too_hot_for_tier = %s needs hotter bricks than these
+  status.tieredfoundry.needs_more_heat = %s needs more heat (better fuel, a fan or lava)
+  status.tieredfoundry.needs_agitator = Ready to alloy: put a %s-layer Foundry Agitator up the middle of the inside and turn it
+  status.tieredfoundry.agitator_size = Agitator off-centre: move it to where a %s-wide drum fits the inside
+  status.tieredfoundry.agitator_layers = Agitator too short: this foundry needs %s layers, the top one level with the top of the inside
+  status.tieredfoundry.agitator_top = Agitator too low: its top layer must be level with the top of the inside, under the shaft
+  status.tieredfoundry.agitator_slow = Agitator too slow: turn it at %s RPM or more (or it is overstressed)
+
+  emi.category.tieredfoundry.melting = Foundry Melting
+  emi.category.tieredfoundry.alloying = Foundry Alloying
+  emi.category.tieredfoundry.casting_table = Table Casting
+  emi.category.tieredfoundry.casting_basin = Cauldron Casting
+  emi.tieredfoundry.temp = Temp: %s°C
+  emi.tieredfoundry.temp_fan = %s°C + fan
+  emi.tieredfoundry.ore = Ore up to ×%s
+  emi.tieredfoundry.alloy_temp = %s°, needs an agitator
+  emi.tieredfoundry.needs = %s°C: %s
+  emi.tieredfoundry.amount = %s mB
+  emi.tieredfoundry.fans = ×%s
+  emi.tieredfoundry.fans_tip = %s encased fan(s) blowing into an air intake at 256 RPM (slower fans add less heat)
+  emi.tieredfoundry.fuel_tip = Fuel for the heaters: this or anything hotter
+  emi.tieredfoundry.lava_tip = Lava piped into a fluid port in the ring around the heaters
+  emi.tieredfoundry.agitator_tip = A turning Foundry Agitator inside mixes the metals
+  emi.tieredfoundry.too_hot = %s°C: hotter than any foundry gets
+  emi.tieredfoundry.brick.1 = Bricks
+  emi.tieredfoundry.brick.2 = Fire Bricks
+  emi.info.tieredfoundry.sand_cast = Put an ingot, nugget, plate, gem or Silent Gear part on a casting table, then click it with sand: you get the item back and a sand cast that breaks after one pour.
+  emi.info.tieredfoundry.structure1 = Foundry: put the controller in a wall facing out. Behind it, an inside of air up to 7×7 and 8 tall.
+  emi.info.tieredfoundry.structure2 = Floor under the inside: all heaters (solid fuel or lava). Around it, a ring of bricks; air intakes go in this ring. Walls all round: bricks, Reinforced Foundry Glass, fluid ports or hatches. Every corner, top to bottom, is a wall block: Brick Wall (Fire Brick Wall in a fire brick foundry).
+  emi.info.tieredfoundry.structure3 = One kind of brick throughout. Vanilla bricks: tier 1, up to 1300°, ores ×1.2. A Create fan blowing into an air intake: tier 1.5, more heat, ores ×1.4, slower heat loss.
+  emi.info.tieredfoundry.structure4 = Fire bricks (Fire Clay on a casting table glazed with 250 mB of molten glass, 4 to a block): tier 2, up to 1900°, lava heaters, ores ×1.6, and they hold heat longer. Fuel use grows by one heater's worth per 9 heaters.
+  emi.info.tieredfoundry.structure5 = Alloying needs a Foundry Agitator turning inside: a column up the middle, the top layer level with the top of the inside and turned from above by a shaft or gearbox. Its drum is the largest odd square that fits the inside (1×1, 3×3 or 5×5) and it needs as many layers as it is wide, or the full inside height in a lower foundry. At least 16 RPM; faster and bigger mixes more, and each layer adds stress.
+  emi.info.tieredfoundry.casting1 = A tap on a fluid port pours into the casting table or cauldron below: click it or pulse it with redstone. Molten metal in a cauldron cools into a block; take it by hand or with a hopper underneath.
+  emi.info.tieredfoundry.casting2 = Sneak-click a casting table or molten cauldron with a filled bucket or tank to only accept that fluid; sneak-click with an empty hand to clear.
+
+  tieredfoundry.ponder.foundry.header = Building a Foundry
+  tieredfoundry.ponder.foundry.text_1 = A foundry stands on a floor of heaters, one under every block of the inside, up to 7 by 7
+  tieredfoundry.ponder.foundry.text_2 = Ring the heaters with bricks
+  tieredfoundry.ponder.foundry.text_3 = Build the walls on the ring, up to 8 tall, with a Brick Wall up every corner
+  tieredfoundry.ponder.foundry.text_4 = Put the Foundry Controller in a wall, facing out. Its screen takes the items to melt and the fuel
+  tieredfoundry.ponder.foundry.text_5 = With fuel and something to melt, the heaters light and the foundry heats up
+  tieredfoundry.ponder.foundry.text_6 = Foundries can be upgraded: blow a fan into an air intake, rebuild in fire bricks with lava heaters, add an agitator to alloy, and pour the metal out through fluid ports
+  tieredfoundry.ponder.fluid_port.header = Getting the Metal Out
+  tieredfoundry.ponder.fluid_port.text_1 = Fluid I/O Ports go in the walls. Above the bottom row they let molten metal out, and take it back in
+  tieredfoundry.ponder.fluid_port.text_2 = A tap on a port pours into what is below it. Click the tap, or give it a redstone pulse
+  tieredfoundry.ponder.fluid_port.text_3 = On a casting table, a cast shapes it: ingots, nuggets, plates, gems or tool parts
+  tieredfoundry.ponder.fluid_port.text_4 = Pour into a plain cauldron for blocks: the metal cools in it. Take the block by hand, or with a hopper underneath
+  tieredfoundry.ponder.fluid_port.text_5 = A port in the ring around the heaters, level with the floor, is the lava input instead: see Lava Heaters
+  tieredfoundry.ponder.lava_heater.header = Lava Heaters
+  tieredfoundry.ponder.lava_heater.text_1 = Lava heaters make the floor of a fire brick foundry, the hottest kind
+  tieredfoundry.ponder.lava_heater.text_2 = Every brick is a fire brick, with Fire Brick Walls up the corners
+  tieredfoundry.ponder.lava_heater.text_3 = Feed them lava through a Fluid I/O Port in the ring around them, level with the floor: pipe it in, or pour it in with a bucket
+  tieredfoundry.ponder.lava_heater.text_4 = They burn the lava slowly and run hotter than any solid fuel
+  tieredfoundry.ponder.air_intake.header = Blowing Air into a Foundry
+  tieredfoundry.ponder.air_intake.text_1 = Air Intakes take the place of a brick in the ring around the heaters, along a side, not at a corner
+  tieredfoundry.ponder.air_intake.text_2 = Blow an encased fan into it. Forced air makes the foundry hotter (faster fans, more heat) and gets more metal out of ores
+  tieredfoundry.ponder.air_intake.text_3 = Smoke billows out of the open top. More fans in more intakes: more smoke, and the foundry loses its heat more slowly
+  tieredfoundry.ponder.air_intake.text_4 = Better bricks cut heat loss too: fire bricks lose heat 40% slower than plain bricks
+  tieredfoundry.ponder.foundry_agitator.header = Alloying with a Foundry Agitator
+  tieredfoundry.ponder.foundry_agitator.text_1 = A foundry only makes alloys while a Foundry Agitator turns inside it
+  tieredfoundry.ponder.foundry_agitator.text_2 = Stack agitator layers up the middle of the inside, the top one level with the top of the inside
+  tieredfoundry.ponder.foundry_agitator.text_3 = Each layer opens into the largest odd square that fits the inside: 1x1, 3x3 or 5x5 (a 4x4 inside takes a 3x3)
+  tieredfoundry.ponder.foundry_agitator.text_4 = It needs as many layers as it is wide (three for a 3x3), or the full inside height in a lower foundry
+  tieredfoundry.ponder.foundry_agitator.text_5 = Turn the top layer from above with a shaft or gearbox. The layers pass the rotation down the column
+  tieredfoundry.ponder.foundry_agitator.text_6 = With the metals of an alloy molten inside and the heat for it, the turning drum mixes them
+  tieredfoundry.ponder.foundry_agitator.text_7 = Faster turning mixes more each cycle, and a bigger drum more again. Below 16 RPM it doesn't mix at all
+  tieredfoundry.ponder.foundry_agitator.text_8 = Every layer adds stress, more for a bigger drum: check it with Engineer's Goggles
+
+--- Text in code ---
+  [dev/empengines/tieredfoundry/block/entity/ControllerBlockEntity.java]
+    line 625: CODE: if (need > maxHeat()) { key = "too_hot_for_tier"; arg = "An alloy at " + need + "°"; }
+    line 626: CODE: else if (need > target && target > AMBIENT) { key = "needs_more_heat"; arg = "An alloy at " + need + "°"; }
+
+  [dev/empengines/tieredfoundry/client/ponder/FoundryScenes.java]
+    line 41: CODE: scene.title("foundry", "Building a Foundry");
+    line 56: A foundry stands on a floor of heaters, one under every block of the inside, up to 7 by 7
+    line 62: Ring the heaters with bricks
+    line 69: Build the walls on the ring, up to 8 tall, with a Brick Wall up every corner
+    line 75: Put the Foundry Controller in a wall, facing out. Its screen takes the items to melt and the fuel
+    line 86: With fuel and something to melt, the heaters light and the foundry heats up
+    line 90: Foundries can be upgraded: blow a fan into an air intake, rebuild in fire bricks with lava heaters, add an agitator to alloy, and pour the metal out through fluid ports
+    line 99: CODE: scene.title("fluid_port", "Getting the Metal Out");
+    line 109: Fluid I/O Ports go in the walls. Above the bottom row they let molten metal out, and take it back in
+    line 115: A tap on a port pours into what is below it. Click the tap, or give it a redstone pulse
+    line 128: On a casting table, a cast shapes it: ingots, nuggets, plates, gems or tool parts
+    line 137: Pour into a plain cauldron for blocks: the metal cools in it. Take the block by hand, or with a hopper underneath
+    line 143: A port in the ring around the heaters, level with the floor, is the lava input instead: see Lava Heaters
+    line 152: CODE: scene.title("lava_heater", "Lava Heaters");
+    line 160: Lava heaters make the floor of a fire brick foundry, the hottest kind
+    line 166: Every brick is a fire brick, with Fire Brick Walls up the corners
+    line 171: Feed them lava through a Fluid I/O Port in the ring around them, level with the floor: pipe it in, or pour it in with a bucket
+    line 181: They burn the lava slowly and run hotter than any solid fuel
+    line 190: CODE: scene.title("air_intake", "Blowing Air into a Foundry");
+    line 200: Air Intakes take the place of a brick in the ring around the heaters, along a side, not at a corner
+    line 208: Blow an encased fan into it. Forced air makes the foundry hotter (faster fans, more heat) and gets more metal out of ores
+    line 215: Smoke billows out of the open top. More fans in more intakes: more smoke, and the foundry loses its heat more slowly
+    line 219: Better bricks cut heat loss too: fire bricks lose heat 40% slower than plain bricks
+    line 229: CODE: scene.title("foundry_agitator", "Alloying with a Foundry Agitator");
+    line 246: A foundry only makes alloys while a Foundry Agitator turns inside it
+    line 259: Stack agitator layers up the middle of the inside, the top one level with the top of the inside
+    line 265: Each layer opens into the largest odd square that fits the inside: 1x1, 3x3 or 5x5 (a 4x4 inside takes a 3x3)
+    line 268: It needs as many layers as it is wide (three for a 3x3), or the full inside height in a lower foundry
+    line 275: Turn the top layer from above with a shaft or gearbox. The layers pass the rotation down the column
+    line 285: With the metals of an alloy molten inside and the heat for it, the turning drum mixes them
+    line 296: Faster turning mixes more each cycle, and a bigger drum more again. Below 16 RPM it doesn't mix at all
+    line 299: Every layer adds stress, more for a bigger drum: check it with Engineer's Goggles
+
+--- Config file comments ---
+  [dev/empengines/tieredfoundry/Config.java]
+    line 9: Heat, in degrees. A foundry melts a material once it reaches that material's melting point, and both
+    line 10: melts it faster and yields more ore the further its heat sits above that point. Reaching the top ore yield
+    line 11: takes the heat of the next tier up, so a brick foundry (even with fans) can't fully refine what a fire brick
+    line 12: CODE: "foundry can.").push("heat"); }
+    line 14: The hottest a vanilla brick foundry can reach (with max fans).
+    line 15: The hottest a fire brick foundry can reach (with max fans).
+    line 16: Base heat lava heaters reach (before fans).
+    line 17: Seconds lava heaters keep burning after there's nothing left to melt or alloy (as a solid fuel item burns out).
+    line 18: mB of lava each lit lava heater burns per second.
+    line 19: Each fan blowing in raises the reachable heat by this fraction of the heater's base (capped at fanHeatCap fans).
+    line 20: The most fans that count toward heat.
+    line 21: Degrees per second the foundry warms when it has enough heaters.
+    line 22: Degrees per second it cools.
+    line 23: The floor is all heaters; fuel and lava use go up by one heater's worth per this many heaters.
+    line 24: Heat loss of a fire brick foundry, as a fraction of a clay brick one.
+    line 25: Each fan blowing in divides heat loss by (1 + this Ã fans).
+    line 27: Melting speed and ore yield. Above a material's melting point, every heatStep degrees adds speedPerStep to
+    line 28: CODE: "melting speed (no cap) and prodPerStep to ore yield (up to maxYield).").push("melting"); }
+    line 30: Seconds an item takes to melt at exactly its melting point.
+    line 31: Degrees above the melting point per speed/yield step.
+    line 32: Added melting speed per heatStep above the melting point (uncapped).
+    line 33: Added ore yield per heatStep above the melting point. At 0.15 a base metal (melts ~1000) reaches only 1.9x
+    line 34: CODE: "at a brick foundry's hottest (1600), so full 2x yield needs the next tier's heat.").defineInRange("yieldPerStep", 0.15, 0.0, 10.0);
+    line 35: Most ore yield heat alone can reach (before additives).
+    line 36: Crushed calcite thrown into the foundry multiplies ore yield by this while charges last.
+    line 37: Most ore yield reachable with heat and additives together.
+    line 38: Ore melts one crushed calcite boosts before it's used up.
+    line 39: Most items a foundry holds (one per interior block up to this).
+    line 40: Molten capacity per interior block, in mB.
+    line 42: Pouring and casting.
+    line 44: mB a tap pours per tick.
+    line 46: Foundry Agitator: a column of agitator layers in the middle of the inside, turned from above by Create
+    line 47: rotation. A foundry only alloys while its agitator turns. The agitator is the largest odd square that fits the
+    line 48: CODE: "inside (1x1, 3x3 or 5x5) and needs as many layers as it is wide, or the full inside height if the foundry is lower.").push("agitator"); }
+    line 50: Slowest RPM that still mixes.
+    line 51: Alloy batches mixed every half second by a 3x3 agitator at 256 RPM. Scales with RPM and
+    line 52: CODE: "with the agitator's width (a 1x1 mixes a third as much, a 5x5 five thirds); never below one batch.").defineInRange("batchesAt256", 10, 1, 1000);
+    line 53: Stress impact (SU per RPM) of each 1x1 agitator layer.
+    line 54: Stress impact (SU per RPM) of each 3x3 agitator layer.
+    line 55: Stress impact (SU per RPM) of each 5x5 agitator layer.
+    line 57: Base heat each solid fuel reaches before fans. A foundry melts a material once its heat reaches that
+    line 58: material's melting point, so these set the no-fan floor of each tier: with no fans a brick foundry sits at
+    line 59: CODE: "its hottest fuel's heat, and fans then multiply up to the tier's cap above.").push("fuel"); }
+    line 61: Coal and coal block.
+    line 62: Charcoal.
+    line 63: Blaze rod.
+    line 64: Any other furnace fuel.
+
+====================================================================================================
+SILENT RAIDS  (silentraids)
+====================================================================================================
+
+--- Names and translations: assets/silentraids/lang/en_us.json (1) ---
+  emi.category.silentraids.part_casting = Silent Gear Casting and Coating
+
+--- Text in code (compiled) ---
+  [dev/empengines/silentraids/ApothBridge.class]
+    Silent Apotheosis Raids: no Apotheosis name generator, Elites keep plain names
+    Silent Apotheosis Raids: couldn't hook into Apotheosis (tiers, gems and Invaders are off)
+    Couldn't set the Apotheosis world tier of {}
+    Couldn't roll an Apotheosis gem
+    Couldn't create an Apotheosis Invader
+    Couldn't create an Apotheosis Elite
+    Couldn't name an Elite
+
+  [dev/empengines/silentraids/Commands.class]
+    Hold a Silent Gear tool, weapon or armour piece.
+    Level set.
+    Forced night raid stopped (a natural one keeps going until dawn).
+    Night raid started (ends after 10 minutes, at dawn, or with /silentraids nightraid stop).
+
+  [dev/empengines/silentraids/Config.class]
+    Night raids: when they come and what happens on the night.
+    A night raid comes every this many nights (5 = nights 5, 10, 15...). Counted from the Overworld's day count.
+    Beds can't be slept in on a night raid night.
+    Raiders spawn at least this many blocks from the player...
+    ...and at most this many.
+    Players closer than this to each other share one siege (one set of waves, a bit bigger).
+    Most raiders alive at once in one siege; the next wave waits until there's room.
+    Seconds before the next wave comes even if the last one isn't beaten.
+    Chance of a Sigil of Socketing for each player who beats every wave of a night raid.
+    Raiders breaking into bases.
+    Seconds a raider takes to break one block. Only plain Minecraft blocks without a block entity can be
+    broken: never chests, furnaces, beds or other containers, and never blocks from Create, Create: New Age,
+    the foundry or any other mod. Obsidian and the blocks in the tag silentraids:siege_proof can't be broken either.
+    Broken blocks drop as items (so you can put them back).
+    Automatic Apotheosis world tier. Every player moves up on their own; nobody can pick a tier by hand.
+    A tier needs its hours of play AND its milestone.
+    Hours of play for Frontier.
+    Hours of play for Ascent (and having been to the Nether).
+    Hours of play for Summit (and having killed the Wither).
+    Hours of play for Pinnacle (and having been to the End).
+    Hours of play at which a Pinnacle player's sieges are at their hardest.
+    Silent Gear levels: tools, weapons and armour (not curios) gain XP by being used.
+    Bonus to every stat per level (0.05 = +5%): durability, mining speed, damage, armour, toughness...
+    Highest level for each world tier: Haven, Frontier, Ascent, Summit, Pinnacle.
+    Levels that give the item a new Apotheosis gem socket.
+    XP needed per level = 100 x (level + 1)^1.5 x this. Higher = slower levelling.
+    XP for mining a block with the right tool.
+    XP for mining an ore (#c:ores).
+    XP per point of damage dealt to a monster (weapons) or taken from a mob (each armour piece worn).
+
+  [dev/empengines/silentraids/SableCheck.class]
+    Silent Apotheosis Raids: couldn't check for Sable ships (players on ships will get sieges too)
+
+  [dev/empengines/silentraids/compat/emi/GearRecipesEmi.class]
+    Skipped {} in EMI: {}
+    Added {} per-material Silent Gear recipes to EMI
+    No part swaps shown for {}: {}
+    No tier upgrades shown for {}: {}
+
+  [dev/empengines/silentraids/compat/emi/SilentRaidsEmiPlugin.class]
+    Coating: put a Silent Gear tool, weapon or armour piece on a casting table and pour molten metal over it.
+    It comes out coated with that metal and fully repaired, for one ingot's (or gem's) worth of fluid (90 mB).
+    This is the only way to coat gear. The foundry has to be hot enough to melt the metal first.
+    Vanilla tools and armour can't be made. Any you find turn into their Silent Gear versions in your inventory, keeping enchantments and wear.
+    Iron tier and below: craft Silent Gear tools and armour from the material and sticks, in the vanilla shapes.
+    Above iron, the head (or plates) is cast at the foundry; the tool is then head + rod in the crafting grid.
+    Upgrade finished gear in the crafting grid: gear + a rod, tip, grip or binding swaps that part. Rods and tips of any castable metal are cast at the foundry.
+
+  [dev/empengines/silentraids/gear/GearLevels$Events.class]
+    Sigil socket used
+    Level 
+       /  XP
+    +% to all stats
+
+  [dev/empengines/silentraids/gear/GearLevels.class]
+    Your 
+     It has a new gem socket.
+     reached level !
+     It has  new gem sockets.
+
+  [dev/empengines/silentraids/gear/VanillaToSilent$Loader.class]
+    Silent Gear's ConversionRecipe has changed; vanilla gear won't be converted
+    Bad gear conversion {}
+    {} vanilla items convert to Silent Gear
+
+  [dev/empengines/silentraids/gear/VanillaToSilent.class]
+    Couldn't convert {} to Silent Gear
+
+  [dev/empengines/silentraids/siege/BloodMoon.class]
+    Raiders will come tomorrow night. Fortify your base, or take to the skies.
+     The last raiders melt into the dawn.
+    Night Raid - Survived!
+     (they wait for you to land)
+     - the final wave
+    You held out against the night raid!
+    You found a Sigil of Socketing among the fallen.
+    You hear them breaking into your walls...
+    A night raid is under way.
+    Raiders come tonight.
+    The next night raid is tomorrow night.
+    World tier: 
+      (threat %.2f, %d waves, gear up to level %d, %.1f h played)
+
+    You can't sleep through a night raid.
+    A Night Raid is coming - beds won't help you tonight
+    The night raid is over.
+    Wave  of 
+    Night Raid -  - Raiders: 
+    Night Raid - 
+    The next night raid is in  nights.
+
+  [dev/empengines/silentraids/siege/RaidMobs.class]
+    Elite 
+
+  [dev/empengines/silentraids/siege/Siege.class]
+    Night Raid
+
+  [dev/empengines/silentraids/tier/PlayerTier.class]
+    Top tier reached.
+    visit the Nether
+    kill the Wither
+    visit the End
+    Next: 
+    %.1f more hours of play
+    , and 
+    any moment now
+    World Tier: 
+    Gems are richer, night raids are harder, gear can level higher
+    Your world tier is now 
+    Haven
+    Frontier
+    Ascent
+    Summit
+    Pinnacle
+    . Gear can reach level .
+
+====================================================================================================
+ESTROGEN DEER  (estrogen_deer)
+====================================================================================================
+
+--- Names and translations: assets/estrogen_deer/lang/en_us.json (9) ---
+  item.estrogen_deer.deer_urine_bottle = Deer Urine Bottle
+  item.estrogen_deer.deer_urine_bucket = Bucket of Deer Urine
+  item.estrogen_deer.filtrated_deer_urine_bucket = Bucket of Filtrated Deer Urine
+
+  block.estrogen_deer.deer_urine = Deer Urine
+  block.estrogen_deer.filtrated_deer_urine = Filtrated Deer Urine
+
+  fluid.estrogen_deer.deer_urine = Deer Urine
+  fluid.estrogen_deer.filtrated_deer_urine = Filtrated Deer Urine
+
+  fluid_type.estrogen_deer.deer_urine = Deer Urine
+  fluid_type.estrogen_deer.filtrated_deer_urine = Filtrated Deer Urine
+
+--- Text in code (compiled) ---
+  [dev/empengines/estrogendeer/DrainMilking.class]
+    Bad drain_milking rule {}: {}
+
+====================================================================================================
+WEATHERED MAPS  (weatheredmaps)
+====================================================================================================
+
+--- Names and translations: assets/weatheredmaps/lang/en_us.json (12) ---
+  item.weatheredmaps.weathered_dungeon_map = Weathered Dungeon Map
+  item.weatheredmaps.weathered_dungeon_map.desc = Sealed. Leads to a mineshaft, ancient city or trial chamber.
+  item.weatheredmaps.weathered_dungeon_map.unrolled = Dungeon Map
+  item.weatheredmaps.weathered_pillager_map = Weathered Pillager Map
+  item.weatheredmaps.weathered_pillager_map.desc = Sealed. Leads to a pillager outpost or mansion.
+  item.weatheredmaps.weathered_pillager_map.unrolled = Pillager Base Map
+  item.weatheredmaps.weathered_fort_map = Weathered Fort Map
+  item.weatheredmaps.weathered_fort_map.desc = Sealed. Leads to a hostile keep, garrison or fort.
+  item.weatheredmaps.weathered_fort_map.unrolled = Hostile Fort Map
+  item.weatheredmaps.weathered_map.hint = Use to unroll it
+  item.weatheredmaps.weathered_map.unrolled = The map unrolls, its markings sharpen...
+  item.weatheredmaps.weathered_map.nothing = The markings match nothing within reach of here.
+
+--- Text in code (compiled) ---
+  [dev/empengines/weatheredmaps/WeatheredMapItem.class]
+    Weathered map search for {} failed
+
+====================================================================================================
+PACK TEXT (KubeJS: renamed items and messages)
+====================================================================================================
+
+--- pack/kubejs/assets/create/lang/en_us.json ---
+  item.create.precision_mechanism = Brass Mechanism
+  item.create.incomplete_precision_mechanism = Incomplete Brass Mechanism
+  block.create.andesite_casing = Andesite Machine Casing
+  block.create.copper_casing = Waterproof Casing
+
+--- pack/kubejs/assets/createmechanisms/lang/en_us.json ---
+  item.createmechanisms.wooden_mechanism = Andesite Mechanism
+  item.createmechanisms.incomplete_wooden_mechanism = Incomplete Andesite Mechanism
+  item.createmechanisms.fluid_mechanism = Waterproof Mechanism
+  item.createmechanisms.incomplete_fluid_mechanism = Incomplete Waterproof Mechanism
+
+--- pack/kubejs/assets/emp_engines/lang/en_us.json ---
+  enchantment.emp_engines.soulbound = Soulbound
+
+--- pack/kubejs/assets/silentgear/lang/en_us.json ---
+  material.group.silentgear.emp_cast_only = Cast-only (above iron)
+
+--- pack/kubejs/assets/sophisticatedstorage/lang/en_us.json ---
+  block.sophisticatedstorage.gold_barrel = %s%sBrass Barrel
+  block.sophisticatedstorage.limited_gold_barrel_1 = Limited %s%sBrass Barrel I
+  block.sophisticatedstorage.limited_gold_barrel_2 = Limited %s%sBrass Barrel II
+  block.sophisticatedstorage.limited_gold_barrel_3 = Limited %s%sBrass Barrel III
+  block.sophisticatedstorage.limited_gold_barrel_4 = Limited %s%sBrass Barrel IV
+  block.sophisticatedstorage.gold_chest = %s%sBrass Chest
+  item.sophisticatedstorage.gold_shulker_box = Brass Shulker Box
+  block.sophisticatedstorage.gold_shulker_box = Brass Shulker Box
+  item.sophisticatedstorage.basic_to_gold_tier_upgrade = Basic to Brass Tier Upgrade
+  item.sophisticatedstorage.iron_to_gold_tier_upgrade = Iron to Brass Tier Upgrade
+  item.sophisticatedstorage.gold_to_diamond_tier_upgrade = Brass to Diamond Tier Upgrade
+  item.sophisticatedstorage.gold_to_netherite_tier_upgrade = Brass to Netherite Tier Upgrade
+  sophisticatedstorage.configuration.goldBarrel = Brass Barrel
+  sophisticatedstorage.configuration.limitedGoldBarrel1 = Limited Brass Barrel I
+  sophisticatedstorage.configuration.limitedGoldBarrel2 = Limited Brass Barrel II
+  sophisticatedstorage.configuration.limitedGoldBarrel3 = Limited Brass Barrel III
+  sophisticatedstorage.configuration.limitedGoldBarrel4 = Limited Brass Barrel IV
+  sophisticatedstorage.configuration.goldChest = Brass Chest
+  sophisticatedstorage.configuration.goldShulkerBox = Brass Shulker Box
+
+--- pack/kubejs/server_scripts/global_unlocks.js ---
+    line 29: The ${label} is now open to everyone.
+    line 29: The ${label} has been sealed.
+    line 47: ${name}: open / sealed   (${...} is filled in by the script)
+
+--- Armory research (tools/guns/build_guns.py, written into each gun class's research) ---
+    title: the class name (Pistols, Rifles, ...)
+    description: Lets your team build <class> at the Point Blank workstation. Found only as a blueprint in chests out in the world.
+

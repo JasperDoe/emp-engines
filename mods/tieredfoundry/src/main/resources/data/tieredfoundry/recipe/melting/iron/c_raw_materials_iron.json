@@ -7,6 +7,6 @@
     "id": "tieredfoundry:molten_iron",
     "amount": 90
   },
-  "temperature": 950,
+  "temperature": 1000,
   "ore": true
 }

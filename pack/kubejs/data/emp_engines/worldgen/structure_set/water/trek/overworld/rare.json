@@ -1,0 +1,37 @@
+{
+  "structures": [
+    {
+      "structure": "trek:overworld/rare/cottage_island",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/rare/tower_island",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/rare/mushroom_island",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/rare/sleepy_island",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/rare/villager_island",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 24,
+    "spread_type": "linear",
+    "salt": 195569840,
+    "frequency_reduction_method": "default",
+    "frequency": 0.35,
+    "exclusion_zone": {
+      "chunk_count": 6,
+      "other_set": "minecraft:villages"
+    }
+  }
+}

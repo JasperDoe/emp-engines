@@ -9,6 +9,9 @@ displayName="Tiered Foundry"
 credits="Placeholder block, cast and molten fluid textures from Tinkers' Construct by SlimeKnights (MIT License)."
 description='''A foundry that grows in tiers: vanilla bricks and solid fuel heaters, a Create fan blowing into an air intake for alloying, fire bricks glazed with molten glass and lava heaters fed by Create pipes. Melts raw and crushed ores with a bonus per tier, casts ingots, nuggets, plates and blocks, with gold and sand casts and fluid filters.'''
 
+[[mixins]]
+config="tieredfoundry.mixins.json"
+
 [[dependencies.tieredfoundry]]
 modId="neoforge"
 type="required"

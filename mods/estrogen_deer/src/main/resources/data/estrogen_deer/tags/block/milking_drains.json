@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "create:item_drain",
+      "required": false
+    }
+  ]
+}

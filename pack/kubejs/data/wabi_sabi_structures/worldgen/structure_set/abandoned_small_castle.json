@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:abandoned_small_castle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 90,
+    "separation": 70,
+    "salt": 85683942,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

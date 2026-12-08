@@ -1,0 +1,114 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "expresearch:researched_blueprint",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "expresearch:research": "emp_engines:guns_pistols"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expresearch:researched_blueprint",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "expresearch:research": "emp_engines:guns_smgs"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expresearch:researched_blueprint",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "expresearch:research": "emp_engines:guns_shotguns"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expresearch:researched_blueprint",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "expresearch:research": "emp_engines:guns_rifles"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expresearch:researched_blueprint",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "expresearch:research": "emp_engines:guns_marksman"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expresearch:researched_blueprint",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "expresearch:research": "emp_engines:guns_lmgs"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expresearch:researched_blueprint",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "expresearch:research": "emp_engines:guns_snipers"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "expresearch:researched_blueprint",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "expresearch:research": "emp_engines:guns_launchers"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

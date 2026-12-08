@@ -1,0 +1,23 @@
+{
+  "id": "emp_engines:auto_aeronautics_x_envelope_encased_shaft",
+  "name": "Envelope Encased Shaft",
+  "type": "remi:group",
+  "contents": [
+    "aeronautics:black_envelope_encased_shaft",
+    "aeronautics:blue_envelope_encased_shaft",
+    "aeronautics:brown_envelope_encased_shaft",
+    "aeronautics:cyan_envelope_encased_shaft",
+    "aeronautics:gray_envelope_encased_shaft",
+    "aeronautics:green_envelope_encased_shaft",
+    "aeronautics:light_blue_envelope_encased_shaft",
+    "aeronautics:light_gray_envelope_encased_shaft",
+    "aeronautics:lime_envelope_encased_shaft",
+    "aeronautics:magenta_envelope_encased_shaft",
+    "aeronautics:orange_envelope_encased_shaft",
+    "aeronautics:pink_envelope_encased_shaft",
+    "aeronautics:purple_envelope_encased_shaft",
+    "aeronautics:red_envelope_encased_shaft",
+    "aeronautics:white_envelope_encased_shaft",
+    "aeronautics:yellow_envelope_encased_shaft"
+  ]
+}

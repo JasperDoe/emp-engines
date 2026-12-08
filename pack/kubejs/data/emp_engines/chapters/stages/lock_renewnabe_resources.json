@@ -1,0 +1,14 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "createoreexcavation:vein_finder",
+    "createoreexcavation:sample_drill",
+    "createoreexcavation:vein_atlas"
+  ]
+}

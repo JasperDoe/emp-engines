@@ -1,0 +1,23 @@
+{
+  "id": "emp_engines:auto_loconautics_x_small_combustion_engine",
+  "name": "Small Combustion Engine",
+  "type": "remi:group",
+  "contents": [
+    "loconautics:black_small_combustion_engine",
+    "loconautics:blue_small_combustion_engine",
+    "loconautics:brown_small_combustion_engine",
+    "loconautics:cyan_small_combustion_engine",
+    "loconautics:gray_small_combustion_engine",
+    "loconautics:green_small_combustion_engine",
+    "loconautics:light_blue_small_combustion_engine",
+    "loconautics:light_gray_small_combustion_engine",
+    "loconautics:lime_small_combustion_engine",
+    "loconautics:magenta_small_combustion_engine",
+    "loconautics:orange_small_combustion_engine",
+    "loconautics:pink_small_combustion_engine",
+    "loconautics:purple_small_combustion_engine",
+    "loconautics:red_small_combustion_engine",
+    "loconautics:white_small_combustion_engine",
+    "loconautics:yellow_small_combustion_engine"
+  ]
+}

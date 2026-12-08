@@ -1,0 +1,202 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "3b_steam_power"
+	group: "702A3E854920CEED"
+	icon: {
+		count: 1
+		id: "create:steam_engine"
+	}
+	id: "3F516C21A1D9A4B0"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"1D408503336B6F94"
+			]
+			icon: {
+				count: 1
+				id: "create:steam_engine"
+			}
+			id: "2B4F7097DF66357E"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "365018CC41842259"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5F2A357D19A41812"
+					stage: "emp_engines:steam_engines"
+					team_stage: false
+					type: "gamestage"
+				}
+				{
+					id: "20414BC931FFE9EC"
+					item: {
+						count: 1
+						id: "create:steam_engine"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"2B4F7097DF66357E"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:blaze_burner"
+			}
+			id: "79F17970A96B1755"
+			rewards: [
+				{
+					id: "6F226DF42AD28114"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "7DBF929FA7D20D94"
+					item: {
+						count: 1
+						id: "create:blaze_burner"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"2B4F7097DF66357E"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create_new_age:heater"
+			}
+			id: "59448B7E262B27E1"
+			rewards: [
+				{
+					id: "79B00148DC226E13"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "2025238CF7D5010B"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"79F17970A96B1755"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:blaze_cake"
+			}
+			id: "1E19C81A7C4187C6"
+			rewards: [
+				{
+					id: "0615E972F7EF0EAB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "627E8DA75B37BEF5"
+					item: {
+						count: 1
+						id: "create:blaze_cake"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"79F17970A96B1755"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "minecraft:lava_bucket"
+			}
+			id: "221F579A4CAEE21B"
+			rewards: [
+				{
+					id: "3403978B5F93DB02"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "5A7BB2F4B7B6CDC7"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2B4F7097DF66357E"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:fluid_tank"
+			}
+			id: "0F43B697EB2F8F45"
+			rewards: [
+				{
+					id: "569D80FF92A6E306"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "17064A6BEE74F485"
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+	]
+}

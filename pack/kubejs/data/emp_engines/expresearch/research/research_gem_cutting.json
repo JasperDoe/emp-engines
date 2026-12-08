@@ -1,0 +1,28 @@
+{
+  "category": "emp_engines:research",
+  "title": "Industrialised Magic",
+  "description": "Research crafting gems with machines.",
+  "icon": "apotheosis:gem_cutting_table",
+  "x": 4,
+  "y": 6,
+  "parents": [
+    "emp_engines:research_gems",
+    "emp_engines:brass_age"
+  ],
+  "xp": 25,
+  "samples": [
+    {
+      "item": "apotheosis:sigil_of_socketing",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_gem_cutting"
+  ]
+}

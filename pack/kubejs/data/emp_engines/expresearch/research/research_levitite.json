@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Levitite (WIP)",
+  "description": "Research blocks that float and lift ships.",
+  "icon": "aeronautics:levitite",
+  "x": 8,
+  "y": 5,
+  "parents": [
+    "emp_engines:exploration_age"
+  ],
+  "xp": 36,
+  "samples": [
+    {
+      "item": "aeronautics:end_stone_powder",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 96,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_levitite"
+  ],
+  "locks": [
+    "emp_engines:lock_research_levitite"
+  ]
+}

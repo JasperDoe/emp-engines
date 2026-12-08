@@ -22,8 +22,11 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -54,8 +57,12 @@ import java.util.WeakHashMap;
  *
  * <p>Structure: the controller sits in a wall facing out. Behind it is an interior of air, 1-7 by 1-7 and up to 8 tall.
  * The floor under the interior is bricks, heaters and air ducts; every wall ring (corners included) is bricks, drains
- * or this controller. All bricks must be the same kind: vanilla bricks make tier 1, fire bricks tier 2. A running
- * Create fan blowing into an air duct lifts a tier 1 foundry to 1.5 and allows alloying at either tier.
+ * or this controller (Foundry Glass may stand in for any wall brick). All bricks must be the same kind: vanilla bricks make tier 1, fire bricks tier 2. A running
+ * Create fan blowing into an air duct lifts a tier 1 foundry to 1.5 (more heat).
+ *
+ * <p>Alloying needs a Foundry Agitator turning inside: a column of agitator layers whose drum is the largest odd square
+ * (1, 3 or 5) that fits the inside, with as many layers as it is wide, the top one level with the top of the inside so
+ * a shaft can reach it from above. Faster turning and a bigger drum mix more per cycle.
  */
 public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
     public static final int MAX_SLOTS = 63;
@@ -64,6 +71,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
     public static final int MAX_HEIGHT = 8;
     public static final int AMBIENT = 20;
     private static final int LAVA_PER_HEATER = 4000;
+    private static final int GLUE_PER_ANIMAL = 270;   // mB of molten glue a horse or deer renders down into
 
     // ---- inventories ---------------------------------------------------------------------------------------------
     private final ItemStackHandler input = new ItemStackHandler(MAX_SLOTS) {
@@ -80,10 +88,24 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
     };
     private final List<FluidStack> molten = new ArrayList<>();
     private final IFluidHandler moltenHandler = new MoltenHandler();
+    /** Additive input (crushed calcite, more later): swallows the whole stack into yield-boost charges. */
+    private final net.neoforged.neoforge.items.IItemHandler additiveInput = new net.neoforged.neoforge.items.IItemHandler() {
+        @Override public int getSlots() { return 1; }
+        @Override public ItemStack getStackInSlot(int slot) { return ItemStack.EMPTY; }
+        @Override public int getSlotLimit(int slot) { return 64; }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return stack.is(Registry.CRUSHED_CALCITE.get()); }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (stack.isEmpty() || !isItemValid(slot, stack)) return stack;
+            if (!simulate) { additive += stack.getCount() * Config.safe(Config.ADDITIVE_CHARGES); markDirty(); }
+            return ItemStack.EMPTY;
+        }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
+    };
 
     // ---- melting state ---------------------------------------------------------------------------------------------
     private final float[] progress = new float[MAX_SLOTS];
     private final MeltingRecipe[] cached = new MeltingRecipe[MAX_SLOTS];
+    private int additive;   // crushed-calcite charges: boosts ore yield while > 0
 
     // ---- structure (server truth, synced for the screen) ------------------------------------------------------------
     private boolean formed;
@@ -106,8 +128,18 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
     private int burnTime, burnTotal, fuelTemp;
     private int fanRpm;
     private int fanCount;
+
+    // ---- agitator ------------------------------------------------------------------------------------------------------
+    private final List<BlockPos> agitators = new ArrayList<>();   // every agitator layer in the inside
+    private BlockPos agitatorTop;   // top layer of the working column, or null
+    private int agitatorWidth;      // that column's drum width (0: none)
+    private int agitatorNeed;       // drum width this inside takes
+    private int agitatorLayersNeed; // layers needed: as many as the drum is wide, or the whole inside height if lower
+    private int agitatorRpm;
+    private String agitatorProblem = "";   // why there's no working column: "", needs_agitator, agitator_size, agitator_layers, agitator_top
     private boolean solidLit, lavaLit;
     private float lavaDebt;
+    private int lavaGrace;   // ticks lava heaters keep burning after the work runs out
 
     private int ticks;
     private int recheckIn = 1;
@@ -122,6 +154,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
 
     public ItemStackHandler input() { return input; }
     public ItemStackHandler fuel() { return fuel; }
+    public net.neoforged.neoforge.items.IItemHandler additiveInput() { return additiveInput; }
     public FluidTank lava() { return lava; }
     public IFluidHandler moltenHandler() { return moltenHandler; }
     public List<FluidStack> molten() { return molten; }
@@ -130,6 +163,14 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
     public boolean fanRunning() { return fanRpm > 0; }
     public int fanRpm() { return fanRpm; }
     public int fanCount() { return fanCount; }
+    /** Drum width of the working agitator (1, 3, 5), or 0 if there's none. */
+    public int agitatorWidth() { return agitatorWidth; }
+    public int agitatorRpm() { return agitatorRpm; }
+    /** Drum width (and layer count) this foundry's inside takes. */
+    public int agitatorNeed() { return agitatorNeed; }
+    public int agitatorLayersNeed() { return agitatorLayersNeed; }
+    /** The agitator is there and turning fast enough to mix. */
+    public boolean agitating() { return agitatorWidth > 0 && agitatorRpm >= Config.safe(Config.AGITATOR_MIN_RPM); }
 
     /**
      * Client: smoke blowing up out of the open top while fans run, more and faster with more fans and higher RPM;
@@ -167,9 +208,14 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
             }
         }
     }
+    /** A Melter: the one-block foundry on a solid fuel heater (same block entity, smaller and slower). */
+    public boolean isMelter() { return getBlockState().getBlock() instanceof dev.empengines.tieredfoundry.block.MelterBlock; }
     /** 1, 1.5 or 2. */
     public float effectiveTier() { return tier >= 2 ? 2 : fanRunning() ? 1.5F : 1; }
-    public double yield() { return Config.yield(effectiveTier()); }
+    /** Ore-yield multiplier right now for a material that melts at {@code meltTemp}. */
+    public double yieldFor(int meltTemp) { return Config.yieldAt(heat, meltTemp); }
+    /** The best ore yield heat alone can reach. */
+    public double maxYield() { return Config.MAX_PROD.get(); }
     public int slotCount() { return slotCount; }
     public int capacity() { return capacity; }
     public int stored() { int s = 0; for (FluidStack f : molten) s += f.getAmount(); return s; }
@@ -226,42 +272,47 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
             sync();
             return;
         }
-        if (ticks % 10 == 0) checkFans();
+        if (ticks % 10 == 0) { checkFans(); checkAgitator(); }
 
         boolean work = hasWork();
         burnSolid(work);
         burnLava(work);
         int base = Math.max(solidLit ? fuelTemp : 0, lavaLit ? Config.LAVA_HEAT.get() : 0);
-        target = base > 0 ? Math.min(maxHeat(), base + fanBonus()) : AMBIENT;
+        target = base > 0 ? Math.min(maxHeat(), (int) Math.round(base * fanHeatMultiplier())) : AMBIENT;
         int lit = (solidLit ? solidHeaters.size() : 0) + (lavaLit ? lavaHeaters.size() : 0);
         approachTarget(Math.min(1F, lit / (float) Math.max(1, floorArea)));
 
         melt();
-        if (ticks % 10 == 0 && fanRunning()) alloy();
+        if (ticks % 10 == 0) hazard();
+        if (ticks % 10 == 0 && agitating() && !isMelter()) alloy();
         if (ticks % 20 == 0) updateStatus(work, lit);
         showLit();
         sync();
     }
 
+    /** Something to melt, or the metals of an alloy waiting with an agitator in place (heat up to its temperature). */
     private boolean hasWork() {
         for (int i = 0; i < MAX_SLOTS; i++) if (!input.getStackInSlot(i).isEmpty()) return true;
-        return fanRunning() && molten.size() >= 2;
+        return agitatorWidth > 0 && alloyInputs(false);
     }
 
+    /**
+     * A fuel item that's alight burns to the end even once the work is done; a new one is only lit for work. The hottest
+     * fuel in the slots is lit first, and if the one burning can't reach the heat the work needs while a hotter one
+     * waits, the hotter one is lit at once (the rest of the weaker one is lost).
+     */
     private void burnSolid(boolean work) {
         solidLit = false;
-        if (solidHeaters.isEmpty() || !work) return;
-        if (burnTime <= 0) {
-            for (int i = 0; i < FUEL_SLOTS; i++) {
-                ItemStack s = fuel.getStackInSlot(i);
-                int bt = s.getBurnTime(RecipeType.SMELTING);
-                if (bt <= 0) continue;
-                fuelTemp = fuelTemperature(s);
-                burnTime = burnTotal = bt;
-                ItemStack remainder = s.getCraftingRemainingItem();
-                fuel.extractItem(i, 1, false);
-                if (!remainder.isEmpty() && fuel.getStackInSlot(i).isEmpty()) fuel.setStackInSlot(i, remainder);
-                break;
+        if (solidHeaters.isEmpty()) return;
+        // a melter's fuel only burns while there's something to melt: it pauses (keeping what's left) and the melter cools
+        if (isMelter() && !work) return;
+        if (work) {
+            int best = hottestFuelSlot();
+            if (best >= 0) {
+                int bestHeat = fuelTemperature(fuel.getStackInSlot(best));
+                boolean upgrade = burnTime > 0 && bestHeat > fuelTemp
+                        && Math.min(maxHeat(), fuelTemp * fanHeatMultiplier()) < neededHeat();
+                if (burnTime <= 0 || upgrade) light(best);
             }
         }
         if (burnTime > 0) {
@@ -271,21 +322,76 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
+    /** The fuel slot whose item burns hottest, or -1. */
+    private int hottestFuelSlot() {
+        int best = -1, heat = -1;
+        for (int i = 0; i < FUEL_SLOTS; i++) {
+            ItemStack s = fuel.getStackInSlot(i);
+            if (s.getBurnTime(RecipeType.SMELTING) <= 0) continue;
+            int h = fuelTemperature(s);
+            if (h > heat) { heat = h; best = i; }
+        }
+        return best;
+    }
+
+    private void light(int slot) {
+        ItemStack s = fuel.getStackInSlot(slot);
+        fuelTemp = fuelTemperature(s);
+        burnTime = burnTotal = s.getBurnTime(RecipeType.SMELTING);
+        ItemStack remainder = s.getCraftingRemainingItem();
+        fuel.extractItem(slot, 1, false);
+        if (!remainder.isEmpty() && fuel.getStackInSlot(slot).isEmpty()) fuel.setStackInSlot(slot, remainder);
+        markDirty();
+    }
+
+    /** The heat the waiting work needs: the hottest melting point among the items inside, or of an alloy that's ready. */
+    private int neededHeat() {
+        int need = 0;
+        for (int i = 0; i < MAX_SLOTS; i++) {
+            if (input.getStackInSlot(i).isEmpty()) continue;
+            MeltingRecipe r = recipeIn(i);
+            if (r != null) need = Math.max(need, r.temperature());
+        }
+        if (agitatorWidth > 0) need = Math.max(need, alloyHeat());
+        return need;
+    }
+
     /** Fuel and lava use: one step per {@code floorPerHeater} heaters (a 3x3 floor burns like one heater did). */
     private static int burnSteps(int heaters) {
         return Math.max(1, (int) Math.ceil(heaters / (double) Config.FLOOR_PER_HEATER.get()));
     }
 
-    public static int fuelTemperature(ItemStack s) {
-        if (s.is(Items.COAL) || s.is(Items.COAL_BLOCK)) return 1000;
-        if (s.is(Items.CHARCOAL)) return 900;
-        if (s.is(Items.BLAZE_ROD)) return 1100;
-        return 700;
+    /** Heat classes of fuel, hottest first: item tag tieredfoundry:fuels/&lt;name&gt; and its heat in the config. */
+    public enum Fuel {
+        BLAZE("blaze", Config.FUEL_BLAZE), COAL("coal", Config.FUEL_COAL), CHARCOAL("charcoal", Config.FUEL_CHARCOAL),
+        OTHER("other", Config.FUEL_OTHER);
+
+        public final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> tag;
+        private final net.neoforged.neoforge.common.ModConfigSpec.IntValue heat;
+
+        Fuel(String name, net.neoforged.neoforge.common.ModConfigSpec.IntValue heat) {
+            this.tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                    dev.empengines.tieredfoundry.TieredFoundry.id("fuels/" + name));
+            this.heat = heat;
+        }
+
+        public int heat() { return Config.safe(heat); }
+
+        /** Any furnace fuel that isn't in a hotter class burns as OTHER (its tag is only for display). */
+        public static Fuel of(ItemStack s) {
+            for (Fuel f : values()) if (f != OTHER && s.is(f.tag)) return f;
+            return OTHER;
+        }
     }
 
+    public static int fuelTemperature(ItemStack s) { return Fuel.of(s).heat(); }
+
+    /** Lava heaters keep burning for config lavaKeepBurning seconds after the work runs out, like a fuel item. */
     private void burnLava(boolean work) {
         lavaLit = false;
-        if (lavaHeaters.isEmpty() || tier < 2 || !work || lava.getFluidAmount() <= 0) return;
+        if (work) lavaGrace = Config.safe(Config.LAVA_KEEP) * 20;
+        else if (lavaGrace > 0) lavaGrace--;
+        if (lavaHeaters.isEmpty() || tier < 2 || (!work && lavaGrace <= 0) || lava.getFluidAmount() <= 0) return;
         lavaDebt += Config.LAVA_USE.get() * burnSteps(lavaHeaters.size()) / 20F;
         int take = (int) lavaDebt;
         if (take > 0) {
@@ -295,8 +401,12 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         lavaLit = true;
     }
 
-    private int fanBonus() {
-        return (int) Math.min(Config.FAN_MAX.get(), fanRpm / 256.0 * Config.FAN_MAX.get());
+    /** Fans raise the reachable heat: each fan up to fanHeatCap adds fanHeatBonus of the heater's base, scaled by fan speed. */
+    public double fanHeatMultiplier() {
+        if (fanCount <= 0 || fanRpm <= 0) return 1.0;
+        double speed = Math.min(1.0, fanRpm / 256.0);
+        int fans = Math.min(fanCount, Config.FAN_HEAT_CAP.get());
+        return 1.0 + Config.FAN_HEAT_BONUS.get() * fans * speed;
     }
 
     private void checkFans() {
@@ -331,32 +441,88 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     private void melt() {
-        double yield = this.yield();
-        double slow = Config.MELT_SLOW.get() * 20, fast = Config.MELT_FAST.get() * 20;
+        double baseTicks = Config.MELT_BASE.get() * 20;
         for (int i = 0; i < MAX_SLOTS; i++) {
             if (input.getStackInSlot(i).isEmpty()) continue;
             MeltingRecipe r = recipeIn(i);
             if (r == null || heat < r.temperature()) continue;
             if (progress[i] < 1) {
-                double over = Math.min(1, Math.max(0, (heat - r.temperature()) / 600.0));
-                progress[i] = Math.min(1, progress[i] + (float) (1 / (slow + (fast - slow) * over)));
+                double speed = Config.speedAt(heat, r.temperature());   // 1x at the melting point, faster above it
+                if (isMelter()) speed *= Config.MELTER_SPEED.get();
+                progress[i] = Math.min(1, progress[i] + (float) (speed / baseTicks));
                 dirty = true;
             }
             if (progress[i] >= 1) {
-                FluidStack out = r.result().copyWithAmount(r.amount(yield));
+                double y = Config.yieldAt(heat, r.temperature());
+                boolean boost = r.ore() && additive > 0;
+                if (boost) y = Math.min(Config.safe(Config.ADDITIVE_CAP), y * Config.safe(Config.ADDITIVE_MULT));
+                FluidStack out = r.result().copyWithAmount(r.amount(y));
                 if (fill(out, false) == out.getAmount()) {
                     fill(out, true);
                     input.setStackInSlot(i, ItemStack.EMPTY);
+                    if (boost) { additive--; markDirty(); }
                 }
             }
         }
+    }
+
+    /** The open top is dangerous: smeltable items dropped in queue straight into the melt slots, and a hot foundry
+     * burns any living thing that falls in — far worse when it holds molten metal. */
+    private void hazard() {
+        if (level == null || level.isClientSide || !formed) return;
+        AABB box = new AABB(min.getX(), min.getY(), min.getZ(), max.getX() + 1, max.getY() + 1, max.getZ() + 1);
+
+        for (ItemEntity ie : level.getEntitiesOfClass(ItemEntity.class, box)) {
+            if (!ie.isAlive() || ie.hasPickUpDelay()) continue;
+            ItemStack st = ie.getItem();
+            if (st.is(Registry.CRUSHED_CALCITE.get())) {   // additive: stored as yield-boost charges, not melted
+                additive += st.getCount() * Config.safe(Config.ADDITIVE_CHARGES);
+                ie.discard();
+                markDirty();
+                continue;
+            }
+            if (melting(st) == null) continue;
+            ItemStack left = st.copy();
+            for (int i = 0; i < slotCount && !left.isEmpty(); i++) left = input.insertItem(i, left, false);
+            if (left.getCount() != st.getCount()) {
+                if (left.isEmpty()) ie.discard(); else ie.setItem(left);
+            }
+        }
+
+        List<LivingEntity> living = level.getEntitiesOfClass(LivingEntity.class, box);
+        float over = heat - AMBIENT;
+        if (over < 200 && stored() == 0) return;   // a foundry burns what falls in while it's hot, or while it holds molten
+        boolean hasMolten = stored() > 0;
+        var src = hasMolten ? level.damageSources().lava() : level.damageSources().inFire();
+        float dmg = 1F + over / 300F + (hasMolten ? 3F : 0F);
+        for (LivingEntity e : living) {
+            if (e.isSpectator() || e.fireImmune()) continue;
+            if (e instanceof Player p && p.isCreative()) continue;
+            String glue = glueFluid(e);
+            e.setRemainingFireTicks(Math.max(e.getRemainingFireTicks(), 160));
+            e.hurt(src, dmg);
+            // a horse or deer rendered down in the foundry becomes molten glue
+            if (glue != null && e.isDeadOrDying()) {
+                dev.empengines.tieredfoundry.Molten m = dev.empengines.tieredfoundry.Molten.get(glue);
+                if (m != null) fill(new net.neoforged.neoforge.fluids.FluidStack(m.source, GLUE_PER_ANIMAL), true);
+                e.discard();
+            }
+        }
+    }
+
+    /** The molten-glue fluid name a dying animal yields in the foundry, or null for anything else. */
+    private static String glueFluid(LivingEntity e) {
+        if (e instanceof net.minecraft.world.entity.animal.horse.Horse) return "horse_glue";
+        var key = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
+        if (key != null && key.getNamespace().equals("naturalist") && key.getPath().contains("deer")) return "deer_glue";
+        return null;
     }
 
     private void alloy() {
         for (RecipeHolder<AlloyRecipe> h : level.getRecipeManager().getAllRecipesFor(Registry.ALLOYING.get())) {
             AlloyRecipe r = h.value();
             if (heat < r.temperature()) continue;
-            int times = 10;
+            int times = alloyBatches();
             List<FluidStack> using = new ArrayList<>();
             int consumed = 0;
             for (SizedFluidIngredient in : r.inputs()) {
@@ -378,6 +544,50 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
+    /** Batches per mixing cycle: config batchesAt256 for a 3x3 drum at 256 RPM, scaled by RPM and drum width. */
+    public int alloyBatches() {
+        double n = Config.safe(Config.ALLOY_BATCHES) * Math.min(256, agitatorRpm) / 256.0 * agitatorWidth / 3.0;
+        return Math.max(1, (int) Math.round(n));
+    }
+
+    /** The temperature of an alloy whose inputs are all in the foundry (the lowest, if several), or 0. */
+    private int alloyHeat() {
+        if (molten.size() < 2) return 0;
+        int best = 0;
+        for (RecipeHolder<AlloyRecipe> h : level.getRecipeManager().getAllRecipesFor(Registry.ALLOYING.get())) {
+            AlloyRecipe r = h.value();
+            List<FluidStack> using = new ArrayList<>();
+            boolean all = true;
+            for (SizedFluidIngredient in : r.inputs()) {
+                FluidStack match = null;
+                for (FluidStack f : molten) if (in.ingredient().test(f) && !using.contains(f) && f.getAmount() >= in.amount()) { match = f; break; }
+                if (match == null) { all = false; break; }
+                using.add(match);
+            }
+            if (all && (best == 0 || r.temperature() < best)) best = r.temperature();
+        }
+        return best;
+    }
+
+    /** An alloy recipe whose inputs are all in the foundry (and, if {@code hotEnough}, whose heat is reached). */
+    private boolean alloyInputs(boolean hotEnough) {
+        if (molten.size() < 2) return false;
+        for (RecipeHolder<AlloyRecipe> h : level.getRecipeManager().getAllRecipesFor(Registry.ALLOYING.get())) {
+            AlloyRecipe r = h.value();
+            if (hotEnough && heat < r.temperature()) continue;
+            List<FluidStack> using = new ArrayList<>();
+            boolean all = true;
+            for (SizedFluidIngredient in : r.inputs()) {
+                FluidStack match = null;
+                for (FluidStack f : molten) if (in.ingredient().test(f) && !using.contains(f) && f.getAmount() >= in.amount()) { match = f; break; }
+                if (match == null) { all = false; break; }
+                using.add(match);
+            }
+            if (all) return true;
+        }
+        return false;
+    }
+
     /** Adds molten fluid; returns how much fits. */
     public int fill(FluidStack fs, boolean execute) {
         if (fs.isEmpty()) return 0;
@@ -391,7 +601,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         return amount;
     }
 
-    /** Moves the fluid at this index to the bottom, so drains pour it first. */
+    /** Moves the fluid at this index to the bottom, so fluid ports pour it first. */
     public void moveToBottom(int index) {
         if (index <= 0 || index >= molten.size()) return;
         molten.add(0, molten.remove(index));
@@ -409,6 +619,17 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
                 MeltingRecipe r = input.getStackInSlot(i).isEmpty() ? null : recipeIn(i);
                 if (r != null && r.temperature() > maxHeat()) { key = "too_hot_for_tier"; arg = input.getStackInSlot(i).getHoverName().getString(); break; }
                 if (r != null && r.temperature() > target && target > AMBIENT) { key = "needs_more_heat"; arg = input.getStackInSlot(i).getHoverName().getString(); break; }
+            }
+            // everything for an alloy is in: say what stops it (no working agitator, too slow, not hot enough). Checked
+            // whatever the heat: without an agitator the foundry doesn't heat for an alloy at all
+            if (key.equals("ok") && alloyInputs(false)) {
+                if (agitatorWidth <= 0) { key = agitatorProblem.isEmpty() ? "needs_agitator" : agitatorProblem; arg = String.valueOf("agitator_layers".equals(agitatorProblem) ? agitatorLayersNeed : agitatorNeed); }
+                else if (!agitating()) { key = "agitator_slow"; arg = String.valueOf(Config.safe(Config.AGITATOR_MIN_RPM)); }
+                else {
+                    int need = alloyHeat();
+                    if (need > maxHeat()) { key = "too_hot_for_tier"; arg = "An alloy at " + need + "°"; }
+                    else if (need > target && target > AMBIENT) { key = "needs_more_heat"; arg = "An alloy at " + need + "°"; }
+                }
             }
         }
         setStatus(key, arg);
@@ -436,7 +657,10 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         for (BlockPos p : solidHeaters) setPartLit(p, solidLit);
         for (BlockPos p : lavaHeaters) setPartLit(p, lavaLit);
         for (BlockPos p : ducts) setPartLit(p, fanRunning());
-        for (BlockPos p : drains) setPartLit(p, formed && !molten.isEmpty());
+        for (BlockPos p : drains) {
+            boolean lavaRow = p.getY() == min.getY() - 1;   // in the ring around the heaters
+            setPartLit(p, formed && (lavaRow ? lava.getFluidAmount() > 0 : !molten.isEmpty()));
+        }
     }
 
     private void setPartLit(BlockPos p, boolean lit) {
@@ -463,12 +687,13 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
 
     private void checkStructure() {
         if (level == null || level.isClientSide) return;
+        if (isMelter()) { checkMelter(); return; }
         List<BlockPos> solid = new ArrayList<>(), lavaH = new ArrayList<>(), duct = new ArrayList<>(), drain = new ArrayList<>();
         brick = null;
         try {
             Direction facing = getBlockState().getValue(ControllerBlock.FACING);
             BlockPos start = worldPosition.relative(facing.getOpposite());
-            if (!level.isEmptyBlock(start)) throw new Fail("no_interior", start);
+            if (!open(start)) throw new Fail("no_interior", start);
             int xn = run(start, Direction.WEST), xp = run(start, Direction.EAST);
             int zn = run(start, Direction.NORTH), zp = run(start, Direction.SOUTH);
             if (xn + xp + 1 > MAX_SIDE || zn + zp + 1 > MAX_SIDE) throw new Fail("too_wide", start);
@@ -494,6 +719,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
                 boolean corner = (x == x1 - 1 || x == x2 + 1) && (z == z1 - 1 || z == z2 + 1);
                 if (corner) { if (!isCornerWall(s, p)) throw new Fail("bad_corner", p); }
                 else if (s.getBlock() instanceof PartBlock part && part.kind == PartBlock.Kind.AIR_DUCT) { checkFree(p); duct.add(p); }
+                else if (s.getBlock() instanceof PartBlock port && port.kind == PartBlock.Kind.DRAIN) { checkFree(p); drain.add(p); }   // lava input
                 else if (!isBrick(s, p)) throw new Fail("bad_ring", p);
             }
             int top = bottom - 1;
@@ -519,15 +745,35 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
+    /** A Melter is itself the inside, standing on one solid fuel heater. */
+    private void checkMelter() {
+        brick = null;
+        BlockPos below = worldPosition.below();
+        try {
+            if (!(level.getBlockState(below).getBlock() instanceof PartBlock part && part.kind == PartBlock.Kind.SOLID_HEATER)) {
+                throw new Fail("melter_no_heater", below);
+            }
+            checkFree(below);
+            form(worldPosition, worldPosition, 1, new ArrayList<>(List.of(below)), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        } catch (Fail f) {
+            unform(f.key, f.at);
+        }
+    }
+
     private int run(BlockPos start, Direction d) {
         int n = 0;
         BlockPos p = start.relative(d);
-        while (n < MAX_SIDE && level.isEmptyBlock(p)) { n++; p = p.relative(d); }
+        while (n < MAX_SIDE && open(p)) { n++; p = p.relative(d); }
         return n;
     }
 
+    /** Inside cells are air, or an agitator layer. */
+    private boolean open(BlockPos p) {
+        return level.isEmptyBlock(p) || level.getBlockState(p).getBlock() instanceof dev.empengines.tieredfoundry.block.AgitatorBlock;
+    }
+
     private boolean layerAir(int x1, int x2, int z1, int z2, int y) {
-        for (int x = x1; x <= x2; x++) for (int z = z1; z <= z2; z++) if (!level.isEmptyBlock(new BlockPos(x, y, z))) return false;
+        for (int x = x1; x <= x2; x++) for (int z = z1; z <= z2; z++) if (!open(new BlockPos(x, y, z))) return false;
         return true;
     }
 
@@ -543,7 +789,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
                 BlockState s = level.getBlockState(p);
                 boolean corner = (x == x1 - 1 || x == x2 + 1) && (z == z1 - 1 || z == z2 + 1);
                 if (corner) { if (!isCornerWall(s, p)) throw new Fail("bad_corner", p); }
-                else if (s.getBlock() instanceof PartBlock part && part.kind == PartBlock.Kind.DRAIN) { checkFree(p); found.add(p); }
+                else if (s.getBlock() instanceof PartBlock part && part.kind.wallPart()) { checkFree(p); found.add(p); }
                 else if (!isBrick(s, p)) throw new Fail(s.getBlock() instanceof ControllerBlock ? "two_controllers" : "bad_wall", p);
             }
         } catch (Fail f) {
@@ -562,6 +808,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
 
     private boolean isBrick(BlockState s, BlockPos p) throws Fail {
         Block b = s.getBlock();
+        if (b == Registry.FOUNDRY_GLASS.get()) return true;   // a window: fits either tier, never sets the brick kind
         if (b != Blocks.BRICKS && b != Registry.FIRE_BRICKS.get()) return false;
         return sameBricks(b, p);
     }
@@ -590,9 +837,15 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         min = lo;
         max = hi;
         floorArea = (hi.getX() - lo.getX() + 1) * (hi.getZ() - lo.getZ() + 1);
-        slotCount = Math.min(Config.SLOTS.get(), volume);
-        capacity = volume * Config.MB_PER_BLOCK.get();
+        if (isMelter()) {
+            slotCount = Math.min(MAX_SLOTS, Config.MELTER_SLOTS.get());
+            capacity = Config.MELTER_CAPACITY.get();
+        } else {
+            slotCount = Math.min(Config.SLOTS.get(), volume);
+            capacity = volume * Config.MB_PER_BLOCK.get();
+        }
         lava.setCapacity(Math.max(1, lavaH.size()) * LAVA_PER_HEATER);
+        scanAgitators();
         if (!changed) return;
         List<BlockPos> all = new ArrayList<>();
         all.addAll(solid); all.addAll(lavaH); all.addAll(duct); all.addAll(drain);
@@ -622,6 +875,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         slotCount = 0;
         fanRpm = 0;
         fanCount = 0;
+        clearAgitators();
         setStatus(key, at == null ? "" : at.getX() + " " + at.getY() + " " + at.getZ());
         if (was) {
             markDirty();
@@ -637,6 +891,80 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
     private void setTier(BlockPos p, int t) {
         BlockState s = level.getBlockState(p);
         if (s.hasProperty(FoundryProps.TIER) && s.getValue(FoundryProps.TIER) != t) level.setBlock(p, s.setValue(FoundryProps.TIER, t), 3);
+    }
+
+    // ================================================================================================================
+    // agitator
+
+    /**
+     * Finds the agitator layers in the inside, sizes each column's drum to the largest odd square (up to 5) centred on
+     * it that fits the inside, and picks the working column: full drum width for this inside, at least that many
+     * layers in an unbroken run down from the top of the inside.
+     */
+    private void scanAgitators() {
+        int x1 = min.getX(), x2 = max.getX(), z1 = min.getZ(), z2 = max.getZ();
+        int w = x2 - x1 + 1, d = z2 - z1 + 1;
+        int need = Math.min(5, Math.min(w, d));
+        if (need % 2 == 0) need--;
+        agitatorNeed = need;
+        agitatorLayersNeed = Math.min(need, max.getY() - min.getY() + 1);   // a short foundry can't hold more layers than it is tall
+
+        List<BlockPos> found = new ArrayList<>();
+        for (int y = min.getY(); y <= max.getY(); y++) for (int x = x1; x <= x2; x++) for (int z = z1; z <= z2; z++) {
+            BlockPos p = new BlockPos(x, y, z);
+            if (level.getBlockState(p).getBlock() instanceof dev.empengines.tieredfoundry.block.AgitatorBlock) found.add(p);
+        }
+        for (BlockPos p : agitators) if (!found.contains(p)) setAgitatorSize(p, 1);   // gone from the inside
+        agitators.clear();
+        agitators.addAll(found);
+
+        BlockPos top = null;
+        int width = 0;
+        String problem = found.isEmpty() ? "needs_agitator" : "";
+        for (BlockPos p : found) {
+            int fit = 2 * Math.min(2, Math.min(Math.min(p.getX() - x1, x2 - p.getX()), Math.min(p.getZ() - z1, z2 - p.getZ()))) + 1;
+            setAgitatorSize(p, fit);
+            if (top != null || p.getY() != max.getY()) continue;   // the column has to reach the top, under the shaft
+            if (fit < need) { problem = "agitator_size"; continue; }
+            int layers = 0;
+            BlockPos q = p;
+            while (layers < MAX_HEIGHT && q.getY() >= min.getY() && found.contains(q)) { layers++; q = q.below(); }
+            if (layers < agitatorLayersNeed) { problem = "agitator_layers"; continue; }
+            top = p;
+            width = fit;
+        }
+        if (top == null && problem.isEmpty()) problem = "agitator_top";
+        if (top != null) problem = "";
+        if (!java.util.Objects.equals(top, agitatorTop) || width != agitatorWidth || !problem.equals(agitatorProblem)) {
+            agitatorTop = top;
+            agitatorWidth = width;
+            agitatorProblem = problem;
+            checkAgitator();
+            markDirty();
+        }
+    }
+
+    private void clearAgitators() {
+        for (BlockPos p : agitators) setAgitatorSize(p, 1);
+        agitators.clear();
+        agitatorTop = null;
+        agitatorWidth = 0;
+        agitatorRpm = 0;
+        agitatorProblem = "";
+    }
+
+    private void setAgitatorSize(BlockPos p, int size) {
+        BlockState s = level.getBlockState(p);
+        if (s.hasProperty(dev.empengines.tieredfoundry.block.AgitatorBlock.SIZE)
+                && s.getValue(dev.empengines.tieredfoundry.block.AgitatorBlock.SIZE) != size) {
+            level.setBlock(p, s.setValue(dev.empengines.tieredfoundry.block.AgitatorBlock.SIZE, size), 3);
+        }
+    }
+
+    /** The working column's speed: every layer turns together, so the top one says it (0 if overstressed). */
+    private void checkAgitator() {
+        int rpm = agitatorTop != null && level.getBlockEntity(agitatorTop) instanceof AgitatorBlockEntity a ? (int) Math.abs(a.getSpeed()) : 0;
+        if (rpm != agitatorRpm) { agitatorRpm = rpm; markDirty(); }
     }
 
     /** Whether a block change at this position could change the structure. */
@@ -672,6 +1000,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         if (level == null || level.isClientSide) return;
         for (BlockPos p : linked) unlink(p);
         linked.clear();
+        clearAgitators();
         formed = false;
     }
 
@@ -703,6 +1032,8 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         tag.putInt("Burn", burnTime);
         tag.putInt("BurnTotal", burnTotal);
         tag.putInt("FuelTemp", fuelTemp);
+        tag.putInt("Additive", additive);
+        tag.putInt("LavaGrace", lavaGrace);
         writeSync(tag);
     }
 
@@ -713,6 +1044,10 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         tag.putInt("Capacity", capacity);
         tag.putInt("Fan", fanRpm);
         tag.putInt("Fans", fanCount);
+        tag.putInt("Agitator", agitatorWidth);
+        tag.putInt("AgitatorRpm", agitatorRpm);
+        tag.putInt("AgitatorNeed", agitatorNeed);
+        tag.putInt("AgitatorLayersNeed", agitatorLayersNeed);
         tag.putBoolean("SolidLit", solidLit);
         tag.putBoolean("LavaLit", lavaLit);
         tag.putBoolean("HasLava", !lavaHeaters.isEmpty());
@@ -744,6 +1079,8 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         burnTime = tag.getInt("Burn");
         burnTotal = tag.getInt("BurnTotal");
         fuelTemp = tag.getInt("FuelTemp");
+        additive = tag.getInt("Additive");
+        lavaGrace = tag.getInt("LavaGrace");
         // structure flags: on the server the structure is checked again on the first tick; the client just shows them
         formed = tag.getBoolean("Formed");
         tier = Math.max(1, tag.getInt("Tier"));
@@ -751,6 +1088,10 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
         capacity = tag.getInt("Capacity");
         fanRpm = tag.getInt("Fan");
         fanCount = tag.getInt("Fans");
+        agitatorWidth = tag.getInt("Agitator");
+        agitatorRpm = tag.getInt("AgitatorRpm");
+        agitatorNeed = tag.getInt("AgitatorNeed");
+        agitatorLayersNeed = tag.getInt("AgitatorLayersNeed");
         solidLit = tag.getBoolean("SolidLit");
         lavaLit = tag.getBoolean("LavaLit");
         statusKey = tag.getString("Status").isEmpty() ? "unchecked" : tag.getString("Status");
@@ -791,7 +1132,7 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.tieredfoundry.foundry_controller");
+        return Component.translatable(isMelter() ? "block.tieredfoundry.melter" : "block.tieredfoundry.foundry_controller");
     }
 
     @Override
@@ -801,13 +1142,17 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
 
     // ================================================================================================================
 
-    /** What drains expose: the molten fluids, bottom first. Drains only pour out; the foundry fills by melting. */
+    /** What fluid ports above the bottom row expose: the molten fluids, bottom first, out; and molten fluids back in. */
     private final class MoltenHandler implements IFluidHandler {
         @Override public int getTanks() { return Math.max(1, molten.size()); }
         @Override public FluidStack getFluidInTank(int tank) { return tank < molten.size() ? molten.get(tank) : FluidStack.EMPTY; }
         @Override public int getTankCapacity(int tank) { return capacity; }
-        @Override public boolean isFluidValid(int tank, FluidStack stack) { return false; }
-        @Override public int fill(FluidStack resource, FluidAction action) { return 0; }
+        /** Molten metal can be piped or poured back in through a fluid port (any of the foundry's molten fluids). */
+        @Override public boolean isFluidValid(int tank, FluidStack stack) { return formed && dev.empengines.tieredfoundry.Molten.isMolten(stack.getFluid()); }
+        @Override public int fill(FluidStack resource, FluidAction action) {
+            if (resource.isEmpty() || !isFluidValid(0, resource)) return 0;
+            return ControllerBlockEntity.this.fill(resource.copyWithAmount(resource.getAmount()), action.execute());
+        }
 
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {

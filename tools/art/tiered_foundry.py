@@ -3,10 +3,15 @@
 bricks (vanilla bricks for tier 1, the fire brick texture for tier 2), so the controller, drains and ducts sit
 in the wall like part of it. Placeholder art.
 
-    python tools/art/tiered_foundry.py <minecraft 1.21.1 client jar>
+    python tools/art/tiered_foundry.py [<minecraft 1.21.1 client jar>]
+
+With no jar given it uses the Minecraft resources jar from any of our mods' build folders
+(mods/*/build/moddev/artifacts/*client-extra*.jar), so update-client.bat can run it on its own.
 
 Also the Fire Brick item: the vanilla brick item in the fire brick block's colours.
-The jar is only read for bricks.png, lava_still.png and the brick item (the lit window shows vanilla lava, animated like it).
+The jar is only read for bricks.png, the blast furnace front (off and lit) and the brick item. The controller's centre is
+the vanilla blast furnace's grille box in the cauldron's iron colours; lit, the grille glows and flickers exactly like the
+vanilla blast furnace's.
 """
 import io
 import json
@@ -46,30 +51,35 @@ def bevel(im, x1, y1, x2, y2, light, dark, mid):
     px(im, x1, y2, mid)
 
 
-def window(bg, lava_frame=None):
+# the part of the vanilla blast furnace front used for the controller: its grille box (x 3..12, y 6..13)
+BLAST_BOX = (3, 6, 13, 14)
+# vanilla cauldron colours, dark to light (as tools/art/foundry_iron.py), so the box matches the foundry's ironwork
+CAULDRON = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in
+            ('27272b', '2d2d32', '343438', '3f3e42', '494848', '4f4f4f', '595858', '5d5d5d', '676161')]
+
+
+def lum(c):
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+
+
+def blast_front(bg, off, lit_frame=None):
+    """The controller centre: the vanilla blast furnace's grille box (10x8) set into the bricks where it sits in
+    the vanilla texture, its iron recoloured shade for shade to the cauldron's palette. The slots stay black when off;
+    lit, they take the vanilla glow, so the grille flickers like the vanilla blast furnace's."""
+    x0, y0, x1, y1 = BLAST_BOX
+    shades = sorted({round(lum(off.getpixel((x, y)))) for x in range(x0, x1) for y in range(y0, y1)
+                     if lum(off.getpixel((x, y))) > 40})
+    box = Image.new('RGBA', (x1 - x0, y1 - y0))
+    for x in range(x0, x1):
+        for y in range(y0, y1):
+            c = off.getpixel((x, y))
+            if lit_frame is not None and lit_frame.getpixel((x, y)) != c:
+                c = lit_frame.getpixel((x, y))[:3]
+            elif lum(c) > 40:
+                c = CAULDRON[round(shades.index(round(lum(c))) / max(1, len(shades) - 1) * (len(CAULDRON) - 1))]
+            box.putpixel((x - x0, y - y0), c[:3] + (255,))
     im = bg.copy()
-    # copper frame around a 10 x 8 window, with a riveted copper sill underneath
-    bevel(im, 2, 2, 13, 11, COPPER_LIGHT, COPPER_DARK, COPPER)
-    if lava_frame is None:
-        rect(im, 3, 3, 12, 10, (30, 22, 20))
-        for i in range(4):   # glass glint
-            px(im, 4 + i, 6 - i, (70, 56, 52))
-            px(im, 5 + i, 6 - i, (52, 40, 37))
-        rect(im, 3, 10, 12, 10, (22, 16, 14))
-    else:
-        for x in range(3, 13):
-            for y in range(3, 11):
-                c = lava_frame.getpixel((x, y))
-                px(im, x, y, c[:3])
-        for x in range(3, 13):   # shade under the frame
-            r, g, b, _ = im.getpixel((x, 3))
-            px(im, x, 3, (r * 3 // 4, g * 3 // 4, b * 3 // 4))
-    rect(im, 2, 12, 13, 13, COPPER)
-    for x in range(2, 14):
-        px(im, x, 12, COPPER_LIGHT)
-        px(im, x, 13, COPPER_DARK)
-    px(im, 3, 13, COPPER_DEEP)
-    px(im, 12, 13, COPPER_DEEP)
+    im.paste(box, (x0, y0))
     return im
 
 
@@ -146,16 +156,17 @@ def fire_brick_item(brick_item, fire_bricks):
 def main(jar):
     z = zipfile.ZipFile(jar)
     read = lambda p: Image.open(io.BytesIO(z.read('assets/minecraft/textures/block/' + p))).convert('RGBA')
-    lava = read('lava_still.png')
-    lava_meta = json.loads(z.read('assets/minecraft/textures/block/lava_still.png.mcmeta'))
-    frames = [lava.crop((0, i * 16, 16, i * 16 + 16)) for i in range(lava.height // 16)]
+    off = read('blast_furnace_front.png')
+    on = read('blast_furnace_front_on.png')
+    on_meta = json.loads(z.read('assets/minecraft/textures/block/blast_furnace_front_on.png.mcmeta'))
+    frames = [on.crop((0, i * 16, 16, i * 16 + 16)) for i in range(on.height // 16)]
     backgrounds = {1: read('bricks.png'), 2: Image.open(os.path.join(TEX, 'fire_bricks.png')).convert('RGBA')}
     for tier, bg in backgrounds.items():
-        save(window(bg), f'tier{tier}/controller_off.png')
+        save(blast_front(bg, off), f'tier{tier}/controller_off.png')
         strip = Image.new('RGBA', (16, 16 * len(frames)))
         for i, f in enumerate(frames):
-            strip.paste(window(bg, f), (0, i * 16))
-        save(strip, f'tier{tier}/controller_on.png', lava_meta)
+            strip.paste(blast_front(bg, off, f), (0, i * 16))
+        save(strip, f'tier{tier}/controller_on.png', on_meta)
         save(drain(bg, False), f'tier{tier}/drain_off.png')
         save(drain(bg, True), f'tier{tier}/drain_on.png')
         save(duct(bg, False), f'tier{tier}/duct_off.png')
@@ -166,7 +177,14 @@ def main(jar):
     print('wrote controller, drain and duct faces for tiers 1 and 2, and the fire brick item')
 
 
+def find_client_jar():
+    import glob
+    hits = sorted(glob.glob(os.path.join(ROOT, 'mods', '*', 'build', 'moddev', 'artifacts', '*client-extra*.jar')))
+    return hits[-1] if hits else None
+
+
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    main(sys.argv[1])
+    jar = sys.argv[1] if len(sys.argv) > 1 else find_client_jar()
+    if not jar:
+        sys.exit('No Minecraft client jar found: build one of the mods once (tools/build-mods.ps1), or pass its path.\n' + __doc__)
+    main(jar)

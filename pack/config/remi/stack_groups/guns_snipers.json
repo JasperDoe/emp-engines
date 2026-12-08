@@ -1,0 +1,14 @@
+{
+  "id": "emp_engines:guns_snipers",
+  "name": "Sniper Rifles",
+  "type": "remi:group",
+  "contents": [
+    "pointblank:wa2000",
+    "pointblank:xm3",
+    "pointblank:c14",
+    "pointblank:l96a1",
+    "pointblank:ballista",
+    "pointblank:gm6lynx"
+  ],
+  "priority": 18
+}

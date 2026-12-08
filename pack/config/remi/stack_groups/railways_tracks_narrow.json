@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_tracks_narrow",
+  "name": "Narrow Tracks",
+  "type": "remi:group",
+  "regexes": [
+    "railways:track_.*_narrow"
+  ],
+  "priority": 10
+}

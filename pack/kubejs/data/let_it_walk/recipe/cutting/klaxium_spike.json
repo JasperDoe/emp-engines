@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "let_it_walk:klaxium_spike",
+      "count": 4
+    }
+  ]
+}

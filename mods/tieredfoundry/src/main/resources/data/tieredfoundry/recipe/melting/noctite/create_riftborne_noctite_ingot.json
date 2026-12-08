@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_riftborne"
+    }
+  ],
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "item": "create_riftborne:noctite_ingot"
+  },
+  "result": {
+    "id": "tieredfoundry:molten_noctite",
+    "amount": 90
+  },
+  "temperature": 1900
+}

@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "tag": "c:stripped_woods"
+    },
+    {
+      "tag": "emp_engines:crude_mechanisms"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:andesite_casing"
+    }
+  ]
+}

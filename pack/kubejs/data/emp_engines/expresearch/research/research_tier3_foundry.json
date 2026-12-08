@@ -1,0 +1,27 @@
+{
+  "category": "emp_engines:research",
+  "title": "Tier 3 Foundry (WIP)",
+  "description": "Research an electrically heated foundry.",
+  "icon": "tieredfoundry:fire_bricks",
+  "x": 10,
+  "y": 0,
+  "parents": [
+    "emp_engines:research_heat_pipes"
+  ],
+  "xp": 38,
+  "samples": [
+    {
+      "item": "create_new_age:heater",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 128,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_tier3_foundry"
+  ]
+}

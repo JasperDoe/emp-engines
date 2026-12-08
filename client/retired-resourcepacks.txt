@@ -1,0 +1,3 @@
+# Resource packs the pack no longer ships, one file name a line. install-client.ps1 deletes them from the
+# profile's resourcepacks folder and takes them out of its resource pack list.
+Create New Age Retexture.zip

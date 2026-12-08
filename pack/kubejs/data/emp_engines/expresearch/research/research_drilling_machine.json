@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Drilling Machine",
+  "description": "Research drilling a vein for good.",
+  "icon": "createoreexcavation:drilling_machine",
+  "x": 6,
+  "y": 2,
+  "parents": [
+    "emp_engines:renewnabe_resources"
+  ],
+  "xp": 26,
+  "samples": [
+    {
+      "item": "createoreexcavation:vein_finder",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 32,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_drilling_machine"
+  ],
+  "locks": [
+    "emp_engines:lock_research_drilling_machine"
+  ]
+}

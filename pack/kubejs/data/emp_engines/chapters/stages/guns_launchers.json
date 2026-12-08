@@ -1,0 +1,16 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "pointblank:m32mgl",
+    "pointblank:smaw",
+    "pointblank:at4",
+    "pointblank:javelin"
+  ],
+  "namespaces": []
+}

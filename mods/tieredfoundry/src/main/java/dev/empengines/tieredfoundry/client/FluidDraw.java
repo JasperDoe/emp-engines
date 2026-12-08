@@ -35,8 +35,16 @@ public final class FluidDraw {
 
     /** An upward face at height y, from (x1,z1) to (x2,z2), in block units (at most one block across). */
     public static void top(PoseStack.Pose pose, VertexConsumer vc, FluidStack fs, float x1, float z1, float x2, float z2, float y, int light) {
+        top(pose, vc, fs, x1, z1, x2, z2, y, light, 1F, 1F);
+    }
+
+    /** As {@link #top}, with the colour scaled by {@code shade} (0..1) and drawn at {@code alpha} (needs a translucent buffer). */
+    public static void top(PoseStack.Pose pose, VertexConsumer vc, FluidStack fs, float x1, float z1, float x2, float z2, float y, int light,
+                           float alpha, float shade) {
         TextureAtlasSprite s = sprite(fs);
-        int c = 0xFF000000 | tint(fs);
+        int t = tint(fs);
+        int r = (int) ((t >> 16 & 255) * shade), g = (int) ((t >> 8 & 255) * shade), b = (int) ((t & 255) * shade);
+        int c = Math.round(Math.max(0, Math.min(1, alpha)) * 255) << 24 | r << 16 | g << 8 | b;
         // sprite UVs take 0..1 within the sprite: use the fraction of a block, never world/offset coordinates
         float fx = (float) Math.floor(x1), fz = (float) Math.floor(z1);
         float u1 = s.getU(x1 - fx), u2 = s.getU(Math.min(1, x2 - fx)), v1 = s.getV(z1 - fz), v2 = s.getV(Math.min(1, z2 - fz));
@@ -79,25 +87,29 @@ public final class FluidDraw {
             for (float xa = x1; xa < x2 - 1e-4F; xa = Math.min(x2, (float) Math.floor(xa) + 1)) {
                 float xb = Math.min(x2, (float) Math.floor(xa) + 1);
                 float u1 = s.getU(xa - (float) Math.floor(xa)), u2 = s.getU(xb - (float) Math.floor(xa));
-                // north wall (z1), facing +z
-                vertex(pose, vc, xa, yb, z1, u1, v1, c, light, 0, 0, 1); vertex(pose, vc, xa, ya, z1, u1, v2, c, light, 0, 0, 1);
-                vertex(pose, vc, xb, ya, z1, u2, v2, c, light, 0, 0, 1); vertex(pose, vc, xb, yb, z1, u2, v1, c, light, 0, 0, 1);
-                // south wall (z2), facing -z
-                vertex(pose, vc, xb, yb, z2, u2, v1, c, light, 0, 0, -1); vertex(pose, vc, xb, ya, z2, u2, v2, c, light, 0, 0, -1);
-                vertex(pose, vc, xa, ya, z2, u1, v2, c, light, 0, 0, -1); vertex(pose, vc, xa, yb, z2, u1, v1, c, light, 0, 0, -1);
+                // north wall (z1) and south wall (z2); both sides, so the metal also shows through Foundry Glass
+                quad(pose, vc, c, light, 0, 0, 1, xa, yb, z1, u1, v1, xa, ya, z1, u1, v2, xb, ya, z1, u2, v2, xb, yb, z1, u2, v1);
+                quad(pose, vc, c, light, 0, 0, -1, xb, yb, z2, u2, v1, xb, ya, z2, u2, v2, xa, ya, z2, u1, v2, xa, yb, z2, u1, v1);
             }
             for (float za = z1; za < z2 - 1e-4F; za = Math.min(z2, (float) Math.floor(za) + 1)) {
                 float zb = Math.min(z2, (float) Math.floor(za) + 1);
                 float u1 = s.getU(za - (float) Math.floor(za)), u2 = s.getU(zb - (float) Math.floor(za));
-                // west wall (x1), facing +x
-                vertex(pose, vc, x1, yb, zb, u2, v1, c, light, 1, 0, 0); vertex(pose, vc, x1, ya, zb, u2, v2, c, light, 1, 0, 0);
-                vertex(pose, vc, x1, ya, za, u1, v2, c, light, 1, 0, 0); vertex(pose, vc, x1, yb, za, u1, v1, c, light, 1, 0, 0);
-                // east wall (x2), facing -x
-                vertex(pose, vc, x2, yb, za, u1, v1, c, light, -1, 0, 0); vertex(pose, vc, x2, ya, za, u1, v2, c, light, -1, 0, 0);
-                vertex(pose, vc, x2, ya, zb, u2, v2, c, light, -1, 0, 0); vertex(pose, vc, x2, yb, zb, u2, v1, c, light, -1, 0, 0);
+                // west wall (x1) and east wall (x2), both sides
+                quad(pose, vc, c, light, 1, 0, 0, x1, yb, zb, u2, v1, x1, ya, zb, u2, v2, x1, ya, za, u1, v2, x1, yb, za, u1, v1);
+                quad(pose, vc, c, light, -1, 0, 0, x2, yb, za, u1, v1, x2, ya, za, u1, v2, x2, ya, zb, u2, v2, x2, yb, zb, u2, v1);
             }
             if (yb >= y2) break;
         }
+    }
+
+    /** One quad facing (nx, ny, nz), and the same quad facing the other way. */
+    private static void quad(PoseStack.Pose pose, VertexConsumer vc, int argb, int light, float nx, float ny, float nz,
+                             float x0, float y0, float z0, float u0, float v0, float x1, float y1, float z1, float u1, float v1,
+                             float x2, float y2, float z2, float u2, float v2, float x3, float y3, float z3, float u3, float v3) {
+        vertex(pose, vc, x0, y0, z0, u0, v0, argb, light, nx, ny, nz); vertex(pose, vc, x1, y1, z1, u1, v1, argb, light, nx, ny, nz);
+        vertex(pose, vc, x2, y2, z2, u2, v2, argb, light, nx, ny, nz); vertex(pose, vc, x3, y3, z3, u3, v3, argb, light, nx, ny, nz);
+        vertex(pose, vc, x3, y3, z3, u3, v3, argb, light, -nx, -ny, -nz); vertex(pose, vc, x2, y2, z2, u2, v2, argb, light, -nx, -ny, -nz);
+        vertex(pose, vc, x1, y1, z1, u1, v1, argb, light, -nx, -ny, -nz); vertex(pose, vc, x0, y0, z0, u0, v0, argb, light, -nx, -ny, -nz);
     }
 
     private static void vertex(PoseStack.Pose pose, VertexConsumer vc, float x, float y, float z, float u, float v, int argb,

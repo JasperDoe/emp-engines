@@ -1,0 +1,23 @@
+{
+  "id": "emp_engines:auto_cluttered_armchair_x",
+  "name": "Armchair",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:armchair_black",
+    "cluttered:armchair_blue",
+    "cluttered:armchair_brown",
+    "cluttered:armchair_cyan",
+    "cluttered:armchair_gray",
+    "cluttered:armchair_green",
+    "cluttered:armchair_light_blue",
+    "cluttered:armchair_light_gray",
+    "cluttered:armchair_lime",
+    "cluttered:armchair_magenta",
+    "cluttered:armchair_orange",
+    "cluttered:armchair_pink",
+    "cluttered:armchair_purple",
+    "cluttered:armchair_red",
+    "cluttered:armchair_white",
+    "cluttered:armchair_yellow"
+  ]
+}

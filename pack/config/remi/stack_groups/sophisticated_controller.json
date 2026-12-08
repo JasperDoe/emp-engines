@@ -1,0 +1,12 @@
+{
+  "id": "emp_engines:sophisticated_controller",
+  "name": "Storage Controller & Links",
+  "type": "remi:group",
+  "contents": [
+    "sophisticatedstorage:controller"
+  ],
+  "regexes": [
+    "sophisticatedstorage:storage_(link|input|output|io)"
+  ],
+  "priority": 16
+}

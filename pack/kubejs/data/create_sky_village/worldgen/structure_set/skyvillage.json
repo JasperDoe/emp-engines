@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "create_sky_village:skyvillage",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 128,
+    "separation": 32,
+    "salt": 391245617,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

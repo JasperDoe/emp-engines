@@ -1,0 +1,31 @@
+{
+  "category": "emp_engines:research",
+  "title": "Heat Transport (WIP)",
+  "description": "Research moving heat over long distances.",
+  "icon": "create_new_age:heat_pipe",
+  "x": 10,
+  "y": 1,
+  "parents": [
+    "emp_engines:the_elctric_age",
+    "emp_engines:research_t2_foundry"
+  ],
+  "xp": 32,
+  "samples": [
+    {
+      "item": "tieredfoundry:lava_heater",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 64,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_heat_pipes"
+  ],
+  "locks": [
+    "emp_engines:lock_research_heat_pipes"
+  ]
+}

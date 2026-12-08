@@ -1,0 +1,17 @@
+{
+  "id": "emp_engines:guns_pistols",
+  "name": "Pistols",
+  "type": "remi:group",
+  "contents": [
+    "pointblank:glock17",
+    "pointblank:glock18",
+    "pointblank:m9",
+    "pointblank:m1911a1",
+    "pointblank:p30l",
+    "pointblank:usp45",
+    "pointblank:tti_viper",
+    "pointblank:deserteagle",
+    "pointblank:rhino"
+  ],
+  "priority": 18
+}

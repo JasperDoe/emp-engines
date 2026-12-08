@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "pointblank:m32mgl",
+      "required": false
+    },
+    {
+      "id": "pointblank:smaw",
+      "required": false
+    },
+    {
+      "id": "pointblank:at4",
+      "required": false
+    },
+    {
+      "id": "pointblank:javelin",
+      "required": false
+    }
+  ]
+}

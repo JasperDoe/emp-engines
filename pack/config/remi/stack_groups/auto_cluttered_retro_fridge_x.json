@@ -1,0 +1,14 @@
+{
+  "id": "emp_engines:auto_cluttered_retro_fridge_x",
+  "name": "Retro Fridge",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:retro_fridge_black",
+    "cluttered:retro_fridge_blue",
+    "cluttered:retro_fridge_pink",
+    "cluttered:retro_fridge_purple",
+    "cluttered:retro_fridge_red",
+    "cluttered:retro_fridge_white",
+    "cluttered:retro_fridge_yellow"
+  ]
+}

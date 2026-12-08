@@ -1,0 +1,14 @@
+{
+  "category": "emp_engines:armory",
+  "title": "Machine Guns",
+  "description": "Lets your team build machine guns at the Point Blank workstation. Found only as a blueprint in chests out in the world.",
+  "icon": "pointblank:m249",
+  "x": 3,
+  "y": 0,
+  "parents": [],
+  "xp": 0,
+  "samples": [],
+  "locks": [
+    "emp_engines:guns_lmgs"
+  ]
+}

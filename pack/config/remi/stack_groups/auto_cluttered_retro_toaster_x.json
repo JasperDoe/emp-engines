@@ -1,0 +1,14 @@
+{
+  "id": "emp_engines:auto_cluttered_retro_toaster_x",
+  "name": "Retro Toaster",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:retro_toaster_black",
+    "cluttered:retro_toaster_blue",
+    "cluttered:retro_toaster_pink",
+    "cluttered:retro_toaster_purple",
+    "cluttered:retro_toaster_red",
+    "cluttered:retro_toaster_white",
+    "cluttered:retro_toaster_yellow"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Steam Power",
+  "description": "Research steam power from boilers.",
+  "icon": "create:steam_engine",
+  "x": 7,
+  "y": 5,
+  "parents": [
+    "emp_engines:brass_age"
+  ],
+  "xp": 24,
+  "samples": [
+    {
+      "item": "create:fluid_tank",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 24,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:steam_engines"
+  ],
+  "locks": [
+    "emp_engines:lock_steam_engines"
+  ]
+}

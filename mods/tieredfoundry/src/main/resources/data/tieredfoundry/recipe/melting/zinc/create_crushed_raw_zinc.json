@@ -13,6 +13,6 @@
     "id": "tieredfoundry:molten_zinc",
     "amount": 90
   },
-  "temperature": 420,
+  "temperature": 1000,
   "ore": true
 }

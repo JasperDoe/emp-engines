@@ -1,0 +1,13 @@
+name = "The Lead Age"
+filename = "theleadage-neoforge-1.21.1-1.3.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/zv6Yo2mC/versions/b6my1pzn/theleadage-neoforge-1.21.1-1.3.0.jar"
+hash-format = "sha512"
+hash = "eb3e44a4b3447b4b2736980b1352aee6208a5a48fb7519526f4dc734a83d54314b1b58cc5217697a2ca79b6dc59a469de64692f0e1d5b34978f12d7b9f796254"
+
+[update]
+[update.modrinth]
+mod-id = "zv6Yo2mC"
+version = "b6my1pzn"

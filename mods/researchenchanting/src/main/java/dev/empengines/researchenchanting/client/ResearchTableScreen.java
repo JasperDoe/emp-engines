@@ -274,10 +274,10 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             g.pose().translate(0, 0, 300);
             tree.render(g, mx, my);
             g.pose().popPose();
-            if (tree != null && tree.inside(mx, my)) return;
+            return; // the tree is the whole screen; don't draw item or row tooltips over it
         }
         renderTooltip(g, mx, my);
-        int row = tree == null ? hoveredRow(mx, my) : -1;
+        int row = hoveredRow(mx, my);
         if (row >= 0) {
             List<Component> tip = rowTooltip(row);
             if (!tip.isEmpty()) g.renderComponentTooltip(font, tip, mx, my);
@@ -372,8 +372,8 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         g.pose().scale(2, 2, 1);
         g.drawString(font, rune, 0, 0, col, played);
         g.pose().popPose();
-        if (played) g.fill(x + 2, y + 2, x + 4, y + ROW_H - 2, 0xFF000000 | PLAY_BLUE);
-        else if (pressed) g.fill(x + 2, y + 2, x + 4, y + ROW_H - 2, 0xFFFFFF80);
+        // The echo (watch) phase is just the glyph turning blue plus its tone; the click bar is only for your own copy press.
+        if (pressed) g.fill(x + 2, y + 2, x + 4, y + ROW_H - 2, 0xFFFFFF80);
     }
 
     // enchanting rows
@@ -448,14 +448,10 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         List<Component> tip = new ArrayList<>();
         switch (menu.mode()) {
             case ResearchTableMenu.MODE_BIND -> {
-                tip.add(Component.translatable("gui.researchenchanting.echo_title").withStyle(ChatFormatting.WHITE));
-                tip.add(Component.translatable("gui.researchenchanting.echo_rules").withStyle(ChatFormatting.GRAY));
+                // The glyphs keep their mystery: just "???", plus why it's locked if it is.
+                tip.add(Component.translatable("gui.researchenchanting.glyph_unknown").withStyle(ChatFormatting.DARK_GRAY));
                 Component blocked = echoBlocked();
                 if (blocked != null) tip.add(blocked.copy().withStyle(ChatFormatting.RED));
-                else {
-                    tip.add(Component.empty());
-                    tip.add(Component.translatable("gui.researchenchanting.echo_cost", Config.BIND_XP.get()).withStyle(ChatFormatting.GRAY));
-                }
             }
             case ResearchTableMenu.MODE_RESEARCH -> {
                 ResearchData d = ResearchFocusItem.data(menu.item());

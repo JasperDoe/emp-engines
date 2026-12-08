@@ -1,0 +1,15 @@
+{
+  "type": "thesilverage:replace_item",
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "in_stacks": 1,
+  "item": "thesilverage:silver_pickaxe",
+  "max_stacks": 1,
+  "removed_item": [
+    "minecraft:golden_pickaxe"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_couplers",
+  "name": "Couplers & Headstocks",
+  "type": "remi:group",
+  "regexes": [
+    "railways:.*(headstock|coupler|link_and_pin|buffer).*"
+  ],
+  "priority": 8
+}

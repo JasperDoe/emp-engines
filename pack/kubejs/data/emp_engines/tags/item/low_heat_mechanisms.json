@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "createmechanisms:low_heat_mechanism",
+      "required": false
+    }
+  ]
+}

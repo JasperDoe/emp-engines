@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Fluid Handling",
+  "description": "Research ways of transporting fluid.",
+  "icon": "createmechanisms:fluid_mechanism",
+  "x": 2,
+  "y": 4,
+  "parents": [
+    "emp_engines:andesite_age"
+  ],
+  "xp": 8,
+  "samples": [
+    {
+      "item": "minecraft:copper_ingot",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 8,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:age_of_copper"
+  ],
+  "locks": [
+    "emp_engines:lock_age_of_copper"
+  ]
+}

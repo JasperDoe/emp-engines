@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Nuclear Reactors (WIP)",
+  "description": "Research building a nuclear reactor.",
+  "icon": "create_new_age:reactor_rod",
+  "x": 10,
+  "y": 6,
+  "parents": [
+    "emp_engines:research_thorium"
+  ],
+  "xp": 40,
+  "samples": [
+    {
+      "item": "create_new_age:nuclear_fuel",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 128,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:nuclear_reactors"
+  ],
+  "locks": [
+    "emp_engines:lock_nuclear_reactors"
+  ]
+}

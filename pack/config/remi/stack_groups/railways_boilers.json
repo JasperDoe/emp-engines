@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_boilers",
+  "name": "Locometal Boilers & Smokeboxes",
+  "type": "remi:group",
+  "regexes": [
+    "railways:.*locometal.*(boiler|smokebox|flywheel).*"
+  ],
+  "priority": 6
+}

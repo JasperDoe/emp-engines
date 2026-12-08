@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_copper",
+  "name": "Copper Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?copper_ore"
+  ],
+  "priority": 30
+}

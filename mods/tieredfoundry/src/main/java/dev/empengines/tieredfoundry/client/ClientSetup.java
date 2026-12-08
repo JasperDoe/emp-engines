@@ -17,7 +17,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtension
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
 
-/** Client wiring: the screen, block entity renderers, molten fluid textures and tints, cast models. */
+/** Client wiring: the screen, block entity renderers (the agitator's drum models too), molten fluid textures and tints, cast models. */
 public final class ClientSetup {
     public static final ResourceLocation STILL = TieredFoundry.id("block/fluid/molten_still");
     public static final ResourceLocation FLOWING = TieredFoundry.id("block/fluid/molten_flowing");
@@ -29,6 +29,7 @@ public final class ClientSetup {
         bus.addListener(ClientSetup::screens);
         bus.addListener(ClientSetup::extensions);
         bus.addListener(ClientSetup::itemColours);
+        bus.addListener(AgitatorRenderer::registerModels);
     }
 
     private static void setup(FMLClientSetupEvent e) {
@@ -36,6 +37,7 @@ public final class ClientSetup {
             BlockEntityRenderers.register(Registry.CASTING_BE.get(), CastingRenderer::new);
             BlockEntityRenderers.register(Registry.TAP_BE.get(), TapRenderer::new);
             BlockEntityRenderers.register(Registry.CONTROLLER_BE.get(), ControllerRenderer::new);
+            BlockEntityRenderers.register(Registry.AGITATOR_BE.get(), AgitatorRenderer::new);
             ResourceLocation pattern = TieredFoundry.id("pattern");
             for (Item cast : new Item[]{Registry.GOLD_CAST.get(), Registry.SAND_CAST.get()}) {
                 ItemProperties.register(cast, pattern, (stack, level, entity, seed) -> CastItem.modelIndex(stack));

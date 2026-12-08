@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:totem_pole",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 45,
+    "separation": 5,
+    "salt": 58829375,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

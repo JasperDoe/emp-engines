@@ -1,0 +1,13 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {"item": "minecraft:stone_slab"},
+  "loops": 1,
+  "results": [{"id": "createmechanisms:low_heat_mechanism"}],
+  "sequence": [
+    {"type": "create:deploying", "ingredients": [{"item": "createmechanisms:incomplete_low_heat_mechanism"}, {"tag": "c:plates/zinc"}],
+     "results": [{"id": "createmechanisms:incomplete_low_heat_mechanism"}]},
+    {"type": "create:filling", "ingredients": [{"item": "createmechanisms:incomplete_low_heat_mechanism"}, {"type": "neoforge:tag", "tag": "minecraft:lava", "amount": 250}],
+     "results": [{"id": "createmechanisms:incomplete_low_heat_mechanism"}]}
+  ],
+  "transitional_item": {"id": "createmechanisms:incomplete_low_heat_mechanism"}
+}

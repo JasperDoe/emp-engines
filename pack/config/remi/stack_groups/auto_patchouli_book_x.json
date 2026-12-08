@@ -1,0 +1,14 @@
+{
+  "id": "emp_engines:auto_patchouli_book_x",
+  "name": "Book",
+  "type": "remi:group",
+  "contents": [
+    "patchouli:book_blue",
+    "patchouli:book_brown",
+    "patchouli:book_cyan",
+    "patchouli:book_gray",
+    "patchouli:book_green",
+    "patchouli:book_purple",
+    "patchouli:book_red"
+  ]
+}

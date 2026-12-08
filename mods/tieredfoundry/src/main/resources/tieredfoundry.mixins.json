@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.empengines.tieredfoundry.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HoneyGlueHandMixin"
+  ],
+  "client": [
+    "HoneyGlueSneakMixin",
+    "SuperGlueSelectionHandlerMixin",
+    "HoneyGlueBlockClickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

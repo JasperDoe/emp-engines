@@ -1,0 +1,13 @@
+name = "Create: Kinetic Interference"
+filename = "createkineticinterference-1.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3533ac9be1a6504bd0ba6ab22d8aef3c365ee5a2"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9054006
+project-id = 1434042

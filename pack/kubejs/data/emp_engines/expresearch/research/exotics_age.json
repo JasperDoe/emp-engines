@@ -1,0 +1,32 @@
+{
+  "category": "emp_engines:research",
+  "title": "Exotic Age (WIP)",
+  "description": "To be designed.",
+  "icon": "minecraft:nether_star",
+  "x": 12,
+  "y": 4,
+  "parents": [
+    "emp_engines:the_elctric_age"
+  ],
+  "xp": 45,
+  "samples": [
+    {
+      "item": "createaddition:electric_motor",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 128,
+      "keep": false
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 256,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:exotics_age"
+  ]
+}

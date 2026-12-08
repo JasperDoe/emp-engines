@@ -1,10 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "pattern": [" B ", "PPP", "PPP"],
+  "pattern": [
+    " B ",
+    "PPP",
+    "PPP"
+  ],
   "key": {
-    "B": { "item": "expresearch:blueprint" },
-    "P": { "tag": "minecraft:planks" }
+    "B": {
+      "tag": "expresearch:research_blueprints"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
   },
-  "result": { "id": "expresearch:research_table", "count": 1 }
+  "result": {
+    "id": "expresearch:research_table",
+    "count": 1
+  }
 }

@@ -1,0 +1,12 @@
+{
+  "id": "emp_engines:guns_launchers",
+  "name": "Launchers",
+  "type": "remi:group",
+  "contents": [
+    "pointblank:m32mgl",
+    "pointblank:smaw",
+    "pointblank:at4",
+    "pointblank:javelin"
+  ],
+  "priority": 18
+}

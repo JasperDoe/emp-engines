@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_bort",
+  "name": "Bort Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?bort_ore"
+  ],
+  "priority": 30
+}

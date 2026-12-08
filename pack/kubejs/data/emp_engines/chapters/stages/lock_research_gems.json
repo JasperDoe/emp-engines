@@ -1,0 +1,16 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "apotheosis:sigil_of_socketing",
+    "apotheosis:gem_cutting_table",
+    "apotheosis:ascent_spawner_upgrade_rune",
+    "apotheosis:ender_gem_case",
+    "apotheosis:gem_case"
+  ]
+}

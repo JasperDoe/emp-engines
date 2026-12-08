@@ -1,0 +1,15 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "let_it_walk:jet_foot",
+    "let_it_walk:jet_nozzle",
+    "let_it_walk:jet_mount",
+    "let_it_walk:climbing_foot"
+  ]
+}

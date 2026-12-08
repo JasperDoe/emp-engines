@@ -1,0 +1,239 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "alloys_n_metals"
+	group: "2EC4E44AF06DEB03"
+	icon: {
+		count: 1
+		id: "minecraft:iron_ingot"
+	}
+	id: "2C56F676ECC12CCE"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "minecraft:copper_ingot"
+			}
+			id: "639FB5D4B67904B5"
+			rewards: [
+				{
+					id: "57BB6E92F8557FC1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3BC2822127E75DDE"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"639FB5D4B67904B5"
+				"62843A1AE3E16CDB"
+			]
+			icon: {
+				count: 1
+				id: "create:brass_ingot"
+			}
+			id: "704EB8EF8E2BBB3E"
+			rewards: [
+				{
+					id: "3875F90A52DAC520"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "50422874BF9B08E0"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "thesilverage:silver_ingot"
+			}
+			id: "360D530ADC74CE7A"
+			rewards: [
+				{
+					id: "5D4B0C0133ACA78E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "4370000D5D0C5004"
+					item: {
+						count: 1
+						id: "thesilverage:silver_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 2.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "create:zinc_ingot"
+			}
+			id: "62843A1AE3E16CDB"
+			rewards: [
+				{
+					id: "026AB2205428BDEE"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "03F0A3B043D93453"
+					item: {
+						count: 1
+						id: "create:zinc_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 5.0d
+		}
+		{
+			icon: {
+				count: 1
+				id: "minecraft:gold_ingot"
+			}
+			id: "3543D545D569F3F0"
+			rewards: [
+				{
+					id: "403F0924CED7EF1D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "53FA16EDEFC57946"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"161D068840384D77"
+				"639FB5D4B67904B5"
+			]
+			icon: {
+				count: 1
+				id: "pointblank:gunmetal_ingot"
+			}
+			id: "12F3B4539BC0D0C2"
+			rewards: [
+				{
+					id: "60235CFB67853076"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "147F378EA88FDED0"
+					item: {
+						count: 1
+						id: "pointblank:gunmetal_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 5.0d
+		}
+		{
+			icon: {
+				count: 1
+				id: "minecraft:iron_ingot"
+			}
+			id: "161D068840384D77"
+			rewards: [
+				{
+					id: "7B0674F1D35CB5F0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "72F011B2EB0B7E9F"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			icon: {
+				count: 1
+				id: "theleadage:lead_ingot"
+			}
+			id: "058839B75F56393C"
+			rewards: [
+				{
+					id: "49F7750D78C97DF8"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "0F137846515E971F"
+					item: {
+						count: 1
+						id: "theleadage:lead_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.0d
+		}
+	]
+}

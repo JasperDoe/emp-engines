@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:moss_blob",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 5,
+    "separation": 1,
+    "salt": 75371766,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

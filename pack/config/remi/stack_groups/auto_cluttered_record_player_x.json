@@ -1,0 +1,14 @@
+{
+  "id": "emp_engines:auto_cluttered_record_player_x",
+  "name": "Record Player",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:record_player_blue",
+    "cluttered:record_player_brown",
+    "cluttered:record_player_pink",
+    "cluttered:record_player_purple",
+    "cluttered:record_player_red",
+    "cluttered:record_player_white",
+    "cluttered:record_player_yellow"
+  ]
+}

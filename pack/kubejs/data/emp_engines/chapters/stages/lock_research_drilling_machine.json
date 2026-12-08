@@ -1,0 +1,16 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "createoreexcavation:drilling_machine",
+    "createoreexcavation:drill",
+    "createoreexcavation:extractor",
+    "createoreexcavation:raw_emerald",
+    "createoreexcavation:raw_redstone"
+  ]
+}

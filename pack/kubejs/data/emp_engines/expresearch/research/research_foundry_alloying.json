@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Alloying",
+  "description": "Research mixing metals into alloys.",
+  "icon": "tieredfoundry:foundry_agitator",
+  "x": 4,
+  "y": 4,
+  "parents": [
+    "emp_engines:age_of_metalurgy"
+  ],
+  "xp": 14,
+  "samples": [
+    {
+      "item": "tieredfoundry:foundry_controller",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 48,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_foundry_alloying"
+  ],
+  "locks": [
+    "emp_engines:lock_research_foundry_alloying"
+  ]
+}

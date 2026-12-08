@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:weavers_dyes",
+  "name": "Weaver's Dyes",
+  "type": "remi:group",
+  "contents": [
+    "weaversparadise:bottled_dye",
+    "weaversparadise:pure_dye"
+  ]
+}

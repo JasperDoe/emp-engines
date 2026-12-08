@@ -1,0 +1,23 @@
+{
+  "id": "emp_engines:auto_loconautics_x_paneled_boiler_body",
+  "name": "Paneled Boiler Body",
+  "type": "remi:group",
+  "contents": [
+    "loconautics:black_paneled_boiler_body",
+    "loconautics:blue_paneled_boiler_body",
+    "loconautics:brown_paneled_boiler_body",
+    "loconautics:cyan_paneled_boiler_body",
+    "loconautics:gray_paneled_boiler_body",
+    "loconautics:green_paneled_boiler_body",
+    "loconautics:light_blue_paneled_boiler_body",
+    "loconautics:light_gray_paneled_boiler_body",
+    "loconautics:lime_paneled_boiler_body",
+    "loconautics:magenta_paneled_boiler_body",
+    "loconautics:orange_paneled_boiler_body",
+    "loconautics:pink_paneled_boiler_body",
+    "loconautics:purple_paneled_boiler_body",
+    "loconautics:red_paneled_boiler_body",
+    "loconautics:white_paneled_boiler_body",
+    "loconautics:yellow_paneled_boiler_body"
+  ]
+}

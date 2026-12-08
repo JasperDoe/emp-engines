@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "estrogen_deer:deer_urine",
+    "estrogen_deer:flowing_deer_urine",
+    "estrogen_deer:filtrated_deer_urine",
+    "estrogen_deer:flowing_filtrated_deer_urine"
+  ]
+}

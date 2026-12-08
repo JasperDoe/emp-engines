@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Lava Heater",
+  "description": "Research heating the foundry with lava.",
+  "icon": "tieredfoundry:lava_heater",
+  "x": 4,
+  "y": 2,
+  "parents": [
+    "emp_engines:research_heat_components"
+  ],
+  "xp": 24,
+  "samples": [
+    {
+      "item": "tieredfoundry:solid_fuel_heater",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_lava_heater"
+  ],
+  "locks": [
+    "emp_engines:lock_research_lava_heater"
+  ]
+}

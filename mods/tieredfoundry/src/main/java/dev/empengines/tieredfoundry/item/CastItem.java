@@ -26,8 +26,9 @@ import java.util.List;
  * given back) and break after one pour.
  */
 public final class CastItem extends Item {
-    public static final List<String> PATTERNS = List.of("ingot", "nugget", "plate", "gem");
-    private static final List<TagKey<Item>> TAGS = List.of(tag("ingots"), tag("nuggets"), tag("plates"), tag("gems"));
+    public static final List<String> PATTERNS = List.of("ingot", "nugget", "plate", "gem", "ball");
+    private static final List<TagKey<Item>> TAGS = List.of(tag("ingots"), tag("nuggets"), tag("plates"), tag("gems"),
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tieredfoundry", "balls")));
     /** Silent Gear parts with a cast, in the order of the item model overrides (tools/foundry/gen.py, SG_PARTS). */
     public static final List<String> PARTS = List.of(
             "arrow_heads", "axe_head", "boot_plates", "bow_limbs", "bracelet_band", "chestplate_plates", "crossbow_limbs",

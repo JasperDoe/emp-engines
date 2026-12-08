@@ -1,0 +1,19 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "pointblank:m590",
+    "pointblank:m870",
+    "pointblank:spas12",
+    "pointblank:m1014",
+    "pointblank:aa12",
+    "pointblank:citoricxs",
+    "pointblank:hs12"
+  ],
+  "namespaces": []
+}

@@ -1,0 +1,8 @@
+{
+  "id": "emp_engines:potions",
+  "name": "Potions",
+  "type": "remi:group",
+  "contents": [
+    "minecraft:potion"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "pointblank:wa2000",
+      "required": false
+    },
+    {
+      "id": "pointblank:xm3",
+      "required": false
+    },
+    {
+      "id": "pointblank:c14",
+      "required": false
+    },
+    {
+      "id": "pointblank:l96a1",
+      "required": false
+    },
+    {
+      "id": "pointblank:ballista",
+      "required": false
+    },
+    {
+      "id": "pointblank:gm6lynx",
+      "required": false
+    }
+  ]
+}

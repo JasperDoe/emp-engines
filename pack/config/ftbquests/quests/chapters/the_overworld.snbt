@@ -1,0 +1,110 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "the_overworld"
+	group: "1692EDFE2DE3589D"
+	icon: {
+		count: 1
+		id: "createoreexcavation:vein_finder"
+	}
+	id: "04E450661F9BFA0B"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "createoreexcavation:vein_finder"
+			}
+			id: "6588C580C3024C69"
+			rewards: [
+				{
+					id: "5084716521FF2410"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "2798D0617700FED0"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			icon: {
+				count: 1
+				id: "aeronautics:propeller_bearing"
+			}
+			id: "3DF7398D668FA99C"
+			rewards: [
+				{
+					id: "5D7F6ED4F3C6C8D1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "29B02CC2F40ABE5B"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "minecraft:emerald"
+			}
+			id: "2851151C44704961"
+			rewards: [
+				{
+					id: "3905B2D102F01B28"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "7CC32E8BF29318E7"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"3DF7398D668FA99C"
+			]
+			icon: {
+				count: 1
+				id: "expresearch:researched_blueprint"
+			}
+			id: "7BB91958ACFEBC96"
+			rewards: [
+				{
+					id: "61AC3CCE08523C52"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "7A874D883453EBC5"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+	]
+}

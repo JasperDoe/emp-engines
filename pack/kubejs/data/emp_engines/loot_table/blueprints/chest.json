@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "emp_engines:blueprints/guns",
+          "weight": 70
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "emp_engines:blueprints/focus",
+          "weight": 30
+        }
+      ]
+    }
+  ]
+}

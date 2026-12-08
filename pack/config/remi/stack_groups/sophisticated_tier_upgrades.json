@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:sophisticated_tier_upgrades",
+  "name": "Storage Tier Upgrades",
+  "type": "remi:group",
+  "regexes": [
+    "sophisticatedstorage:.*tier_upgrade"
+  ],
+  "priority": 17
+}

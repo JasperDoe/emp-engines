@@ -1,0 +1,11 @@
+{
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "tag": "c:netherracks"
+  },
+  "result": {
+    "id": "minecraft:lava",
+    "amount": 250
+  },
+  "temperature": 1000
+}

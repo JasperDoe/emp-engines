@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_pitchers",
+  "name": "Paint Pitchers",
+  "type": "remi:group",
+  "regexes": [
+    "railways:.*paint_pitcher.*"
+  ],
+  "priority": 8
+}

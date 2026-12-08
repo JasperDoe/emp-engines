@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:sophisticated_barrels",
+  "name": "Sophisticated Barrels",
+  "type": "remi:group",
+  "regexes": [
+    "sophisticatedstorage:([a-z]+_)?barrel"
+  ],
+  "priority": 16
+}

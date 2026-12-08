@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_hazard",
+  "name": "Hazard Stripes",
+  "type": "remi:group",
+  "regexes": [
+    "railways:.*hazard_stripes.*"
+  ],
+  "priority": 8
+}

@@ -1,11 +1,5 @@
 {
-  "restrictions": {
-    "preventCraft": true,
-    "hideInJei": true,
-    "preventPickup": false,
-    "dropFromInventory": false,
-    "preventTransfer": false
-  },
+  "restrictions": {"preventCraft": true, "hideInJei": true},
   "items": [],
   "namespaces": []
 }

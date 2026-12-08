@@ -98,7 +98,7 @@ final class GearRecipesEmi {
         }
         count += swaps(access, out);
         count += mainSwaps(out);
-        SilentRaids.LOGGER.info("Added {} per-material Silent Gear recipes to EMI", count);
+        SilentRaids.LOGGER.debug("Added {} per-material Silent Gear recipes to EMI", count);
     }
 
     // ------------------------------------------------------------------ crafting grid recipes

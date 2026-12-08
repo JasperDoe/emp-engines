@@ -1,0 +1,19 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "let_it_walk:walker_core",
+    "let_it_walk:pilot_controls",
+    "let_it_walk:leg_hinge",
+    "let_it_walk:leg_swivel",
+    "let_it_walk:leg_foot",
+    "let_it_walk:leg_positioner",
+    "let_it_walk:articulation_unit",
+    "let_it_walk:stabilization_module"
+  ]
+}

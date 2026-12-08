@@ -1,0 +1,291 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "2a"
+	group: "702A3E854920CEED"
+	icon: {
+		count: 1
+		id: "minecraft:enchanting_table"
+	}
+	id: "350B3DC265535286"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"6A23DED757A97E73"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "minecraft:obsidian"
+			}
+			id: "3C396DBC35A27841"
+			rewards: [
+				{
+					id: "4B3111DC869D601C"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "7E135B331BD5B77D"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"452A5B19FD92106D"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "apotheosis:gem"
+			}
+			id: "6D50C4A883AA39C9"
+			rewards: [
+				{
+					id: "27E8115C03F6CE50"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "209700F4FA42CF9C"
+					item: {
+						count: 1
+						id: "apotheosis:gem"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"6D50C4A883AA39C9"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "apotheosis:sigil_of_socketing"
+			}
+			id: "7E16B7A96474990C"
+			rewards: [
+				{
+					id: "209F7D02C93409F4"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "47268D595DB0557F"
+					item: {
+						count: 1
+						id: "apotheosis:sigil_of_socketing"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"7E16B7A96474990C"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "apotheosis:salvaging_table"
+			}
+			id: "7A2A0421A4AC63B6"
+			rewards: [
+				{
+					id: "1996F75E13FBA9D0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "559684C52BF0096B"
+					item: {
+						count: 1
+						id: "apotheosis:salvaging_table"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"3C396DBC35A27841"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "minecraft:enchanting_table"
+			}
+			id: "452A5B19FD92106D"
+			rewards: [
+				{
+					id: "37D3CA095D41982D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "21189F263828ED58"
+					item: {
+						count: 1
+						id: "minecraft:enchanting_table"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 5.0d
+		}
+		{
+			icon: {
+				count: 1
+				id: "minecraft:enchanting_table"
+			}
+			id: "6A23DED757A97E73"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "402D04AA21FAB193"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "5DEBEEB116899A01"
+					stage: "emp_engines:myticsinm"
+					team_stage: false
+					type: "gamestage"
+				}
+				{
+					id: "52386418B359921C"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"41348E46F63CD7F3"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "apotheosis:reforging_table"
+			}
+			id: "1112B2A38862DDDF"
+			rewards: [
+				{
+					id: "22A8276E1F304DE8"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "58599E23E5D49F61"
+					item: {
+						count: 1
+						id: "apotheosis:reforging_table"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"7A2A0421A4AC63B6"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "apotheosis:gem_cutting_table"
+			}
+			id: "41348E46F63CD7F3"
+			rewards: [
+				{
+					id: "0EC7E3147ECD195D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "78AEEC0EFF753158"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"452A5B19FD92106D"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "researchenchanting:research_focus"
+			}
+			id: "44216C2ABDA6995B"
+			rewards: [
+				{
+					id: "4569A7201BE8BE47"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "7697F6483576BCCC"
+					item: {
+						count: 1
+						id: "researchenchanting:research_focus"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 7.5d
+		}
+	]
+}

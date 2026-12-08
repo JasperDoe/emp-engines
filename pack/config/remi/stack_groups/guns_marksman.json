@@ -1,0 +1,12 @@
+{
+  "id": "emp_engines:guns_marksman",
+  "name": "Marksman Rifles",
+  "type": "remi:group",
+  "contents": [
+    "pointblank:sl8",
+    "pointblank:mk14ebr",
+    "pointblank:uar10",
+    "pointblank:g3"
+  ],
+  "priority": 18
+}

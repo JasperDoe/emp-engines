@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:muddy_badlands_well",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 40,
+    "separation": 25,
+    "salt": 50077583,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

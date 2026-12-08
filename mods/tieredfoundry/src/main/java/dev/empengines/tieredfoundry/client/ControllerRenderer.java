@@ -32,6 +32,7 @@ public class ControllerRenderer implements BlockEntityRenderer<ControllerBlockEn
     @Override
     public void render(ControllerBlockEntity be, float partial, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
         if (!be.isFormed() || be.getLevel() == null || !be.sane()) return;
+        if (be.isMelter()) { renderMelter(be, ps, buffers); return; }
         BlockPos pos = be.getBlockPos(), lo = be.interiorMin(), hi = be.interiorMax();
         int w = hi.getX() - lo.getX() + 1, d = hi.getZ() - lo.getZ() + 1, h = hi.getY() - lo.getY() + 1;
         if (w <= 0 || d <= 0 || h <= 0) return;
@@ -82,6 +83,38 @@ public class ControllerRenderer implements BlockEntityRenderer<ControllerBlockEn
                 base = y2;
                 if (base >= oy + h - 0.01F) break;
             }
+        }
+    }
+
+    /** Inside a melter's brick tub (2 px walls, 4 px floor): its few items in a row, the molten metal rising over them. */
+    private static void renderMelter(ControllerBlockEntity be, PoseStack ps, MultiBufferSource buffers) {
+        final float lo = 2 / 16F, hi = 14 / 16F, floor = 4 / 16F, rim = 15.9F / 16F;
+        float fill = be.capacity() > 0 ? Math.min(1F, be.stored() / (float) be.capacity()) : 0;
+        float surface = fill > 0 ? floor + Math.max(0.02F, fill * (rim - floor)) : 0;
+        int n = Math.max(1, be.slotCount());
+        for (int i = 0; i < be.slotCount(); i++) {
+            ItemStack stack = be.input().getStackInSlot(i);
+            if (stack.isEmpty()) continue;
+            float melt = be.progress(i);
+            boolean block = stack.getItem() instanceof BlockItem;
+            float size = 0.3F * (1 - 0.45F * melt);
+            float scale = block ? size * 2 : size;
+            float x = lo + (hi - lo) * (i + 0.5F) / n;
+            ps.pushPose();
+            ps.translate(x, floor + size * 0.5 + 0.02, 0.5);
+            ps.mulPose(Axis.YP.rotationDegrees((i * 67) % 360));
+            ps.scale(scale, scale, scale);
+            int l = surface > floor + 0.05F ? LightTexture.FULL_BRIGHT : LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos());
+            Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED,
+                    l, OverlayTexture.NO_OVERLAY, ps, buffers, be.getLevel(), (int) (be.getBlockPos().asLong() + i));
+            ps.popPose();
+        }
+        List<FluidStack> molten = be.molten();
+        if (surface > 0 && !molten.isEmpty()) {
+            FluidStack f = molten.get(molten.size() - 1);
+            VertexConsumer vc = buffers.getBuffer(RenderType.translucent());
+            FluidDraw.top(ps.last(), vc, f, lo, lo, hi, hi, surface, LightTexture.FULL_BRIGHT);
+            FluidDraw.walls(ps.last(), vc, f, lo + 0.001F, lo + 0.001F, hi - 0.001F, hi - 0.001F, floor, surface, LightTexture.FULL_BRIGHT);
         }
     }
 

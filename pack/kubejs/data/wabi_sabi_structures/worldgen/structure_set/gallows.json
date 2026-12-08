@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:gallows",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 50,
+    "separation": 10,
+    "salt": 11937847,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

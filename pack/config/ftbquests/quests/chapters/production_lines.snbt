@@ -1,0 +1,14 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "production_lines"
+	group: "2EC4E44AF06DEB03"
+	icon: {
+		count: 1
+		id: "minecraft:book"
+	}
+	id: "5E4E9B0FDC445B1D"
+	order_index: 10
+	quest_links: [ ]
+	quests: [ ]
+}

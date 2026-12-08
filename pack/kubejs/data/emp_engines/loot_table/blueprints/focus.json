@@ -1,0 +1,1194 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:archery",
+                  "enchantment": "minecraft:power",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:archery",
+                  "enchantment": "minecraft:power",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:archery",
+                  "enchantment": "minecraft:punch",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:archery",
+                  "enchantment": "minecraft:punch",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:archery",
+                  "enchantment": "minecraft:flame",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:archery",
+                  "enchantment": "minecraft:infinity",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:protection",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:protection",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:fire_protection",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:fire_protection",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:blast_protection",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:blast_protection",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:projectile_protection",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:projectile_protection",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:thorns",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_defensive",
+                  "enchantment": "minecraft:thorns",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:feather_falling",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:feather_falling",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:soul_speed",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:soul_speed",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:swift_sneak",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:swift_sneak",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:depth_strider",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:depth_strider",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:frost_walker",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:frost_walker",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:respiration",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:respiration",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:armour_mobility",
+                  "enchantment": "minecraft:aqua_affinity",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_elemental",
+                  "enchantment": "minecraft:fire_aspect",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_elemental",
+                  "enchantment": "minecraft:fire_aspect",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_elemental",
+                  "enchantment": "minecraft:smite",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_elemental",
+                  "enchantment": "minecraft:smite",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "minecraft:sharpness",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "minecraft:sharpness",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "minecraft:sweeping_edge",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "minecraft:sweeping_edge",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "researchenchanting:rending",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "researchenchanting:rending",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "minecraft:density",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "minecraft:density",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "minecraft:breach",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_offensive",
+                  "enchantment": "minecraft:breach",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "minecraft:knockback",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "minecraft:knockback",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "researchenchanting:hookshot",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "researchenchanting:hookshot",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "minecraft:looting",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "minecraft:looting",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "minecraft:bane_of_arthropods",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "minecraft:bane_of_arthropods",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "minecraft:wind_burst",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:melee_utility",
+                  "enchantment": "minecraft:wind_burst",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tides",
+                  "enchantment": "minecraft:impaling",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tides",
+                  "enchantment": "minecraft:impaling",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tides",
+                  "enchantment": "minecraft:loyalty",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tides",
+                  "enchantment": "minecraft:loyalty",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tides",
+                  "enchantment": "minecraft:riptide",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tides",
+                  "enchantment": "minecraft:riptide",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tides",
+                  "enchantment": "minecraft:channeling",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_gathering",
+                  "enchantment": "minecraft:luck_of_the_sea",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_gathering",
+                  "enchantment": "minecraft:luck_of_the_sea",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_gathering",
+                  "enchantment": "minecraft:lure",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_gathering",
+                  "enchantment": "minecraft:lure",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_mining",
+                  "enchantment": "minecraft:efficiency",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_mining",
+                  "enchantment": "minecraft:efficiency",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_mining",
+                  "enchantment": "minecraft:fortune",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_mining",
+                  "enchantment": "minecraft:fortune",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:tools_mining",
+                  "enchantment": "minecraft:silk_touch",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:trick_shots",
+                  "enchantment": "minecraft:multishot",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:trick_shots",
+                  "enchantment": "minecraft:quick_charge",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:trick_shots",
+                  "enchantment": "minecraft:quick_charge",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:trick_shots",
+                  "enchantment": "minecraft:piercing",
+                  "level": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "researchenchanting:research_focus",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "researchenchanting:research": {
+                  "focus": "researchenchanting:trick_shots",
+                  "enchantment": "minecraft:piercing",
+                  "level": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

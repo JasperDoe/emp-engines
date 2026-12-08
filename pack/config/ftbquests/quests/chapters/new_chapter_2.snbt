@@ -1,0 +1,378 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "new_chapter_2"
+	group: "1692EDFE2DE3589D"
+	icon: {
+		count: 1
+		id: "simulated:physics_assembler"
+	}
+	id: "7844E2ACD65CBC01"
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "simulated:physics_assembler"
+			}
+			id: "13BF8A3B3E2EADB7"
+			rewards: [
+				{
+					id: "690E5BCD4F6185B3"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5FE1AAAB7C0EFDBC"
+					item: {
+						count: 1
+						id: "simulated:physics_assembler"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"406EA09418174315"
+				"014B26820171443A"
+			]
+			icon: {
+				count: 1
+				id: "let_it_walk:pilot_controls"
+			}
+			id: "19F0A7762C0D0B57"
+			rewards: [
+				{
+					id: "679CF9B700756568"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "075EE64A90BA9AC4"
+					item: {
+						count: 1
+						id: "let_it_walk:pilot_controls"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"3A2B82BF6EB37D4A"
+				"4E1A480D6D93D9C8"
+			]
+			icon: {
+				count: 1
+				id: "aeronautics:adjustable_burner"
+			}
+			id: "06C2257F2A9900DA"
+			rewards: [
+				{
+					id: "0B58E28F98A14599"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "7973FFAFDC9A1759"
+					item: {
+						count: 1
+						id: "aeronautics:adjustable_burner"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"689562B73BFAEDE9"
+			]
+			icon: {
+				count: 1
+				id: "simulated_addition:oak_sail"
+			}
+			id: "3A2B82BF6EB37D4A"
+			rewards: [
+				{
+					id: "79949D11DCD42F32"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 4L
+					id: "22DCD18C8EA213C7"
+					item: {
+						count: 1
+						id: "simulated_addition:oak_sail"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"13BF8A3B3E2EADB7"
+			]
+			icon: {
+				count: 1
+				id: "let_it_walk:articulation_unit"
+			}
+			id: "1EBE8203B324E4AC"
+			rewards: [
+				{
+					id: "45A9C85D05CEC67E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "0084CDAD4F3A691E"
+					item: {
+						count: 1
+						id: "let_it_walk:articulation_unit"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"689562B73BFAEDE9"
+			]
+			icon: {
+				count: 1
+				id: "aeronautics:white_envelope"
+			}
+			id: "4E1A480D6D93D9C8"
+			rewards: [
+				{
+					id: "0EA724E3390E45EF"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 8L
+					id: "18821F24374C640A"
+					item: {
+						count: 1
+						id: "aeronautics:white_envelope"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"1EBE8203B324E4AC"
+			]
+			icon: {
+				count: 1
+				id: "let_it_walk:walker_core"
+			}
+			id: "014B26820171443A"
+			rewards: [
+				{
+					id: "2E5660E6B3B87CCD"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6F6013C7AE3472D6"
+					item: {
+						count: 1
+						id: "let_it_walk:walker_core"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"13BF8A3B3E2EADB7"
+			]
+			icon: {
+				count: 1
+				id: "aeronautics:propeller_bearing"
+			}
+			id: "689562B73BFAEDE9"
+			rewards: [
+				{
+					id: "06E7FD6369EC251F"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "17DF71DC8FC4EB17"
+					item: {
+						count: 1
+						id: "aeronautics:propeller_bearing"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"1EBE8203B324E4AC"
+			]
+			icon: {
+				count: 1
+				id: "let_it_walk:leg_hinge"
+			}
+			id: "406EA09418174315"
+			rewards: [
+				{
+					id: "307A8D6E7A2736CD"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "2694618A2FB4F99E"
+					item: {
+						count: 1
+						id: "let_it_walk:leg_hinge"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"19F0A7762C0D0B57"
+			]
+			icon: {
+				count: 1
+				id: "let_it_walk:climbing_foot"
+			}
+			id: "3C6B327583EE15CC"
+			rewards: [
+				{
+					id: "2DB5F8D659D4FA2A"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "74A8177305B1F732"
+					item: {
+						count: 1
+						id: "let_it_walk:climbing_foot"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"19F0A7762C0D0B57"
+			]
+			icon: {
+				count: 1
+				id: "let_it_walk:jet_foot"
+			}
+			id: "2550E31EC5A70D23"
+			rewards: [
+				{
+					id: "1539566FB70BAA4C"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "25FC16A87A36D98D"
+					item: {
+						count: 1
+						id: "let_it_walk:jet_foot"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"06C2257F2A9900DA"
+			]
+			icon: {
+				count: 1
+				id: "aeronautics:levitite"
+			}
+			id: "06689728F67280A1"
+			rewards: [
+				{
+					id: "26F8074644FDA8CE"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "562A9FCDB3746F92"
+					item: {
+						count: 1
+						id: "aeronautics:levitite"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 7.5d
+		}
+	]
+}

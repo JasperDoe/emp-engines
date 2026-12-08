@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thesilverage"
+    }
+  ],
+  "type": "tieredfoundry:casting",
+  "block": "table",
+  "pattern": "plate",
+  "fluid": {
+    "tag": "c:molten_silver",
+    "amount": 90
+  },
+  "result": {
+    "id": "thesilverage:silver_sheet",
+    "count": 1
+  }
+}

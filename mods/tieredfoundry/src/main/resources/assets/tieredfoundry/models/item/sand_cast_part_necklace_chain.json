@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "tieredfoundry:item/sand_cast_maille"
+    "layer0": "tieredfoundry:item/sand_cast_part_necklace_chain"
   }
 }

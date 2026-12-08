@@ -11,11 +11,13 @@ import java.util.List;
  *
  * x/y place the node in its category's tree (grid cells). Researching costs
  * {@code xp} experience points plus the sample items, and grants every Chapters
- * stage in {@code stages} to the whole FTB team.
+ * stage in {@code stages} to the whole FTB team. {@code locks} are Chapters stages too, but the recipe locks:
+ * granted the same way, and also granted to everyone while research locks are lifted
+ * ({@code /expresearch unlock all}).
  */
 public record ResearchNode(ResourceLocation category, String title, String description, ResourceLocation icon,
                            int x, int y, List<ResourceLocation> parents, int xp, List<Sample> samples,
-                           List<ResourceLocation> stages) {
+                           List<ResourceLocation> stages, List<ResourceLocation> locks) {
 
     /** An item the researcher must have; used up unless {@code keep} (then it only has to be shown). */
     public record Sample(ResourceLocation item, int count, boolean keep) {
@@ -36,6 +38,7 @@ public record ResearchNode(ResourceLocation category, String title, String descr
             ResourceLocation.CODEC.listOf().optionalFieldOf("parents", List.of()).forGetter(ResearchNode::parents),
             Codec.INT.optionalFieldOf("xp", 0).forGetter(ResearchNode::xp),
             Sample.CODEC.listOf().optionalFieldOf("samples", List.of()).forGetter(ResearchNode::samples),
-            ResourceLocation.CODEC.listOf().optionalFieldOf("stages", List.of()).forGetter(ResearchNode::stages)
+            ResourceLocation.CODEC.listOf().optionalFieldOf("stages", List.of()).forGetter(ResearchNode::stages),
+            ResourceLocation.CODEC.listOf().optionalFieldOf("locks", List.of()).forGetter(ResearchNode::locks)
     ).apply(i, ResearchNode::new));
 }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PWP",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "W": {
+      "item": "create:whisk"
+    },
+    "P": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "tieredfoundry:foundry_agitator",
+    "count": 1
+  }
+}

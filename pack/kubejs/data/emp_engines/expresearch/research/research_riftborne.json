@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Riftborne Machines (WIP)",
+  "description": "Research the first Riftborne machines.",
+  "icon": "create_riftborne:pulse_drive",
+  "x": 8,
+  "y": 3,
+  "parents": [
+    "emp_engines:exploration_age"
+  ],
+  "xp": 30,
+  "samples": [
+    {
+      "item": "create_riftborne:raw_noctite",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 64,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_riftborne"
+  ],
+  "locks": [
+    "emp_engines:lock_research_riftborne"
+  ]
+}

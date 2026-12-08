@@ -4,9 +4,17 @@
   "package": "dev.empengines.engines.compat.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CloudWorksDebugDumpMixin"
+    "CloudWorksDebugDumpMixin",
+    "SgShapedGearMixedMaterialsMixin",
+    "MapAtlasBulkMapsMixin",
+    "RagdollCorpseTimeMixin",
+    "PointBlankCraftLockMixin",
+    "ResearchLootOnlyMixin"
   ],
   "injectors": {
     "defaultRequire": 0
-  }
+  },
+  "client": [
+    "RagdollEmfVariantMixin"
+  ]
 }

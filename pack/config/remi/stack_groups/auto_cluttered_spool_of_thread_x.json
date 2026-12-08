@@ -1,0 +1,11 @@
+{
+  "id": "emp_engines:auto_cluttered_spool_of_thread_x",
+  "name": "Spool of Thread",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:spool_of_thread_green",
+    "cluttered:spool_of_thread_pink",
+    "cluttered:spool_of_thread_purple",
+    "cluttered:spool_of_thread_yellow"
+  ]
+}

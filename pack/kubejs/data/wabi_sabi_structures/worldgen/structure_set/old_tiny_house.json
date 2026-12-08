@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:old_tiny_house",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 55,
+    "separation": 30,
+    "salt": 84939291,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

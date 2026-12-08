@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Heat Components",
+  "description": "Research parts that handle high heat.",
+  "icon": "createmechanisms:heat_mechanism",
+  "x": 4,
+  "y": 3,
+  "parents": [
+    "emp_engines:brass_age"
+  ],
+  "xp": 22,
+  "samples": [
+    {
+      "item": "createmechanisms:low_heat_mechanism",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 8,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_heat_components"
+  ],
+  "locks": [
+    "emp_engines:lock_research_heat_components"
+  ]
+}

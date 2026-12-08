@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "pointblank:sl8",
+      "required": false
+    },
+    {
+      "id": "pointblank:mk14ebr",
+      "required": false
+    },
+    {
+      "id": "pointblank:uar10",
+      "required": false
+    },
+    {
+      "id": "pointblank:g3",
+      "required": false
+    }
+  ]
+}

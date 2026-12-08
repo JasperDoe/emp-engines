@@ -1,0 +1,31 @@
+{
+  "category": "emp_engines:research",
+  "title": "Jet & Spiked Feet",
+  "description": "Research better feet for walkers.",
+  "icon": "let_it_walk:jet_foot",
+  "x": 2,
+  "y": 9,
+  "parents": [
+    "emp_engines:research_walkers",
+    "emp_engines:age_of_copper"
+  ],
+  "xp": 14,
+  "samples": [
+    {
+      "item": "let_it_walk:leg_foot",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 48,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_walker_feet"
+  ],
+  "locks": [
+    "emp_engines:lock_research_walker_feet"
+  ]
+}

@@ -44,13 +44,14 @@ public class FoundryEmiPlugin implements EmiPlugin {
         EmiStack table = EmiStack.of(Registry.CASTING_TABLE_ITEM.get());
         EmiStack basin = EmiStack.of(Registry.CASTING_BASIN_ITEM.get());
         MELTING = new EmiRecipeCategory(TieredFoundry.id("melting"), controller);
-        ALLOYING = new EmiRecipeCategory(TieredFoundry.id("alloying"), EmiStack.of(Registry.AIR_DUCT_ITEM.get()));
+        ALLOYING = new EmiRecipeCategory(TieredFoundry.id("alloying"), EmiStack.of(Registry.AGITATOR_ITEM.get()));
         TABLE = new EmiRecipeCategory(TieredFoundry.id("casting_table"), table);
         BASIN = new EmiRecipeCategory(TieredFoundry.id("casting_basin"), basin);
         for (EmiRecipeCategory c : List.of(MELTING, ALLOYING, TABLE, BASIN)) registry.addCategory(c);
         registry.addWorkstation(MELTING, controller);
+        registry.addWorkstation(MELTING, EmiStack.of(Registry.MELTER_ITEM.get()));
         registry.addWorkstation(ALLOYING, controller);
-        registry.addWorkstation(ALLOYING, EmiStack.of(Registry.AIR_DUCT_ITEM.get()));
+        registry.addWorkstation(ALLOYING, EmiStack.of(Registry.AGITATOR_ITEM.get()));
         registry.addWorkstation(TABLE, table);
         registry.addWorkstation(BASIN, basin);
 
@@ -98,11 +99,15 @@ public class FoundryEmiPlugin implements EmiPlugin {
         registry.addRecipe(new EmiInfoRecipe(sand, List.of(Component.translatable("emi.info.tieredfoundry.sand_cast")), TieredFoundry.id("/info/sand_cast")));
         registry.addRecipe(new EmiInfoRecipe(List.of(controller, EmiStack.of(Items.BRICKS), EmiStack.of(Registry.FIRE_BRICKS_ITEM.get()),
                 EmiStack.of(Registry.SOLID_HEATER_ITEM.get()), EmiStack.of(Registry.LAVA_HEATER_ITEM.get()), EmiStack.of(Registry.AIR_DUCT_ITEM.get()),
-                EmiStack.of(Registry.DRAIN_ITEM.get())), List.of(
+                EmiStack.of(Registry.DRAIN_ITEM.get()), EmiStack.of(Registry.AGITATOR_ITEM.get())), List.of(
                 Component.translatable("emi.info.tieredfoundry.structure1"),
                 Component.translatable("emi.info.tieredfoundry.structure2"),
                 Component.translatable("emi.info.tieredfoundry.structure3"),
-                Component.translatable("emi.info.tieredfoundry.structure4")), TieredFoundry.id("/info/structure")));
+                Component.translatable("emi.info.tieredfoundry.structure4"),
+                Component.translatable("emi.info.tieredfoundry.structure5")), TieredFoundry.id("/info/structure")));
+        registry.addRecipe(new EmiInfoRecipe(List.of(EmiStack.of(Registry.MELTER_ITEM.get()), EmiStack.of(Registry.SOLID_HEATER_ITEM.get())), List.of(
+                Component.translatable("emi.info.tieredfoundry.melter1"),
+                Component.translatable("emi.info.tieredfoundry.melter2")), TieredFoundry.id("/info/melter")));
         registry.addRecipe(new EmiInfoRecipe(List.of(table, basin, EmiStack.of(Registry.TAP_ITEM.get())), List.of(
                 Component.translatable("emi.info.tieredfoundry.casting1"),
                 Component.translatable("emi.info.tieredfoundry.casting2")), TieredFoundry.id("/info/casting")));
@@ -134,58 +139,75 @@ public class FoundryEmiPlugin implements EmiPlugin {
         return EmiStack.of(f.getFluid(), f.getAmount());
     }
 
-    /**
-     * Melting, laid out like a smeltery page: the heat source on the left (solid fuels that reach the temperature,
-     * with a fan if they need one, or lava for fire brick foundries), the item, its temperature, and the molten metal.
-     */
+    /** The foundry row under melting and alloying pages: bricks, heater, fuel (or lava), and fans blowing in from the side. */
+    static void needsRow(WidgetHolder w, int temp, int y, boolean agitator) {
+        Needs n = Needs.of(temp);
+        if (!n.possible()) {
+            w.addText(Component.translatable("emi.tieredfoundry.too_hot", temp), 0, y + 5, 0xFFB03030, false);
+            return;
+        }
+        EmiStack bricks = EmiStack.of(n.tier() >= 2 ? Registry.FIRE_BRICKS_ITEM.get() : Items.BRICKS);
+        w.addSlot(bricks, 0, y);
+        w.addSlot(EmiStack.of(n.lava() ? Registry.LAVA_HEATER_ITEM.get() : Registry.SOLID_HEATER_ITEM.get()), 18, y);
+        if (n.lava()) {
+            w.addSlot(EmiStack.of(net.minecraft.world.level.material.Fluids.LAVA, 1000), 36, y)
+                    .appendTooltip(Component.translatable("emi.tieredfoundry.lava_tip"));
+        } else {
+            w.addSlot(EmiIngredient.of(n.fuel().tag), 36, y).appendTooltip(Component.translatable("emi.tieredfoundry.fuel_tip"));
+        }
+        int x = 56;
+        if (n.fans() > 0) {
+            // air streaks flowing left toward the heaters, then the fan
+            w.addDrawable(x, y + 3, 16, 12, (g, mx, my, delta) -> {
+                long t = System.currentTimeMillis() / 60;
+                for (int row = 0; row < 3; row++) {
+                    int off = (int) ((t + row * 5) % 16);
+                    int sx = 15 - off;
+                    g.fill(sx, row * 4 + 1, Math.min(16, sx + 5), row * 4 + 2, 0xA0C8E8FF);
+                }
+            });
+            w.addSlot(EmiStack.of(com.simibubi.create.AllBlocks.ENCASED_FAN.asStack()), x + 18, y).drawBack(false);
+            w.addText(Component.translatable("emi.tieredfoundry.fans", n.fans()), x + 37, y + 5, 0xFF404040, false);
+            w.addTooltipText(List.of(Component.translatable("emi.tieredfoundry.fans_tip", n.fans())), x, y, 50, 18);
+            x += 52;
+        }
+        if (agitator) {
+            w.addSlot(EmiStack.of(Registry.AGITATOR_ITEM.get()), x, y).appendTooltip(Component.translatable("emi.tieredfoundry.agitator_tip"));
+        }
+        w.addText(Component.translatable("emi.tieredfoundry.needs", temp,
+                Component.translatable("emi.tieredfoundry.brick." + n.tier())), 0, y + 20, 0xFF404040, false);
+    }
+
+    /** Melting: the item, the molten fluid it becomes, and the foundry it takes (bricks, heater, fuel, fans). */
     static final class Melt extends BasicEmiRecipe {
         private final MeltingRecipe r;
-        private final boolean lava, fan;
-        private final EmiIngredient heat;
 
         Melt(RecipeHolder<MeltingRecipe> h) {
-            super(MELTING, h.id(), 136, 54);
+            super(MELTING, h.id(), 140, 66);
             r = h.value();
             inputs.add(EmiIngredient.of(r.ingredient()));
             outputs.add(fluid(r.result()));
-            int t = r.temperature(), fanHeat = Config.safe(Config.FAN_MAX);
-            lava = t > Config.safe(Config.CAP_T1);
-            List<EmiStack> fuels = new ArrayList<>();
-            boolean alone = false;
-            for (var fuel : List.of(Items.COAL, Items.CHARCOAL, Items.BLAZE_ROD, Items.COAL_BLOCK)) {
-                int ft = dev.empengines.tieredfoundry.block.entity.ControllerBlockEntity.fuelTemperature(new ItemStack(fuel));
-                if (ft >= t) { fuels.add(EmiStack.of(fuel)); alone = true; }
-            }
-            if (!alone) {
-                for (var fuel : List.of(Items.COAL, Items.CHARCOAL, Items.BLAZE_ROD, Items.COAL_BLOCK)) {
-                    int ft = dev.empengines.tieredfoundry.block.entity.ControllerBlockEntity.fuelTemperature(new ItemStack(fuel));
-                    if (ft + fanHeat >= t) fuels.add(EmiStack.of(fuel));
-                }
-            }
-            fan = !lava && !alone;
-            heat = lava ? EmiStack.of(net.minecraft.world.level.material.Fluids.LAVA, 1000) : EmiIngredient.of(fuels);
-            if (!lava && !fuels.isEmpty()) catalysts.add(heat);
         }
 
         @Override public void addWidgets(WidgetHolder w) {
-            if (lava) w.addTank(heat, 0, 0, 18, 54, 1000).catalyst(true);
-            else w.addSlot(heat, 0, 18).catalyst(true);
-            w.addSlot(inputs.get(0), 28, 10);
-            w.addFillingArrow(56, 11, 2000);
-            w.addTank(outputs.get(0), 92, 0, 44, 54, Math.max(1, r.result().getAmount())).recipeContext(this);
-            w.addText(Component.translatable(fan ? "emi.tieredfoundry.temp_fan" : "emi.tieredfoundry.temp", r.temperature()),
-                    20, 34, 0xFF404040, false);
+            // a plain slot for the fluid, like the alloy page: a stretched tank let the fluid run over its border
+            w.addSlot(inputs.get(0), 0, 0);
+            w.addFillingArrow(24, 1, 2000);
+            w.addSlot(outputs.get(0), 56, 0).recipeContext(this);
+            w.addText(Component.translatable("emi.tieredfoundry.amount", r.result().getAmount()), 78, 5, 0xFF404040, false);
             if (r.ore()) {
-                w.addText(Component.translatable("emi.tieredfoundry.ore", String.format("%.1f", Config.safe(Config.YIELD_T1)),
-                        String.format("%.1f", Config.safe(Config.YIELD_T2))), 20, 45, 0xFF707070, false);
+                w.addText(Component.translatable("emi.tieredfoundry.ore", String.format("%.1f", Config.safe(Config.MAX_PROD))),
+                        0, 21, 0xFF707070, false);
             }
+            needsRow(w, r.temperature(), 34, false);
         }
     }
 
+    /** Alloying: the metals, the alloy, and the foundry it takes, with the agitator. */
     static final class Alloy extends BasicEmiRecipe {
         private final AlloyRecipe r;
         Alloy(RecipeHolder<AlloyRecipe> h) {
-            super(ALLOYING, h.id(), 150, 30);
+            super(ALLOYING, h.id(), 150, 56);
             r = h.value();
             for (SizedFluidIngredient in : r.inputs()) inputs.add(fluid(in));
             outputs.add(fluid(r.result()));
@@ -195,7 +217,7 @@ public class FoundryEmiPlugin implements EmiPlugin {
             for (EmiIngredient in : inputs) { w.addSlot(in, x, 0); x += 18; }
             w.addFillingArrow(x + 4, 1, 2000);
             w.addSlot(outputs.get(0), x + 32, 0).recipeContext(this);
-            w.addText(Component.translatable("emi.tieredfoundry.alloy_temp", r.temperature()), 0, 21, 0xFF404040, false);
+            needsRow(w, r.temperature(), 24, true);
         }
     }
 

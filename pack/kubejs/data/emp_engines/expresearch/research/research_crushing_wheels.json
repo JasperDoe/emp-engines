@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Crushing Wheels",
+  "description": "Research crushing ore for extra output.",
+  "icon": "create:crushing_wheel",
+  "x": 6,
+  "y": 5,
+  "parents": [
+    "emp_engines:brass_age"
+  ],
+  "xp": 24,
+  "samples": [
+    {
+      "item": "create:millstone",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 24,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_crushing_wheels"
+  ],
+  "locks": [
+    "emp_engines:lock_research_crushing_wheels"
+  ]
+}

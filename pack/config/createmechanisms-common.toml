@@ -1,0 +1,13 @@
+# Empyrean Engines: Many More Mechanisms only supplies items. Its KubeJS recipe-script generation is off: those
+# scripts removed and replaced Create recipes (electron tubes, fluid tanks, dried kelp -> rubber...). Our own
+# recipes are pack/kubejs/server_scripts/crude_mechanism.js and the overrides from tools/recipes.
+#Enable addon dependency during mechanism generation
+enableAddonRequirement = false
+#Generate item recipes
+generateItemRecipes = false
+#Generate mechanism recipes
+generateMechanismRecipes = false
+#Generate use recipes
+generateUseRecipes = false
+#Generate extra scripts
+generateExtraRecipes = false

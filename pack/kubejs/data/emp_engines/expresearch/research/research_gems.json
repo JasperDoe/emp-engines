@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Gem Cutting",
+  "description": "Research setting gems into gear and improving them.",
+  "icon": "apotheosis:sigil_of_socketing",
+  "x": 3,
+  "y": 6,
+  "parents": [
+    "emp_engines:myticsinm"
+  ],
+  "xp": 20,
+  "samples": [
+    {
+      "item": "apotheosis:gem",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 48,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_gems"
+  ],
+  "locks": [
+    "emp_engines:lock_research_gems"
+  ]
+}

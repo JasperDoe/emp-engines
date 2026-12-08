@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_crimson_iron",
+  "name": "Crimson Iron Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?crimson_iron_ore"
+  ],
+  "priority": 35
+}

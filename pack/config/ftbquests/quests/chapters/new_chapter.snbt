@@ -1,0 +1,275 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "new_chapter"
+	group: ""
+	icon: {
+		count: 1
+		id: "minecraft:map"
+	}
+	id: "723D0D2905420B8D"
+	order_index: 13
+	quest_links: [
+		{
+			id: "6EACD6C36DF43DDB"
+			linked_quest: "23A9DE9294E67789"
+			shape: "diamond"
+			size: 1.5d
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			id: "1B1669B37723C6AA"
+			linked_quest: "443C440118CD9977"
+			shape: "diamond"
+			size: 1.5d
+			x: 20.0d
+			y: 2.5d
+		}
+	]
+	quests: [
+		{
+			dependencies: [
+				"4B80C8B15C89DA4E"
+			]
+			icon: {
+				count: 1
+				id: "create:andesite_alloy"
+			}
+			id: "41A35AF1FC4A5904"
+			rewards: [
+				{
+					id: "39295E863F8B4410"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "36FACEE76F0504DF"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"3E63341658394585"
+			]
+			icon: {
+				count: 1
+				id: "create:brass_ingot"
+			}
+			id: "0B081FDB76790D78"
+			rewards: [
+				{
+					id: "4BFDB743E9127DE1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "132D3858CB1804B3"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"77966FC910315822"
+			]
+			icon: {
+				count: 1
+				id: "createmechanisms:low_heat_mechanism"
+			}
+			id: "758ECC98A01B013B"
+			rewards: [
+				{
+					id: "727B11E2EFDF1FD9"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "409393472DE74B7B"
+					item: {
+						count: 1
+						id: "createmechanisms:low_heat_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"41A35AF1FC4A5904"
+			]
+			icon: {
+				count: 1
+				id: "createmechanisms:wooden_mechanism"
+			}
+			id: "77966FC910315822"
+			rewards: [
+				{
+					id: "637E918670B90734"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "211394A323CA5A86"
+					item: {
+						count: 1
+						id: "createmechanisms:wooden_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"0B081FDB76790D78"
+			]
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_glass"
+			}
+			id: "14A45BBBA8330BF3"
+			rewards: [
+				{
+					id: "1BE14C2BC0B18862"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "12FF998FEE66405D"
+					item: {
+						count: 1
+						id: "tieredfoundry:foundry_glass"
+					}
+					type: "item"
+				}
+			]
+			x: 17.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"0B081FDB76790D78"
+			]
+			icon: {
+				count: 1
+				id: "create:precision_mechanism"
+			}
+			id: "3FDC3061F6C998E2"
+			rewards: [
+				{
+					id: "40D3D05DB7E59EDA"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "31AC1C5A83FEFCB3"
+					item: {
+						count: 1
+						id: "create:precision_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 2.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "silentgear:hammer"
+			}
+			id: "4B80C8B15C89DA4E"
+			rewards: [
+				{
+					id: "7C9ADFDA4931F1D7"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "5AFD7FBF3A4FB03D"
+					item: {
+						count: 1
+						id: "silentgear:hammer"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"23A9DE9294E67789"
+			]
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_controller"
+			}
+			id: "3E63341658394585"
+			rewards: [
+				{
+					id: "6B7278B0C0A195F0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7D9C7D32F7FE4DA8"
+					item: {
+						count: 1
+						id: "tieredfoundry:foundry_controller"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.5d
+		}
+	]
+}

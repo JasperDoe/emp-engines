@@ -130,8 +130,25 @@ public final class ModRegistry {
                 new Item.Properties().stacksTo(16).rarity(Rarity.EPIC), "item.emp_engines.eye_mold_fragment.tooltip", net.minecraft.ChatFormatting.LIGHT_PURPLE));
     }
 
+    /** Plates Create doesn't make, for storage tier upgrades and anything else that takes #c:plates/<material>:
+     * pressed from the gem or ingot, or cast in a foundry. */
+    public static final DeferredItem<Item> DIAMOND_PLATE = ITEMS.registerSimpleItem("diamond_plate", new Item.Properties());
+    public static final DeferredItem<Item> NETHERITE_PLATE = ITEMS.registerSimpleItem("netherite_plate", new Item.Properties().fireResistant());
+    /** Metal dusts (tagged c:dusts/<metal>); recipes are in pack/kubejs/server_scripts/dusts.js, sprites from tools/art/dusts.py. */
+    public static final java.util.List<DeferredItem<Item>> DUSTS = java.util.stream.Stream.of("copper", "zinc", "brass")
+            .map(m -> ITEMS.registerSimpleItem(m + "_dust", new Item.Properties())).toList();
+
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AntennaLootModifier>> ANTENNA_LOOT =
             LOOT_MODIFIERS.register("antennas", () -> AntennaLootModifier.CODEC);
+    /** Tools, weapons and armour from loot become their Silent Gear counterparts (data: loot_modifiers/silent_gear_swap.json). */
+    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<dev.empengines.engines.loot.SilentGearSwapModifier>> SILENT_GEAR_SWAP =
+            LOOT_MODIFIERS.register("silent_gear_swap", () -> dev.empengines.engines.loot.SilentGearSwapModifier.CODEC);
+
+    public static final DeferredRegister<net.minecraft.world.level.storage.loot.predicates.LootItemConditionType> LOOT_CONDITIONS =
+            DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, EmpyreanEngines.MODID);
+    /** "emp_engines:chest_loot": the loot is filling a container (any mod's chest), see ChestLootCondition. */
+    public static final DeferredHolder<net.minecraft.world.level.storage.loot.predicates.LootItemConditionType, net.minecraft.world.level.storage.loot.predicates.LootItemConditionType> CHEST_LOOT =
+            LOOT_CONDITIONS.register("chest_loot", () -> new net.minecraft.world.level.storage.loot.predicates.LootItemConditionType(dev.empengines.engines.loot.ChestLootCondition.CODEC));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.emp_engines"))
@@ -151,6 +168,9 @@ public final class ModRegistry {
                 out.accept(ASTRAL_EYE_MOLD_FRAGMENT.get());
                 out.accept(UMBRAL_EYE_MOLD_FRAGMENT.get());
                 out.accept(GILDED_EYE_MOLD_FRAGMENT.get());
+                out.accept(DIAMOND_PLATE.get());
+                out.accept(NETHERITE_PLATE.get());
+                DUSTS.forEach(d -> out.accept(d.get()));
             })
             .build());
 
@@ -165,6 +185,7 @@ public final class ModRegistry {
         MENUS.register(bus);
         TABS.register(bus);
         LOOT_MODIFIERS.register(bus);
+        LOOT_CONDITIONS.register(bus);
     }
 
     private ModRegistry() {}

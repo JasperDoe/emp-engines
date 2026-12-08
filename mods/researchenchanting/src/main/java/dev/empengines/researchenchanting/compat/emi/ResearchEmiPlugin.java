@@ -23,6 +23,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -82,8 +83,11 @@ public class ResearchEmiPlugin implements EmiPlugin {
 
     /** Book + lapis at the enchanting table, Echo solved: a Research Focus. */
     static final class BindPage extends BasicEmiRecipe {
+        private static final int W = 112;
+        private static final Component HOW = Component.translatable("emi.researchenchanting.bind_how");
+
         BindPage(ResourceLocation id) {
-            super(CATEGORY, id, 112, 44);
+            super(CATEGORY, id, W, 33 + wrappedHeight(HOW, W));
             inputs.add(EmiStack.of(Items.BOOK));
             inputs.add(EmiStack.of(Items.LAPIS_LAZULI));
             catalysts.add(EmiStack.of(Items.ENCHANTING_TABLE));
@@ -97,8 +101,23 @@ public class ResearchEmiPlugin implements EmiPlugin {
             widgets.addSlot(inputs.get(1), 20, 14);
             widgets.addTexture(EmiTexture.EMPTY_ARROW, 44, 15);
             widgets.addSlot(outputs.get(0), 80, 10).large(true).recipeContext(this);
-            widgets.addText(Component.translatable("emi.researchenchanting.bind_how"), 0, 33, 0x808080, false);
+            addWrapped(widgets, HOW, 0, 33, W, 0x808080);
         }
+    }
+
+    /** Draws text wrapped to the page width, one widget per line. */
+    static void addWrapped(WidgetHolder widgets, Component text, int x, int y, int width, int color) {
+        var font = Minecraft.getInstance().font;
+        for (FormattedCharSequence line : font.split(text, width)) {
+            widgets.addText(line, x, y, color, false);
+            y += font.lineHeight + 1;
+        }
+    }
+
+    /** Height that text takes once wrapped to the page width. */
+    static int wrappedHeight(Component text, int width) {
+        var font = Minecraft.getInstance().font;
+        return Math.max(1, font.split(text, width).size()) * (font.lineHeight + 1);
     }
 
     /** Resource × amount at the table makes a focus learn this enchantment level. */

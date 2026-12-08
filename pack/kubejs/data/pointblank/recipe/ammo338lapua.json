@@ -1,0 +1,21 @@
+{
+  "type": "pointblank:default",
+  "ingredients": [
+    {
+      "count": 3,
+      "tag": "c:ingots/brass"
+    },
+    {
+      "count": 3,
+      "tag": "c:ingots/lead"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:gunpowder"
+    }
+  ],
+  "result": {
+    "count": 20,
+    "item": "pointblank:ammo338lapua"
+  }
+}

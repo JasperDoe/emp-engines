@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "size=1": {
+      "model": "tieredfoundry:block/foundry_agitator"
+    },
+    "size=2": {
+      "model": "tieredfoundry:block/foundry_agitator"
+    },
+    "size=3": {
+      "model": "tieredfoundry:block/foundry_agitator"
+    },
+    "size=4": {
+      "model": "tieredfoundry:block/foundry_agitator"
+    },
+    "size=5": {
+      "model": "tieredfoundry:block/foundry_agitator"
+    }
+  }
+}

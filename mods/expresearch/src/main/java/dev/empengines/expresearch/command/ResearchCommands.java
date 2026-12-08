@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
-/** /expresearch grant|revoke|grantall|list <player> [research] */
+/** /expresearch grant|revoke|grantall|list <player> [research], and /expresearch unlock all | lock all */
 public final class ResearchCommands {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("expresearch").requires(s -> s.hasPermission(2))
@@ -45,6 +45,16 @@ public final class ResearchCommands {
                             c.getSource().sendSuccess(() -> Component.literal("Unlocked " + count + " research for " + p.getName().getString() + "'s team"), true);
                             return count;
                         })))
+                .then(Commands.literal("unlock").then(Commands.literal("all").executes(c -> {
+                    ResearchService.setLocksLifted(c.getSource().getServer(), true);
+                    c.getSource().sendSuccess(() -> Component.translatable("expresearch.msg.locks_lifted"), true);
+                    return 1;
+                })))
+                .then(Commands.literal("lock").then(Commands.literal("all").executes(c -> {
+                    ResearchService.setLocksLifted(c.getSource().getServer(), false);
+                    c.getSource().sendSuccess(() -> Component.translatable("expresearch.msg.locks_restored"), true);
+                    return 1;
+                })))
                 .then(Commands.literal("list").then(Commands.argument("player", EntityArgument.player())
                         .executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");

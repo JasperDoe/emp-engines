@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_locometal",
+  "name": "Locometal",
+  "type": "remi:group",
+  "regexes": [
+    "railways:.*locometal.*"
+  ],
+  "priority": 1
+}

@@ -35,7 +35,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import java.util.Optional;
 
 /**
- * Casting table or basin. Molten fluid poured in (by a tap, a Create spout or pipe) is taken only if it makes
+ * Casting table, molten cauldron (or the retired casting basin). Molten fluid poured in (by a tap, a Create spout or pipe) is taken only if it makes
  * something: on a table the cast decides the shape (ingots, nuggets, plates, gems, Silent Gear parts), a plain item
  * under molten gold becomes a gold cast, Silent Gear gear gets coated. When full it
  * cools for {@code 20 + amount / 6} ticks into the result. Sneak-click with a filled container to set a fluid filter,
@@ -68,7 +68,14 @@ public class CastingBlockEntity extends BlockEntity {
     public FluidStack fluid() { return fluid; }
     public FluidStack filter() { return filter; }
     public int need() { return need; }
-    public float cooling() { int t = coolTime(); return t <= 0 ? 0 : Math.min(1F, cool / (float) t); }
+    public float cooling() { return cooling(0); }
+    /** How far the full pour has cooled, 0..1, smoothed between ticks (client side ticks it too). */
+    public float cooling(float partial) {
+        int t = coolTime();
+        return t <= 0 || !full() ? 0 : Math.min(1F, (cool + partial) / t);
+    }
+    /** What the full pour is cooling into (synced, for the renderer). */
+    public ItemStack pending() { return pending; }
     public IFluidHandler tank() { return tank; }
     public IItemHandler items() { return items; }
 
@@ -143,7 +150,23 @@ public class CastingBlockEntity extends BlockEntity {
         return amount;
     }
 
+    /** Whether any basin (cauldron) recipe takes this fluid: lets a tap turn an empty cauldron into a molten one. */
+    public static boolean castsInCauldron(net.minecraft.world.level.Level level, FluidStack in) {
+        if (level == null || in.isEmpty()) return false;
+        for (RecipeHolder<CastingRecipe> h : level.getRecipeManager().getAllRecipesFor(Registry.CASTING.get())) {
+            if (h.value().accepts(true, null, in)) return true;
+        }
+        return false;
+    }
+
+    private boolean cauldron() { return getBlockState().getBlock() instanceof dev.empengines.tieredfoundry.block.MoltenCauldronBlock; }
+
     public void serverTick() {
+        // an emptied molten cauldron is a plain cauldron again (after its result is taken, or if nothing was poured)
+        if (cauldron() && fluid.isEmpty() && output.isEmpty()) {
+            level.setBlock(worldPosition, net.minecraft.world.level.block.Blocks.CAULDRON.defaultBlockState(), 3);
+            return;
+        }
         if (!full()) return;
         if (pending.isEmpty()) { reset(); return; }
         if (++cool < coolTime()) return;
@@ -151,6 +174,11 @@ public class CastingBlockEntity extends BlockEntity {
         if (consumeCast) cast = ItemStack.EMPTY;
         reset();
         level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.4F, 1.4F);
+    }
+
+    /** Client: count the cooling down between syncs so the renderer can blend the metal into its result. */
+    public void clientTick() {
+        if (full() && !pending.isEmpty() && cool < coolTime()) cool++;
     }
 
     private void reset() {

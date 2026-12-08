@@ -132,6 +132,90 @@ public final class Config {
             .comment("Portals built in the Nether light without a key (so nobody is stranded there).")
             .define("freeInNether", true);
 
+    static { B.pop(); B.comment("EXP Research.").push("research"); }
+
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> LOOT_ONLY_RESEARCH = B
+            .comment("Research categories that can't be researched at the Research Table: their Researched Blueprints",
+                     "are only found in chests (tools/guns/build_guns.py puts gun blueprints in chests).")
+            .defineListAllowEmpty("lootOnlyCategories", List.of("emp_engines:armory"), () -> "", o -> o instanceof String);
+
+    static { B.pop(); B.comment("Sable Ragdolls: dead mobs' ragdolls.").push("ragdolls"); }
+
+    public static final ModConfigSpec.DoubleValue RAGDOLL_CORPSE_SECONDS = B
+            .comment("Seconds a dead mob's ragdoll lies before it despawns (Sable Ragdolls' own default is 5).")
+            .defineInRange("corpseSeconds", 2.0, 0.5, 60.0);
+
+    static { B.pop(); B.comment("Map Atlases: how many maps one item adds when crafted into an atlas.").push("atlas"); }
+
+    public static final ModConfigSpec.IntValue ATLAS_EMPTY_MAP = B
+            .comment("Maps added by one empty map.")
+            .defineInRange("emptyMapValue", 64, 1, 1000);
+    public static final ModConfigSpec.IntValue ATLAS_PAPER = B
+            .comment("Maps added by one item in tag emp_engines:atlas_paper (paper), when Map Atlases accepts paper.")
+            .defineInRange("paperValue", 3, 1, 1000);
+
+    static { B.pop(); B.comment("Stripping logs with an axe sometimes gives bark. Which logs: item/block tags emp_engines:bark_logs",
+                         "(minus emp_engines:bark_logs_excluded); which item: the first in item tag emp_engines:bark.").push("bark"); }
+
+    public static final ModConfigSpec.DoubleValue BARK_CHANCE = B
+            .comment("Chance (0 to 1) that stripping a log gives one bark.")
+            .defineInRange("barkChance", 0.5, 0.0, 1.0);
+
+    static { B.pop(); B.comment("High winds: a soft cap on building tall. Above startY gusts push players sideways and now and then",
+                         "lift and throw them (full strength at fullY). A roof and walls shelter a player; players standing on a",
+                         "ship are never pushed, the ship drifts gently with the wind instead.").push("winds"); }
+
+    public static final ModConfigSpec.BooleanValue WINDS = B
+            .comment("High winds on or off.")
+            .define("enabled", true);
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> WIND_DIMENSIONS = B
+            .comment("Dimensions with high winds.")
+            .defineListAllowEmpty("dimensions", List.of("minecraft:overworld"), () -> "", o -> o instanceof String);
+    public static final ModConfigSpec.IntValue WIND_START_Y = B
+            .comment("Height the wind starts at (the clouds are at 224).")
+            .defineInRange("startY", 240, -64, 2048);
+    public static final ModConfigSpec.IntValue WIND_FULL_Y = B
+            .comment("Height the wind reaches full strength at.")
+            .defineInRange("fullY", 300, -64, 2048);
+    public static final ModConfigSpec.DoubleValue WIND_GUST_PUSH = B
+            .comment("Push of a gust at full strength, added to the player's motion twice a second (blocks per tick).",
+                     "Sneaking halves it.")
+            .defineInRange("gustPush", 0.08, 0.0, 2.0);
+    public static final ModConfigSpec.DoubleValue WIND_THROWS_PER_MINUTE = B
+            .comment("How often a strong gust lifts and throws an exposed player at full strength (average per minute).")
+            .defineInRange("throwsPerMinute", 2.0, 0.0, 60.0);
+    public static final ModConfigSpec.DoubleValue WIND_THROW_STRENGTH = B
+            .comment("Sideways speed of a throw at full strength (blocks per tick; a sword's knockback is about 0.4).")
+            .defineInRange("throwStrength", 0.9, 0.0, 5.0);
+    public static final ModConfigSpec.DoubleValue WIND_THROW_LIFT = B
+            .comment("Upward speed of a throw at full strength (blocks per tick; a jump is about 0.42).")
+            .defineInRange("throwLift", 0.55, 0.0, 5.0);
+    public static final ModConfigSpec.IntValue WIND_ROOF_RANGE = B
+            .comment("How far above a player a block still counts as a roof (half the shelter).")
+            .defineInRange("roofRange", 16, 1, 64);
+    public static final ModConfigSpec.IntValue WIND_WALL_RANGE = B
+            .comment("How far around a player blocks still count as walls (the other half, checked in 8 directions).")
+            .defineInRange("wallRange", 8, 1, 32);
+    public static final ModConfigSpec.DoubleValue WIND_SHIP_DRIFT = B
+            .comment("Speed ships drift with the wind at full strength (blocks per second). 0 = ships aren't moved.")
+            .defineInRange("shipDrift", 1.5, 0.0, 20.0);
+    public static final ModConfigSpec.DoubleValue WIND_SHIP_MASS = B
+            .comment("Ships heavier than this (Sable's mass) drift less: a ship twice as heavy drifts half as fast.")
+            .defineInRange("shipDriftMass", 500.0, 1.0, 1_000_000.0);
+
+    public static final ModConfigSpec.ConfigValue<String> WIND_SOUND_LIGHT = B
+            .comment("Wind sound for light gusts and the background wind (also on ship decks and in partial shelter).")
+            .define("lightWindSound", "minecraft:entity.breeze.idle_air");
+    public static final ModConfigSpec.ConfigValue<String> WIND_SOUND_MID = B
+            .comment("Wind sound once the gusts are pushing hard (wind at or above midWindLevel).")
+            .define("midWindSound", "minecraft:entity.breeze.idle_ground");
+    public static final ModConfigSpec.DoubleValue WIND_MID_LEVEL = B
+            .comment("How strong the wind on a player has to be (0 to 1: height, exposure and gusting together) for midWindSound.")
+            .defineInRange("midWindLevel", 0.45, 0.0, 1.0);
+    public static final ModConfigSpec.ConfigValue<String> WIND_THROW_SOUND = B
+            .comment("Sound of a gust at full force lifting and throwing a player.")
+            .define("throwSound", "minecraft:entity.breeze.shoot");
+
     static { B.pop(); }
 
     public static final ModConfigSpec SPEC = B.build();

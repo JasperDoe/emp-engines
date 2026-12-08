@@ -1,0 +1,11 @@
+{
+  "id": "emp_engines:auto_naturalist_x_starfish",
+  "name": "Starfish",
+  "type": "remi:group",
+  "contents": [
+    "naturalist:blue_starfish",
+    "naturalist:orange_starfish",
+    "naturalist:purple_starfish",
+    "naturalist:red_starfish"
+  ]
+}

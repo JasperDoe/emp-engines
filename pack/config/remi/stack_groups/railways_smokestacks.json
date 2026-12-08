@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_smokestacks",
+  "name": "Smokestacks",
+  "type": "remi:group",
+  "regexes": [
+    "railways:smokestack_.*"
+  ],
+  "priority": 8
+}

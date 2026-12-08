@@ -2,46 +2,76 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "electricity_age"
-	group: "F02A3E854920CEED"
+	group: "702A3E854920CEED"
 	icon: {
 		count: 1
 		id: "createaddition:alternator"
 	}
 	id: "3F13798D760407BD"
-	order_index: 5
-	quest_links: [ ]
+	order_index: 8
+	quest_links: [
+		{
+			id: "2094B1429BC569C2"
+			linked_quest: "7FBAC6E6949AA702"
+			shape: "circle"
+			x: 10.0d
+			y: 0.0d
+		}
+	]
 	quests: [
 		{
 			dependencies: [
-				"9DDE83C75F74BA65"
+				"3FDC3061F6C998E2"
 			]
 			icon: {
 				count: 1
 				id: "createaddition:alternator"
 			}
 			id: "443C440118CD9977"
-			shape: "gear"
-			size: 2.0d
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "4B40F5C30F5BAA79"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "diamond"
+			size: 1.5d
 			tasks: [
 				{
 					id: "0AD40EECDE34C5E3"
-					stage: "emp_engines:electricity_age"
+					stage: "emp_engines:the_elctric_age"
 					team_stage: false
 					type: "gamestage"
 				}
 			]
-			x: 0.0d
-			y: 0.0d
+			x: -1.5d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"443C440118CD9977"
 			]
-			id: "814A0EAEBA710452"
-			shape: "hexagon"
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createaddition:alternator"
+			}
+			id: "514E69678633A3D7"
+			rewards: [
+				{
+					id: "117D3911FE1D30F6"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
 			tasks: [
 				{
-					id: "0C7D7E825C1D6CE5"
+					id: "149A7F78896D3D65"
 					item: {
 						count: 1
 						id: "createaddition:alternator"
@@ -49,80 +79,276 @@
 					type: "item"
 				}
 			]
-			x: 2.5d
-			y: 0.0d
+			x: 5.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
-				"814A0EAEBA710452"
+				"443C440118CD9977"
 			]
-			id: "6970297A89A93F61"
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create_new_age:generator_coil"
+			}
+			id: "1F1BECC5ED897CED"
+			rewards: [
+				{
+					id: "2EF4D8C50849C89E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
 			tasks: [
 				{
-					id: "E71BF2A70B577CEC"
+					id: "20B317BC08F8A2BF"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"1F1BECC5ED897CED"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create_new_age:carbon_brushes"
+			}
+			id: "47CE32B9A24B1A51"
+			rewards: [
+				{
+					id: "01E9822B8ECF7C92"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "309CB1A9F289C249"
 					item: {
 						count: 1
-						id: "createaddition:rolling_mill"
+						id: "create_new_age:carbon_brushes"
 					}
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: -2.0d
+			x: 5.0d
+			y: 5.0d
 		}
 		{
 			dependencies: [
-				"6970297A89A93F61"
+				"1F1BECC5ED897CED"
 			]
-			id: "D74E43DBFCECFBCF"
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create_new_age:generator_coil"
+			}
+			id: "56A8190E42CC95A7"
+			rewards: [
+				{
+					id: "297EA76D4729F0E6"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
 			tasks: [
 				{
-					id: "1D24FA84AB78E024"
+					id: "56F865A89F1E764F"
+					item: {
+						count: 1
+						id: "create_new_age:generator_coil"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"56A8190E42CC95A7"
+				"47CE32B9A24B1A51"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create_new_age:redstone_magnet"
+			}
+			id: "427E215F43F7AE8A"
+			rewards: [
+				{
+					id: "77262658B4E76C02"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "26291FA9035FD1BD"
+					item: {
+						count: 1
+						id: "create_new_age:redstone_magnet"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"427E215F43F7AE8A"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create_new_age:layered_magnet"
+			}
+			id: "33DE5BCDF529F157"
+			rewards: [
+				{
+					id: "0BCD1FE6815361B0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "25B04FD709D28B95"
+					item: {
+						count: 1
+						id: "create_new_age:layered_magnet"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"33DE5BCDF529F157"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create_new_age:netherite_magnet"
+			}
+			id: "3173CC340AB0D87C"
+			rewards: [
+				{
+					id: "6F1134A8CE381FE1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "2EF983AC1413A237"
+					item: {
+						count: 1
+						id: "create_new_age:netherite_magnet"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"3173CC340AB0D87C"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create_new_age:basic_energiser"
+			}
+			id: "175B00C2E961FB56"
+			rewards: [
+				{
+					id: "26199D7CDFD00DB1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "619AA6A2C9DF6B70"
+					item: {
+						count: 1
+						id: "create_new_age:basic_energiser"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 17.5d
+		}
+		{
+			dependencies: [
+				"427E215F43F7AE8A"
+				"514E69678633A3D7"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createaddition:copper_spool"
+			}
+			id: "0176064826AAEB2C"
+			rewards: [
+				{
+					id: "6C2DBC86D7C41468"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3B33E21CEF0DFFDD"
 					item: {
 						count: 1
 						id: "createaddition:copper_spool"
 					}
 					type: "item"
 				}
-				{
-					count: 4L
-					id: "857A3049D1AD1A71"
-					item: {
-						count: 1
-						id: "createaddition:connector"
-					}
-					type: "item"
-				}
 			]
-			x: 6.5d
-			y: -2.0d
+			x: 7.5d
+			y: 2.5d
 		}
 		{
 			dependencies: [
-				"814A0EAEBA710452"
+				"0176064826AAEB2C"
 			]
-			id: "B6872F8D80B7F51F"
-			tasks: [
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createaddition:modular_accumulator"
+			}
+			id: "6277106D101E6663"
+			rewards: [
 				{
-					id: "F2049149937B3F5F"
-					item: {
-						count: 1
-						id: "createaddition:electric_motor"
-					}
-					type: "item"
+					id: "1D3F20DEFC0D2E0E"
+					type: "xp"
+					xp: 20
 				}
 			]
-			x: 4.5d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"814A0EAEBA710452"
-			]
-			id: "8DE13429C2DED363"
+			shape: "circle"
 			tasks: [
 				{
-					id: "D912A38DD85B9A3B"
+					id: "1D558452751B1221"
 					item: {
 						count: 1
 						id: "createaddition:modular_accumulator"
@@ -130,27 +356,71 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 2.0d
+			x: 7.5d
+			y: 0.0d
 		}
 		{
 			dependencies: [
-				"B6872F8D80B7F51F"
-				"D74E43DBFCECFBCF"
+				"0176064826AAEB2C"
 			]
+			hide_until_deps_visible: true
 			icon: {
 				count: 1
-				id: "minecraft:obsidian"
+				id: "createaddition:electric_motor"
 			}
-			id: "9F8FEF58EF2D6A89"
-			tasks: [
+			id: "59214133EAEBE9EF"
+			rewards: [
 				{
-					id: "25D58D91AE0822E4"
-					type: "checkmark"
+					id: "344464D49415B8AC"
+					type: "xp"
+					xp: 20
 				}
 			]
-			x: 8.5d
-			y: 0.0d
+			shape: "circle"
+			tasks: [
+				{
+					id: "0397E60C2EB4F26C"
+					item: {
+						count: 1
+						id: "createaddition:electric_motor"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"0176064826AAEB2C"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createmechanisms:basic_energy_mechanism"
+			}
+			id: "60A80210A10F2F77"
+			rewards: [
+				{
+					id: "7F22C3EBEF11D7BD"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "34DFB545F916365A"
+					item: {
+						count: 1
+						id: "createmechanisms:basic_energy_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 11.0d
+			y: 7.0d
 		}
 	]
 }

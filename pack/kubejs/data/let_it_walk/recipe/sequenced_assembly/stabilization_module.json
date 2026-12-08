@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "tag": "emp_engines:crude_mechanisms"
+    },
+    {
+      "tag": "emp_engines:crude_mechanisms"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    }
+  ],
+  "result": {
+    "id": "let_it_walk:stabilization_module",
+    "count": 1
+  }
+}

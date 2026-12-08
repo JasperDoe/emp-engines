@@ -1,0 +1,13 @@
+name = "Seamless Ores"
+filename = "seamlessores-neoforge-6.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/oWpIIBJu/versions/vdNiolU5/seamlessores-neoforge-6.1.0.jar"
+hash-format = "sha512"
+hash = "bc6a7e6700f8d14bd076c727eb05e2c10b307ea5e2e7f37877d06ca1c8e127fc571347611e073a8ff5b45ca7158607bc6ffc81ce8ca90bb69bc87b54973cc703"
+
+[update]
+[update.modrinth]
+mod-id = "oWpIIBJu"
+version = "vdNiolU5"

@@ -1,0 +1,23 @@
+{
+  "id": "emp_engines:auto_loconautics_x_slatted_boiler_body",
+  "name": "Slatted Boiler Body",
+  "type": "remi:group",
+  "contents": [
+    "loconautics:black_slatted_boiler_body",
+    "loconautics:blue_slatted_boiler_body",
+    "loconautics:brown_slatted_boiler_body",
+    "loconautics:cyan_slatted_boiler_body",
+    "loconautics:gray_slatted_boiler_body",
+    "loconautics:green_slatted_boiler_body",
+    "loconautics:light_blue_slatted_boiler_body",
+    "loconautics:light_gray_slatted_boiler_body",
+    "loconautics:lime_slatted_boiler_body",
+    "loconautics:magenta_slatted_boiler_body",
+    "loconautics:orange_slatted_boiler_body",
+    "loconautics:pink_slatted_boiler_body",
+    "loconautics:purple_slatted_boiler_body",
+    "loconautics:red_slatted_boiler_body",
+    "loconautics:white_slatted_boiler_body",
+    "loconautics:yellow_slatted_boiler_body"
+  ]
+}

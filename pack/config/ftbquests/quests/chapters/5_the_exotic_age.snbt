@@ -1,0 +1,46 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "5_the_exotic_age"
+	group: "702A3E854920CEED"
+	icon: {
+		count: 1
+		id: "minecraft:nether_star"
+	}
+	id: "51717CE08E62A7FC"
+	order_index: 22
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "minecraft:nether_star"
+			}
+			id: "432CB54A5FF819F4"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "123E3FAD8CC2578D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "53C3754E0DBD7BAF"
+					stage: "emp_engines:exotics_age"
+					team_stage: false
+					type: "gamestage"
+				}
+				{
+					id: "3329E47D37252ADD"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+	]
+}

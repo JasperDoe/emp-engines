@@ -8,6 +8,9 @@ version="0.1.0"
 displayName="EXP Research"
 description='''Research tree that spends XP and sample items to unlock recipes for you and your FTB team.'''
 
+[[mixins]]
+config="expresearch.mixins.json"
+
 [[dependencies.expresearch]]
 modId="neoforge"
 type="required"

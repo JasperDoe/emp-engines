@@ -13,7 +13,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import java.util.Objects;
 
 /**
- * Heaters, ducts and drains: remembers its controller and hands out the controller's shared inventories, so a hopper on
+ * Heaters, ducts and fluid ports: remembers its controller and hands out the controller's shared inventories, so a hopper on
  * any solid fuel heater feeds the one fuel store and a pipe into any lava heater fills the one lava tank.
  */
 public class PartBlockEntity extends BlockEntity {
@@ -43,17 +43,29 @@ public class PartBlockEntity extends BlockEntity {
 
     public IItemHandler items() {
         ControllerBlockEntity c = controller();
-        return c != null && kind() == PartBlock.Kind.SOLID_HEATER ? c.fuel() : null;
+        if (c == null) return null;
+        return switch (kind()) {
+            case SOLID_HEATER -> c.fuel();
+            case ITEM_HATCH -> c.input();
+            case ADDITIVE_INPUT -> c.additiveInput();
+            default -> null;
+        };
     }
 
     public IFluidHandler fluids() {
         ControllerBlockEntity c = controller();
         if (c == null) return null;
         return switch (kind()) {
-            case DRAIN -> c.moltenHandler();
+            // Fluid I/O port: in the heaters' ring (bottom row) it feeds the lava heaters; in the walls it moves molten metal in and out
+            case DRAIN -> lavaLevel(c) ? c.lava() : c.moltenHandler();
             case LAVA_HEATER -> c.lava();
             default -> null;
         };
+    }
+
+    /** A fluid port in the ring around the heaters (the bottom row, level with the floor) is the lava input. */
+    public boolean lavaLevel(ControllerBlockEntity c) {
+        return c != null && worldPosition.getY() == c.interiorMin().getY() - 1;
     }
 
     @Override

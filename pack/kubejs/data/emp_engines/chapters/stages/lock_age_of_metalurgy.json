@@ -1,0 +1,17 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "tieredfoundry:foundry_controller",
+    "tieredfoundry:air_duct",
+    "tieredfoundry:foundry_drain",
+    "tieredfoundry:fire_clay",
+    "tieredfoundry:fire_bricks",
+    "tieredfoundry:fire_brick_wall"
+  ]
+}

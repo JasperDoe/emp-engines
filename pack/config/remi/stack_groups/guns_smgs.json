@@ -1,0 +1,16 @@
+{
+  "id": "emp_engines:guns_smgs",
+  "name": "Submachine Guns",
+  "type": "remi:group",
+  "contents": [
+    "pointblank:mp5",
+    "pointblank:mp7",
+    "pointblank:ump45",
+    "pointblank:vector",
+    "pointblank:p90",
+    "pointblank:tmp",
+    "pointblank:ro635",
+    "pointblank:m950"
+  ],
+  "priority": 18
+}

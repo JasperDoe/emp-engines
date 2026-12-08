@@ -1,0 +1,15 @@
+{
+  "id": "emp_engines:guns_shotguns",
+  "name": "Shotguns",
+  "type": "remi:group",
+  "contents": [
+    "pointblank:m590",
+    "pointblank:m870",
+    "pointblank:spas12",
+    "pointblank:m1014",
+    "pointblank:aa12",
+    "pointblank:citoricxs",
+    "pointblank:hs12"
+  ],
+  "priority": 18
+}

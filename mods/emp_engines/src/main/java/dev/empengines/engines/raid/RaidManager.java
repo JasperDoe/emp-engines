@@ -75,6 +75,12 @@ public final class RaidManager {
         return raid;
     }
 
+    /** True if a ship is in a raid, as the target or the raider. */
+    public static boolean involved(ServerSubLevel ship) {
+        for (Raid r : RAIDS) if (r.playerShip.equals(ship.getUniqueId()) || (r.raider != null && r.raider.ship == ship)) return true;
+        return false;
+    }
+
     static Raid raidOn(ServerSubLevel ship) {
         for (Raid r : RAIDS) if (r.playerShip.equals(ship.getUniqueId())) return r;
         return null;

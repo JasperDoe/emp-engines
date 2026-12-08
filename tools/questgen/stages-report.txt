@@ -1,107 +1,299 @@
-Scanned 6396 recipes, 2930 items, 801 item tags
-RESEARCH GATES ARE OFF ("gates_off": true in stages.json): the stage files lock nothing.
-What each stage would lock is listed below.
+Scanned 15306 recipes, 11127 items, 2318 item tags
 
+== Proper Tools (lock_adcaned_tools): 3 listed + 0 crafted from them
 
-== andesite_age: 48 listed + 27 crafted from them
+== Andesite Age (lock_andesite_age): 30 listed + 130 crafted from them
+  aeroworks:button_keypad_module
+  aeroworks:button_module
+  aeroworks:button_panel_module
+  aeroworks:copper_button_keypad_module
+  aeroworks:copper_button_module
+  aeroworks:copper_button_panel_module
+  aeroworks:copper_joystick_module
+  aeroworks:copper_lever_module
+  aeroworks:copper_pedal_module
+  aeroworks:copper_throttle_quadrant_module
+  aeroworks:copper_yoke_module
+  aeroworks:joystick_module
+  aeroworks:lever_module
+  aeroworks:pedal_module
+  aeroworks:throttle_quadrant_module
+  aeroworks:yoke_module
+  bits_n_bobs:cable_girder_strut
+  bits_n_bobs:chain_pulley
+  bits_n_bobs:cogwheel_chain_carriage
+  bits_n_bobs:girder_strut
+  bits_n_bobs:large_flanged_cogwheel
+  bits_n_bobs:small_flanged_cogwheel
+  bits_n_bobs:weathered_girder_strut
+  bits_n_bobs:weathered_metal_bracket
+  bits_n_bobs:weathered_metal_girder
+  copycats:copycat_cogwheel
+  copycats:copycat_large_cogwheel
   create:analog_lever
   create:andesite_alloy_block
   create:andesite_bars
   create:andesite_door
   create:andesite_ladder
   create:andesite_scaffolding
+  create:andesite_tunnel
+  create:basin
+  create:brass_hand
   create:brown_toolbox
+  create:cart_assembler
   create:chain_conveyor
+  create:clutch
   create:copper_backtank
   create:copper_diving_boots
   create:cuckoo_clock
   create:desk_bell
+  create:encased_chain_drive
+  create:flywheel
+  create:hand_crank
   create:item_hatch
   create:linked_controller
+  create:mechanical_harvester
+  create:mechanical_plough
   create:metal_bracket
   create:metal_girder
   create:minecart_coupling
   create:mysterious_cuckoo_clock
   create:nozzle
+  create:package_frogport
+  create:portable_storage_interface
+  create:propeller
+  create:radial_chassis
   create:redstone_link
-  create:secondary_linear_chassis
   create:sticker
   create:turntable
+  create:vertical_gearbox
+  create:weighted_ejector
+  create:whisk
   create:wooden_bracket
-  create_enchantment_industry:mechanical_grindstone
-  numismatics:andesite_depositor
+  create:wrench
+  create_new_age:advanced_energiser
+  create_new_age:basic_energiser
+  create_new_age:basic_motor
+  create_new_age:basic_motor_extension
+  create_new_age:carbon_brushes
+  create_new_age:electrical_connector
+  create_new_age:generator_coil
+  create_new_age:lamp_post
+  create_new_age:reinforced_energiser
+  create_new_age:street_light
+  createdeco:andesite_bars
+  createdeco:andesite_bars_overlay
+  createdeco:andesite_catwalk
+  createdeco:andesite_catwalk_railing
+  createdeco:andesite_catwalk_stairs
+  createdeco:andesite_door
+  createdeco:andesite_hull
+  createdeco:andesite_mesh_fence
+  createdeco:andesite_sheet
+  createdeco:andesite_sheet_metal
+  createdeco:andesite_support
+  createdeco:andesite_support_wedge
+  createdeco:andesite_trapdoor
+  createdeco:andesite_window
+  createdeco:andesite_window_pane
+  createdeco:blue_andesite_lamp
+  createdeco:green_andesite_lamp
+  createdeco:locked_andesite_door
+  createdeco:red_andesite_lamp
+  createdeco:yellow_andesite_lamp
+  loconautics:andesite_framed_boiler_body
+  loconautics:andesite_paneled_boiler_body
+  loconautics:andesite_plated_boiler_body
+  loconautics:andesite_ribbed_boiler_body
+  loconautics:andesite_slatted_boiler_body
+  loconautics:black_buffer
+  loconautics:firebox_stocker
+  loconautics:gauge_lever
+  loconautics:red_buffer
+  loconautics:red_small_combustion_engine
+  loconautics:steam_takeoff
+  loconautics:turntable_bearing
+  loconautics:valve_gear
+  offroad:large_tire
+  offroad:small_tire
+  railways:big_buffer
+  railways:buffer
+  railways:link_and_pin
+  railways:locometal_flywheel
+  railways:small_buffer
+  railways:smokestack_diesel
+  railways:track_monorail
+  railways:track_switch_andesite
+  simulated:altitude_sensor
+  simulated:directional_gearshift
+  simulated:gyroscopic_mechanism
+  simulated:laser_pointer
+  simulated:laser_sensor
+  simulated:swivel_bearing
+  simulated:torsion_spring
+  simulated:velocity_sensor
   sliceanddice:slicer
 
-== logistics: 10 listed + 0 crafted from them
-
-== alloy_age: 10 listed + 10 crafted from them, whole mods: tieredfoundry
-  create:brass_bars
-  create:brass_ladder
-  create:brass_scaffolding
+== Fluid Handling (lock_age_of_copper): 9 listed + 16 crafted from them
+  aeronautics:mounted_potato_cannon
+  copycats:copycat_fluid_pipe
   create:copper_door
-  create:flywheel
+  create:portable_fluid_interface
   create_dragons_plus:fluid_hatch
-  create_enchantment_industry:experience_hatch
-  create_enchantment_industry:experience_lantern
-  create_enchantment_industry:gem_cutter
-  create_enchantment_industry:printer
+  loconautics:boiler_tubes
+  loconautics:fluid_hatch_gray
+  loconautics:hose
+  loconautics:hose_connector
+  loconautics:hose_nozzle
+  loconautics:hose_winch
+  loconautics:industrial_pump
+  loconautics:industrial_valve
+  loconautics:red_ribbed_boiler_body
+  loconautics:smokestack
+  railways:fuel_tank
 
-== brass_age: 32 listed + 48 crafted from them
+== Large Water Wheel (lock_research_large_water_wheel): 1 listed + 0 crafted from them
+
+== Vessels (lock_research_vessels): 6 listed + 1 crafted from them
+  simulated:contraption_diagram
+
+== Age of Metallurgy (lock_age_of_metalurgy): 86 listed + 1 crafted from them
+  tieredfoundry:fire_brick_wall
+
+== Basic Propulsion (lock_basic_propulsion): 30 listed + 0 crafted from them
+
+== Walkers (lock_research_walkers): 8 listed + 0 crafted from them
+
+== Hose Pulley (lock_rope_hose): 1 listed + 0 crafted from them
+
+== Mysticism: Enchanting (lock_myticsinm): 1 listed + 0 crafted from them
+
+== Alloying (lock_research_foundry_alloying): 1 listed + 0 crafted from them
+
+== Remote Piloting (lock_research_remote_pilot): 1 listed + 0 crafted from them
+
+== Jet & Spiked Feet (lock_research_walker_feet): 4 listed + 0 crafted from them
+
+== Brass Age (lock_brass_age): 16 listed + 54 crafted from them
+  aeroworks:control_desk
+  aeroworks:control_stand
+  aeroworks:copycat_control_desk
+  aeroworks:copycat_control_stand
+  aeroworks:gyroscope
+  aeroworks:joystick
+  aeroworks:mechanical_servo
+  aeroworks:stepper_servo
+  bits_n_bobs:flywheel_bearing
+  create:adjustable_chain_gearshift
   create:brass_door
   create:clockwork_bearing
+  create:content_observer
+  create:contraption_controls
   create:controller_rail
+  create:display_board
+  create:display_link
+  create:elevator_pulley
   create:extendo_grip
+  create:nixie_tube
   create:potato_cannon
+  create:sequenced_gearshift
+  create:stockpile_switch
   create:train_door
   create:train_trapdoor
   create:wand_of_symmetry
-  create_enchantment_industry:affix_augmentor
-  create_enchantment_industry:brass_bookshelf
-  create_enchantment_industry:ender_woven_bag
-  create_enchantment_industry:infuser
-  numismatics:bank_terminal
-  numismatics:black_authorized_card
-  numismatics:black_card
-  numismatics:blue_authorized_card
-  numismatics:blue_card
-  numismatics:brass_depositor
-  numismatics:brown_authorized_card
-  numismatics:brown_card
-  numismatics:cyan_authorized_card
-  numismatics:cyan_card
-  numismatics:gray_authorized_card
-  numismatics:gray_card
-  numismatics:green_authorized_card
-  numismatics:green_card
-  numismatics:light_blue_authorized_card
-  numismatics:light_blue_card
-  numismatics:light_gray_authorized_card
-  numismatics:light_gray_card
-  numismatics:lime_authorized_card
-  numismatics:lime_card
-  numismatics:magenta_authorized_card
-  numismatics:magenta_card
-  numismatics:orange_authorized_card
-  numismatics:orange_card
-  numismatics:pink_authorized_card
-  numismatics:pink_card
-  numismatics:purple_authorized_card
-  numismatics:purple_card
-  numismatics:red_authorized_card
-  numismatics:red_card
-  numismatics:salepoint
-  numismatics:vendor
-  numismatics:white_authorized_card
-  numismatics:white_card
-  numismatics:yellow_authorized_card
-  numismatics:yellow_card
+  create_new_age:advanced_motor
+  create_new_age:advanced_motor_extension
+  create_new_age:reinforced_motor
+  createestrogen:centrifuge
+  loconautics:firebox
+  loconautics:industrial_smart_pipe
+  loconautics:locomotive_gauge
+  loconautics:red_dashboard
+  loconautics:smart_safety_valve
+  railways:handcar
+  railways:portable_fuel_interface
+  railways:remote_lens
+  railways:semaphore
+  railways:track_coupler
+  railways:track_create_andesite_wide
+  railways:track_switch_brass
+  simulated:analog_transmission
+  simulated:directional_linked_receiver
+  simulated:docking_connector
+  simulated:gimbal_sensor
+  simulated:linked_typewriter
+  simulated:modulating_linked_receiver
+  simulated:navigation_table
+  simulated:optical_sensor
+  simulated:plunger_launcher
+  simulated:throttle_lever
+  simulated_addition:directional_gyroscopic_propeller_bearing
+  simulated_addition:directional_propeller_bearing
 
-== flight: 0 listed + 1 crafted from them, whole mods: aeronautics, simulated, offroad, aeroworks
-  create_dragons_plus:levitite_fragile_fluid_tank
+== Gem Cutting (lock_research_gems): 2 listed + 3 crafted from them
+  apotheosis:ascent_spawner_upgrade_rune
+  apotheosis:ender_gem_case
+  apotheosis:gem_case
 
-== electricity_age: 0 listed + 0 crafted from them, whole mods: createaddition
+== Exploration Age (lock_exploration_age): 3 listed + 0 crafted from them
 
-== exotic_age: 0 listed + 0 crafted from them
+== Ore Veins (lock_renewnabe_resources): 3 listed + 0 crafted from them
 
-== obsidian_key: 1 listed + 0 crafted from them
+== Crushing Wheels (lock_research_crushing_wheels): 1 listed + 1 crafted from them
+  create:mechanical_roller
+
+== Heat Components (lock_research_heat_components): 1 listed + 0 crafted from them
+
+== Mechanical Arm (lock_research_mechanical_arm): 1 listed + 0 crafted from them
+
+== Mechanical Crafters (lock_research_mechanical_crafter): 1 listed + 0 crafted from them
+
+== Advanced Propellers (lock_research_smart_propellers): 2 listed + 0 crafted from them
+
+== Steam Power (lock_steam_engines): 1 listed + 0 crafted from them
+
+== Reforging (lock_research_affixes): 2 listed + 0 crafted from them
+
+== Blaze Burners (lock_research_blaze_burners): 2 listed + 0 crafted from them
+
+== Mining Vehicles (lock_research_borehead): 3 listed + 0 crafted from them
+
+== Drilling Machine (lock_research_drilling_machine): 3 listed + 2 crafted from them
+  createoreexcavation:raw_emerald
+  createoreexcavation:raw_redstone
+
+== Lava Heater (lock_research_lava_heater): 1 listed + 0 crafted from them
+
+== Levitite (lock_research_levitite): 2 listed + 0 crafted from them
+
+== Riftborne Machines (lock_research_riftborne): 69 listed + 0 crafted from them
+
+== Electric Age (lock_the_elctric_age): 15 listed + 5 crafted from them
+  createaddition:electric_pump
+  createaddition:electrum_amulet
+  createaddition:portable_energy_interface
+  createaddition:redstone_relay
+  createaddition:servo_motor
+
+== Accumulator (lock_research_accumulator): 1 listed + 0 crafted from them
+
+== Harder Drills (lock_research_better_drills): 2 listed + 0 crafted from them
+
+== Superheating (lock_research_superheated): 1 listed + 0 crafted from them
+
+== Tier 2 Foundry (lock_research_t2_foundry): 2 listed + 0 crafted from them
+
+== Thorium (lock_research_thorium): 2 listed + 1 crafted from them
+  create_new_age:radioactive_thorium
+
+== Nuclear Reactors (lock_nuclear_reactors): 5 listed + 0 crafted from them
+
+== Heat Transport (lock_research_heat_pipes): 3 listed + 3 crafted from them
+  create_new_age:advanced_solar_heating_plate
+  create_new_age:basic_solar_heating_plate
+  create_new_age:stirling_engine
+
+== Tesla Coil (lock_research_tesla_coil): 1 listed + 0 crafted from them
+
+== obsidian_key (obsidian_key): 1 listed + 0 crafted from them
 

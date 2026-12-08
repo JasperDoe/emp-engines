@@ -1,0 +1,6 @@
+{
+  "item.create.precision_mechanism": "Brass Mechanism",
+  "item.create.incomplete_precision_mechanism": "Incomplete Brass Mechanism",
+  "block.create.andesite_casing": "Andesite Machine Casing",
+  "block.create.copper_casing": "Waterproof Casing"
+}

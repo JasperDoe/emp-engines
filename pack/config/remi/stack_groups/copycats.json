@@ -1,0 +1,12 @@
+{
+  "id": "emp_engines:copycats",
+  "name": "Copycats",
+  "type": "remi:group",
+  "contents": [
+    "create:copycat_step",
+    "create:copycat_panel"
+  ],
+  "regexes": [
+    "copycats:.*"
+  ]
+}

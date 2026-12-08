@@ -2,101 +2,25 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "the_nether"
-	group: "9692EDFE2DE3589D"
+	group: "1692EDFE2DE3589D"
 	icon: {
 		count: 1
-		id: "minecraft:crying_obsidian"
+		id: "minecraft:obsidian"
 	}
-	id: "C4D74B3E227DE5F4"
-	order_index: 9
+	id: "44D74B3E227DE5F4"
+	order_index: 16
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: [
-				"443C440118CD9977"
-			]
-			hide_until_deps_complete: true
-			icon: {
-				count: 1
-				id: "minecraft:crying_obsidian"
-			}
-			id: "84B0E8F0A2AF6216"
-			shape: "gear"
-			size: 2.0d
+			id: "293881800C2C2DC8"
 			tasks: [
 				{
-					id: "7423D2CA2B92277D"
-					item: {
-						count: 1
-						id: "emp_engines:obsidian_key"
-					}
-					type: "item"
+					id: "24EBFE687EC57F6D"
+					type: "checkmark"
 				}
 			]
-			x: 0.0d
+			x: 1.0d
 			y: 0.0d
-		}
-		{
-			dependencies: [
-				"84B0E8F0A2AF6216"
-			]
-			id: "1C9F2F26F3CA7CA5"
-			rewards: [
-				{
-					id: "958F9FCB113617AC"
-					item: {
-						count: 1
-						id: "apotheosis:sigil_of_socketing"
-					}
-					type: "item"
-				}
-			]
-			tasks: [
-				{
-					dimension: "minecraft:the_nether"
-					id: "8F1F4312157C12C6"
-					type: "dimension"
-				}
-			]
-			x: 2.5d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"1C9F2F26F3CA7CA5"
-			]
-			id: "86654732C380E293"
-			tasks: [
-				{
-					count: 8L
-					id: "09F8298AAB1EB1A4"
-					item: {
-						count: 1
-						id: "minecraft:blaze_rod"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: -1.5d
-		}
-		{
-			dependencies: [
-				"1C9F2F26F3CA7CA5"
-			]
-			id: "422E48930EA981A8"
-			tasks: [
-				{
-					id: "AC32DBBFF14A1F5D"
-					item: {
-						count: 1
-						id: "create:blaze_burner"
-					}
-					type: "item"
-				}
-			]
-			x: 4.5d
-			y: 1.5d
 		}
 	]
 }

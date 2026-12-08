@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:sophisticated_chests",
+  "name": "Sophisticated Chests",
+  "type": "remi:group",
+  "regexes": [
+    "sophisticatedstorage:([a-z]+_)?chest"
+  ],
+  "priority": 16
+}

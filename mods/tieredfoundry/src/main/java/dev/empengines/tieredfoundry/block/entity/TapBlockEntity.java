@@ -10,13 +10,18 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-/** Pours from the block behind it into the block below until the target is full or the source is empty. */
+/**
+ * Pours from the block behind it into the block below until the target is full or the source is empty. Below can be a
+ * casting table, a vanilla cauldron (molten metal turns it into a {@link dev.empengines.tieredfoundry.block.MoltenCauldronBlock}),
+ * or any tank.
+ */
 public class TapBlockEntity extends BlockEntity {
     private boolean pouring;
     private boolean signal;
@@ -44,10 +49,16 @@ public class TapBlockEntity extends BlockEntity {
         if (!pouring) return;
         Direction facing = getBlockState().getValue(TapBlock.FACING);
         IFluidHandler from = level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.relative(facing.getOpposite()), facing);
-        IFluidHandler to = level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.below(), Direction.UP);
-        if (from == null || to == null) { stop(); return; }
+        if (from == null) { stop(); return; }
         FluidStack offer = from.drain(Config.TAP_RATE.get(), IFluidHandler.FluidAction.SIMULATE);
         if (offer.isEmpty()) { stop(); return; }
+        // molten metal into an empty vanilla cauldron: it becomes a molten cauldron that casts like the old basin
+        BlockPos below = worldPosition.below();
+        if (level.getBlockState(below).is(Blocks.CAULDRON) && CastingBlockEntity.castsInCauldron(level, offer)) {
+            level.setBlock(below, Registry.MOLTEN_CAULDRON.get().defaultBlockState(), 3);
+        }
+        IFluidHandler to = level.getCapability(Capabilities.FluidHandler.BLOCK, below, Direction.UP);
+        if (to == null) { stop(); return; }
         int accepted = to.fill(offer, IFluidHandler.FluidAction.SIMULATE);
         if (accepted <= 0) { stop(); return; }
         FluidStack moved = from.drain(offer.copyWithAmount(accepted), IFluidHandler.FluidAction.EXECUTE);

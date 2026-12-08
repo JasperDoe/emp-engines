@@ -1,0 +1,18 @@
+{
+  "blocked_mobs": [],
+  "blocked_biomes": [],
+  "biome_exceptions": [
+    "minecraft:mushroom_fields"
+  ],
+  "blocked_structures": [],
+  "blocked_dimensions": [],
+  "blocked_items": [
+    "minecraft:elytra"
+  ],
+  "storage_scan": {
+    "enabled": true,
+    "interval_ticks": 300,
+    "block_entities_per_tick": 512,
+    "skipped_namespaces": []
+  }
+}

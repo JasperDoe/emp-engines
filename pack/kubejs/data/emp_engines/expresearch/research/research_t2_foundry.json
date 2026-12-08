@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Tier 2 Foundry",
+  "description": "Research a bigger, hotter foundry.",
+  "icon": "tieredfoundry:foundry_glass",
+  "x": 4,
+  "y": 1,
+  "parents": [
+    "emp_engines:research_lava_heater"
+  ],
+  "xp": 26,
+  "samples": [
+    {
+      "item": "tieredfoundry:lava_heater",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 24,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_t2_foundry"
+  ],
+  "locks": [
+    "emp_engines:lock_research_t2_foundry"
+  ]
+}

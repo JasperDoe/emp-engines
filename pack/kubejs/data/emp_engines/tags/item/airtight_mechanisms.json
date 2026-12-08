@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "createmechanisms:fluid_mechanism",
+      "required": false
+    }
+  ]
+}

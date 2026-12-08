@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_redstone",
+  "name": "Redstone Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?redstone_ore"
+  ],
+  "priority": 30
+}

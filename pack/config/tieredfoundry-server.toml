@@ -1,0 +1,168 @@
+#Heat, in degrees. A foundry melts a material once it reaches that material's melting point, and both
+#melts it faster and yields more ore the further its heat sits above that point.
+[heat]
+	#The hottest a vanilla brick foundry can reach (with max fans).
+	# Default: 1600
+	# Range: 100 ~ 5000
+	brickMax = 1600
+	#The hottest a fire brick foundry can reach (with max fans).
+	# Default: 2000
+	# Range: 100 ~ 5000
+	fireBrickMax = 2000
+	#Base heat lava heaters reach (before fans).
+	# Default: 1600
+	# Range: 100 ~ 5000
+	lavaHeat = 1600
+	#mB of lava each lit lava heater burns per second.
+	# Default: 10
+	# Range: 0 ~ 1000
+	lavaPerSecond = 10
+	#Each fan blowing in raises the reachable heat by this fraction of the heater's base (capped at fanHeatCap fans).
+	# Default: 0.2
+	# Range: 0.0 ~ 2.0
+	fanHeatBonus = 0.2
+	#The most fans that count toward heat.
+	# Default: 3
+	# Range: 0 ~ 16
+	fanHeatCap = 3
+	#Degrees per second the foundry warms when it has enough heaters.
+	# Default: 40.0
+	# Range: 1.0 ~ 1000.0
+	warmPerSecond = 40.0
+	#Degrees per second it cools.
+	# Default: 20.0
+	# Range: 1.0 ~ 1000.0
+	coolPerSecond = 20.0
+	#The floor is all heaters; fuel and lava use go up by one heater's worth per this many heaters.
+	# Default: 9
+	# Range: 1 ~ 49
+	floorPerHeater = 9
+	#Heat loss of a fire brick foundry, as a fraction of a clay brick one.
+	# Default: 0.6
+	# Range: 0.0 ~ 1.0
+	fireBrickHeatLoss = 0.6
+	#Each fan blowing in divides heat loss by (1 + this × fans).
+	# Default: 0.4
+	# Range: 0.0 ~ 10.0
+	fanHeatLossCut = 0.4
+	#Seconds lava heaters keep burning after there's nothing left to melt or alloy (as a solid fuel item burns out).
+	# Default: 20
+	# Range: 0 ~ 3600
+	lavaKeepBurning = 20
+
+#Melting speed and ore yield. Any ore melted in a foundry or melter yields oreBaseYield at its melting
+#point; every heatStep degrees above it adds yieldPerStep (up to maxYield) and speedPerStep to melting speed (no cap).
+[melting]
+	#Seconds an item takes to melt at exactly its melting point.
+	# Default: 30.0
+	# Range: 0.5 ~ 600.0
+	baseSeconds = 30.0
+	#Degrees above the melting point per speed/yield step.
+	# Default: 100
+	# Range: 10 ~ 2000
+	heatStep = 100
+	#Added melting speed per heatStep above the melting point (uncapped).
+	# Default: 0.2
+	# Range: 0.0 ~ 10.0
+	speedPerStep = 0.2
+	#Added ore yield per heatStep above the melting point: 1.5x at the melting point, 2x 500 degrees above it.
+	# Default: 0.1
+	# Range: 0.0 ~ 10.0
+	yieldPerStep = 0.1
+	#Most ore yield heat alone can reach (before additives).
+	# Default: 2.0
+	# Range: 1.0 ~ 8.0
+	maxYield = 2.0
+	#Most items a foundry holds (one per interior block up to this).
+	# Default: 63
+	# Range: 9 ~ 63
+	maxSlots = 63
+	#Molten capacity per interior block, in mB.
+	# Default: 1000
+	# Range: 100 ~ 100000
+	mbPerBlock = 1000
+	#Crushed calcite thrown into the foundry multiplies ore yield by this while charges last.
+	# Default: 1.5
+	# Range: 1.0 ~ 8.0
+	additiveMultiplier = 1.5
+	#Most ore yield reachable with heat and additives together.
+	# Default: 2.5
+	# Range: 1.0 ~ 16.0
+	additiveMaxYield = 2.5
+	#Ore melts one crushed calcite boosts before it's used up.
+	# Default: 8
+	# Range: 1 ~ 1000
+	additiveCharges = 8
+	#Ore yield at exactly an ore's melting point.
+	# Default: 1.5
+	# Range: 1.0 ~ 8.0
+	oreBaseYield = 1.5
+
+#Pouring and casting.
+[casting]
+	#mB a tap pours per tick.
+	# Default: 20
+	# Range: 1 ~ 1000
+	tapPerTick = 20
+
+#Base heat each solid fuel reaches before fans, in a foundry or a melter. Every solid fuel defaults to 1000,
+#so any of them melts the base metals (iron, gold, copper, zinc, lead, silver); fans then multiply up to the tier's cap.
+[fuel]
+	#Coal and coal block.
+	# Default: 1000
+	# Range: 100 ~ 5000
+	coalHeat = 1000
+	#Charcoal.
+	# Default: 1000
+	# Range: 100 ~ 5000
+	charcoalHeat = 1000
+	#Blaze rod.
+	# Default: 1000
+	# Range: 100 ~ 5000
+	blazeRodHeat = 1000
+	#Any other furnace fuel.
+	# Default: 1000
+	# Range: 100 ~ 5000
+	otherFuelHeat = 1000
+
+#Foundry Agitator: a column of agitator layers in the middle of the inside, turned from above by Create
+#rotation. A foundry only alloys while its agitator turns. The agitator is the largest odd square that fits the
+#inside (1x1, 3x3 or 5x5) and needs as many layers as it is wide, or the full inside height if the foundry is lower.
+[agitator]
+	#Slowest RPM that still mixes.
+	# Default: 16
+	# Range: 1 ~ 256
+	minRpm = 16
+	#Alloy batches mixed every half second by a 3x3 agitator at 256 RPM. Scales with RPM and
+	#with the agitator's width (a 1x1 mixes a third as much, a 5x5 five thirds); never below one batch.
+	# Default: 10
+	# Range: 1 ~ 1000
+	batchesAt256 = 10
+	#Stress impact (SU per RPM) of each 1x1 agitator layer.
+	# Default: 4.0
+	# Range: 0.0 ~ 1024.0
+	stress1x1 = 4.0
+	#Stress impact (SU per RPM) of each 3x3 agitator layer.
+	# Default: 8.0
+	# Range: 0.0 ~ 1024.0
+	stress3x3 = 8.0
+	#Stress impact (SU per RPM) of each 5x5 agitator layer.
+	# Default: 16.0
+	# Range: 0.0 ~ 1024.0
+	stress5x5 = 16.0
+
+#Melter: a one-block foundry on top of a solid fuel heater. It melts like a brick foundry with no fans
+#(same recipes, heat and ore yield), only slower and smaller, and holds one molten fluid at a time.
+[melter]
+	#Melting speed, as a fraction of a foundry's at the same heat.
+	# Default: 0.5
+	# Range: 0.05 ~ 10.0
+	speedMultiplier = 0.5
+	#Items it holds at once.
+	# Default: 3
+	# Range: 1 ~ 15
+	slots = 3
+	#Molten capacity, in mB.
+	# Default: 1000
+	# Range: 100 ~ 100000
+	capacityMb = 1000

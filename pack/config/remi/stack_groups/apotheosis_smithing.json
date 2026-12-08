@@ -1,0 +1,8 @@
+{
+  "id": "emp_engines:apotheosis_smithing",
+  "name": "Upgrade Templates",
+  "type": "remi:group",
+  "regexes": [
+    "apotheosis:.*_upgrade_smithing_template"
+  ]
+}

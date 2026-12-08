@@ -1,0 +1,14 @@
+{
+  "category": "emp_engines:armory",
+  "title": "Sniper Rifles",
+  "description": "Lets your team build sniper rifles at the Point Blank workstation. Found only as a blueprint in chests out in the world.",
+  "icon": "pointblank:l96a1",
+  "x": 3,
+  "y": 1,
+  "parents": [],
+  "xp": 0,
+  "samples": [],
+  "locks": [
+    "emp_engines:guns_snipers"
+  ]
+}

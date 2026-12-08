@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Vessels",
+  "description": "Research building things that move as one.",
+  "icon": "simulated:physics_assembler",
+  "x": 1,
+  "y": 8,
+  "parents": [
+    "emp_engines:andesite_age"
+  ],
+  "xp": 6,
+  "samples": [
+    {
+      "item": "create:mechanical_bearing",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 4,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_vessels"
+  ],
+  "locks": [
+    "emp_engines:lock_research_vessels"
+  ]
+}

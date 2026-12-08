@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:sophisticated_drawers",
+  "name": "Limited Barrels (Drawers)",
+  "type": "remi:group",
+  "regexes": [
+    "sophisticatedstorage:limited_([a-z]+_)?barrel_[0-9]"
+  ],
+  "priority": 17
+}

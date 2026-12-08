@@ -1,1 +1,30 @@
-{"retired": true}
+{
+  "category": "emp_engines:research",
+  "title": "Brass Age",
+  "description": "Research smarter brass machines.",
+  "icon": "create:precision_mechanism",
+  "x": 5,
+  "y": 4,
+  "parents": [
+    "emp_engines:research_foundry_alloying"
+  ],
+  "xp": 20,
+  "samples": [
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 64,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:low_heat_mechanism",
+      "count": 32,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:brass_age"
+  ],
+  "locks": [
+    "emp_engines:lock_brass_age"
+  ]
+}

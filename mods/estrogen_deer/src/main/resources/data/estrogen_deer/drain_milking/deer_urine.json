@@ -1,0 +1,6 @@
+{
+  "entity": "#estrogen_deer:deer_urine_giving",
+  "fluid": "estrogen_deer:deer_urine",
+  "amount": 250,
+  "cooldown": 1200
+}

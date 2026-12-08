@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:hellish_orphanage",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 50,
+    "separation": 20,
+    "salt": 66603948,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

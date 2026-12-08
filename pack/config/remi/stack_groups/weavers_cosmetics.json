@@ -1,0 +1,8 @@
+{
+  "id": "emp_engines:weavers_cosmetics",
+  "name": "Weaver's Cosmetics",
+  "type": "remi:group",
+  "regexes": [
+    "weaversparadise:.*_cosmetics"
+  ]
+}

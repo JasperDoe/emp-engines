@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "emp_engines:chest_loot"
+    }
+  ],
+  "table": "emp_engines:blueprints/chest"
+}

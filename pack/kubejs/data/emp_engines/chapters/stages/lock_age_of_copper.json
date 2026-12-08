@@ -1,0 +1,36 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "createmechanisms:fluid_mechanism",
+    "create:copper_casing",
+    "create:fluid_pipe",
+    "create:mechanical_pump",
+    "create:fluid_tank",
+    "create:fluid_valve",
+    "create:spout",
+    "create:item_drain",
+    "createmechanisms:low_heat_mechanism",
+    "aeronautics:mounted_potato_cannon",
+    "copycats:copycat_fluid_pipe",
+    "create:copper_door",
+    "create:portable_fluid_interface",
+    "create_dragons_plus:fluid_hatch",
+    "loconautics:boiler_tubes",
+    "loconautics:fluid_hatch_gray",
+    "loconautics:hose",
+    "loconautics:hose_connector",
+    "loconautics:hose_nozzle",
+    "loconautics:hose_winch",
+    "loconautics:industrial_pump",
+    "loconautics:industrial_valve",
+    "loconautics:red_ribbed_boiler_body",
+    "loconautics:smokestack",
+    "railways:fuel_tank"
+  ]
+}

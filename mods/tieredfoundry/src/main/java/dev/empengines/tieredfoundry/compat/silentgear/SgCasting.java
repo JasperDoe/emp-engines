@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.silentchaos512.gear.api.item.GearItem;
 import net.silentchaos512.gear.api.item.GearType;
 import net.silentchaos512.gear.api.part.PartType;
 import net.silentchaos512.gear.crafting.ingredient.PartMaterialIngredient;
@@ -22,13 +23,15 @@ import net.silentchaos512.gear.util.GearData;
 import net.silentchaos512.gear.util.GearHelper;
 
 import java.util.Collections;
+import java.util.List;
 
 /**
  * Silent Gear on the casting table. The poured metal is matched to a Silent Gear material through the foundry's own
  * melting recipes: whatever melts into one ingot's worth (90 mB) of that fluid, an ingot or a gem, is the material.
  * <ul>
  * <li>Part casting: cast + material count x 90 mB makes the part of that material (any material valid for the
- * part, so iron-tier metals can be cast too; above iron, casting is the only way).</li>
+ * part, so iron-tier metals can be cast too; above iron, casting is the only way). Armour plates come out as the
+ * finished helmet / chestplate / leggings / boots.</li>
  * <li>Coating: Silent Gear gear on the table + 90 mB coats it with that metal and repairs it; the gear is the cast.</li>
  * </ul>
  */
@@ -55,10 +58,21 @@ final class SgCasting {
         try {
             Item item = BuiltInRegistries.ITEM.get(recipe.part());
             if (!(item instanceof CompoundPartItem part)) return null;
-            MaterialInstance m = material(level, fluid, SgRegistries.PART_TYPE.get(recipe.partType()), SgRegistries.GEAR_TYPE.get(recipe.gearType()));
+            GearType gearType = SgRegistries.GEAR_TYPE.get(recipe.gearType());
+            MaterialInstance m = material(level, fluid, SgRegistries.PART_TYPE.get(recipe.partType()), gearType);
             if (m == null) return null;
             ItemStack out = part.create(Collections.nCopies(recipe.materialCount(), m));
-            return out.isEmpty() ? null : new SgHook.Result(out, recipe.materialCount() * UNIT);
+            if (out.isEmpty()) return null;
+            // armour plates come out as the finished piece (plates are all a Silent Gear armour piece needs)
+            if (gearType != null && gearType.isArmor()) {
+                GearItem gear = GearType.getItem(gearType);
+                PartInstance plates = PartInstance.from(out);
+                if (gear != null && plates != null) {
+                    ItemStack armour = gear.construct(List.of(plates));
+                    if (!armour.isEmpty()) out = armour;
+                }
+            }
+            return new SgHook.Result(out, recipe.materialCount() * UNIT);
         } catch (Throwable t) {
             TieredFoundry.LOGGER.debug("No {} from {}: {}", recipe.part(), fluid, t.toString());
             return null;

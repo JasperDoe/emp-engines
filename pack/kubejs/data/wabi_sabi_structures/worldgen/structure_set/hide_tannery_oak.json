@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:hide_tannery_oak",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 80,
+    "separation": 55,
+    "salt": 93198983,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

@@ -1,0 +1,175 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "3a_age_of_extraction"
+	group: "702A3E854920CEED"
+	icon: {
+		count: 1
+		id: "createoreexcavation:vein_finder"
+	}
+	id: "2B9AF08562EA5A15"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "createoreexcavation:vein_finder"
+			}
+			id: "2FC10E6C1EBC1D5E"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "03E048FDCEC596D8"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "6A22673EED1EF30F"
+					stage: "emp_engines:renewnabe_resources"
+					team_stage: false
+					type: "gamestage"
+				}
+				{
+					id: "450E675315D2E127"
+					item: {
+						count: 1
+						id: "createoreexcavation:vein_finder"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"2FC10E6C1EBC1D5E"
+				"6C90680E545B4546"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createoreexcavation:drilling_machine"
+			}
+			id: "6685A062C307608A"
+			rewards: [
+				{
+					id: "267C5CBB0E67EFFF"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "43E20BCF1F3EDA98"
+					item: {
+						count: 1
+						id: "createoreexcavation:drilling_machine"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2FC10E6C1EBC1D5E"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createoreexcavation:sample_drill"
+			}
+			id: "6C90680E545B4546"
+			rewards: [
+				{
+					id: "16147C3D07F03DD1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "463608D11D153517"
+					item: {
+						count: 1
+						id: "createoreexcavation:sample_drill"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6685A062C307608A"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createoreexcavation:diamond_drill"
+			}
+			id: "7A0433782DF2E2A8"
+			rewards: [
+				{
+					id: "50C699CDA4DC01E4"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3107A7A5337A472C"
+					item: {
+						count: 1
+						id: "createoreexcavation:diamond_drill"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"6685A062C307608A"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createoreexcavation:extractor"
+			}
+			id: "348A7C300829F70F"
+			rewards: [
+				{
+					id: "4696593036960990"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "4899A61FB3105B0D"
+					item: {
+						count: 1
+						id: "createoreexcavation:extractor"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+	]
+}

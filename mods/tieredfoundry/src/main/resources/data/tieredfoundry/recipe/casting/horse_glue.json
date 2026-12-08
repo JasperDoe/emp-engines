@@ -1,0 +1,13 @@
+{
+  "type": "tieredfoundry:casting",
+  "block": "table",
+  "pattern": "ball",
+  "fluid": {
+    "fluid": "tieredfoundry:molten_horse_glue",
+    "amount": 90
+  },
+  "result": {
+    "id": "tieredfoundry:horse_glue",
+    "count": 1
+  }
+}

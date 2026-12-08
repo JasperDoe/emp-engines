@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "B": {
+      "item": "create:industrial_iron_block"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "M": {
+      "tag": "emp_engines:crude_mechanisms"
+    }
+  },
+  "pattern": [
+    " A ",
+    " B ",
+    "MC "
+  ],
+  "result": {
+    "count": 1,
+    "id": "simulated:swivel_bearing"
+  }
+}

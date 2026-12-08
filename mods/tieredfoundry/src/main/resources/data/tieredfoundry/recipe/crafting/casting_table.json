@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BBB",
-    "B B",
-    "B B"
+    "PPP",
+    "G G",
+    "G G"
   ],
   "key": {
-    "B": {
-      "item": "minecraft:brick"
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "G": {
+      "item": "create:metal_girder"
     }
   },
   "result": {

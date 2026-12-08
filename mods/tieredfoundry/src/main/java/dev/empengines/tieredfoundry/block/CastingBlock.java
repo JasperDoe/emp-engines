@@ -23,10 +23,11 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Casting table (with a cast: ingots, nuggets, plates, new casts) and casting basin (blocks, fire bricks). */
+/** Casting table (with a cast: ingots, nuggets, plates, new casts); the retired casting basin and the molten cauldron (blocks). */
 public class CastingBlock extends Block implements EntityBlock {
+    // iron table top on four girder legs (model block/casting_table)
     private static final VoxelShape TABLE = Shapes.or(box(0, 10, 0, 16, 16, 16),
-            box(0, 0, 0, 4, 10, 4), box(12, 0, 0, 16, 10, 4), box(0, 0, 12, 4, 10, 16), box(12, 0, 12, 16, 10, 16));
+            box(1, 0, 1, 5, 10, 5), box(11, 0, 1, 15, 10, 5), box(1, 0, 11, 5, 10, 15), box(11, 0, 11, 15, 10, 15));
     private static final VoxelShape BASIN = Shapes.join(Shapes.or(box(0, 2, 0, 16, 16, 16),
             box(0, 0, 0, 5, 2, 5), box(11, 0, 0, 16, 2, 5), box(0, 0, 11, 5, 2, 16), box(11, 0, 11, 16, 2, 16)),
             box(2, 4, 2, 14, 16, 14), BooleanOp.ONLY_FIRST);
@@ -51,7 +52,8 @@ public class CastingBlock extends Block implements EntityBlock {
     @Override
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide || type != Registry.CASTING_BE.get()) return null;
+        if (type != Registry.CASTING_BE.get()) return null;
+        if (level.isClientSide) return (BlockEntityTicker<T>) (BlockEntityTicker<CastingBlockEntity>) (l, p, s, be) -> be.clientTick();
         return (BlockEntityTicker<T>) (BlockEntityTicker<CastingBlockEntity>) (l, p, s, be) -> be.serverTick();
     }
 

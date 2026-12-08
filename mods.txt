@@ -23,6 +23,19 @@ remove:create-aeronautics-ftb-chunks     # OFF: requires exactly Sable 2.0.5, pa
 create-aeroworks                         # (?) extra ship parts
 cf:createloconautics                     # MANUAL download, see manual-mods\README.txt. Loconautics (BETA 0.1.3): Create trains as Sable physics sub-levels, driven by a Bearing Axle; needs Simulated 1.3 (in Aeronautics)
 # cf:create-upgraded-portable-engines-for-aeronautics   # not found under this slug; optional, fix later
+sable-ragdolls                           # Sable: Ragdolls 0.8.x: physics ragdolls for players (H to tumble) and mobs on death; needs Sable 2.0.6. Config in pack/defaultconfigs
+cf:create-kinetic-interference           # Create: Kinetic Interference: water wheels / windmills packed close together lose output (anti-spam)
+cf:create-many-more-mechanisms            # Many More Mechanisms: its Wooden Mechanism is our Crude Mechanism (first milestone part). Its recipe script generation is off (pack/config/createmechanisms-common.toml)
+remove:applied-energistics-2             # OFF: pulled in by Many More Mechanisms' CurseForge listing, not needed
+remove:guideme                           # OFF: AE2's guide library, came in with it
+remove:mustjs                            # OFF: recipe-script library Many More Mechanisms generates for; we write our own recipes
+remove:universal-ores-neo                # OFF: Universal Ores Neo's only 1.21.1 file is a Fabric build (won't load on NeoForge); was meant for tin, silver and lead ores
+the-lead-age                             # The Lead Age: lead ore, ingots, leaded glass (vanilla-style; Create and Farmer's Delight compat). c:ingots/lead
+the-silver-age                           # The Silver Age: silver ore and tarnishing silver blocks (vanilla-style; Create compat, Sable-tagged blocks). c:ingots/silver
+seamless-ores                            # Seamless Ores: every ore (vanilla, Create zinc, New Age, Silent Gear, Lead/Silver Age) also in granite, diorite, andesite, tuff, dripstone, basalt, blackstone. Same veins, only the look changes. EMI folds them per ore
+copycats                                 # Create: Copycats+: every copycat shape (folded into one EMI entry)
+mr:create-bits-n-bobs                    # Create: Bits 'n' Bobs: chain drives, girder struts, encased piston poles and other small Create parts (each feature can be turned off in its config; beta on 1.21.1)
+cf:let-it-walk                           # Let it Walk!: walking machines (mechs, spider tanks) built from blocks, legs driven by Create/Sable
 
 # --- Speed tiers ---
 cf:create-tiers
@@ -59,7 +72,7 @@ remove:productive-metalworks              # OFF: replaced by Tiered Foundry
 remove:silent-gear-metalworks             # OFF: Tiered Foundry casts Silent Gear parts
 curios
 remove:artifacts                         # OFF: too strong
-charms                                   # (?) Charms: small potion-effect charms for the Curios slots, base found in loot
+remove:charms                            # OFF: Charms (potion-effect charms for Curios slots) removed 2026-11-24
 
 # --- Worldgen and structures ---
 tectonic
@@ -81,16 +94,22 @@ cf:mmr-moogs-mineshafts-reimagined       # biome-themed mineshafts (taiga, deser
 amplified-nether                         # taller, open Nether for airships
 yungs-better-nether-fortresses
 
+# --- Storage ---
+mr:sophisticated-core@aJSvUnN2           # library for Sophisticated Storage. PINNED to 1.4.68: newer builds demand JEI 19.32+, and TMRV's JEI stub reports 19.27 (game won't load). Unpin when TMRV's stub catches up
+mr:sophisticated-storage@iPaGPdIW        # PINNED to 1.5.68 to match Core 1.4.68 (see above). Sophisticated Storage: tiered chests and barrels, Limited Barrels (drawers: 1-4 big slots), storage controller. Tiers use plates: iron, brass, diamond, netherite (tools/storage/build_storage_tiers.py); copper tier removed
+mr:sophisticated-backpacks@OpVBZpaB      # PINNED to 3.25.68, the last build before Core 1.4.69+ (see Core above). Sophisticated Backpacks: tiered backpacks with upgrades; slots halved in config/sophisticatedbackpacks-server.toml
+
 # --- Food and cooking ---
 farmers-delight
 hands-on-delight                         # (?) cook Farmer's Delight by hand, no menus (pulls in Diegesis)
 slice-and-dice                           # Create Slice & Dice: Slicer + cooking-pot recipes in the Mixer
-mr:uwTJPjNt                              # Diet - AppleSeed Edition: buffs for a balanced diet (positives only, config/appleseed-common.toml)
+remove:diet-appleseed-edition           # Diet - AppleSeed Edition: removed (performance cleanup Nov 2026)
 spice-of-life-carrot-edition             # (?) +1 heart per 5 new foods, up to +10 (defaultconfigs/solcarrot-server.toml)
+mr:appleskin                             # AppleSkin: shows hunger/saturation restored by food and the saturation bar (needed on client and server)
 
 # --- Mobs ---
 naturalist                               # vanilla-style wildlife: deer, brown and black bears and more
-cf:skycreep                              # Skycreeps: sky creepers made for airship packs
+remove:skycreep                          # Skycreeps: removed (performance cleanup Nov 2026)
 critters-and-companions                  # small critters: otters, ferrets, red pandas, dragonflies, koi, leaf insects
 longwings                                # butterflies and moths
 
@@ -108,10 +127,12 @@ estrogen
 mr:OEAJaSuI                              # Create: Estrogen (Centrifuge, Create recipes)
 
 # --- Navigation ---
-explorers-compass
-xaeros-minimap
-xaeros-world-map
-compass-to-map-xaeros                    # (?)
+remove:explorers-compass                 # OFF: replaced by Nature's Compass (biomes rather than structures)
+natures-compass                          # Nature's Compass: finds any biome
+remove:xaeros-minimap                    # OFF: replaced by Map Atlases (vanilla maps in a book; minimap while held)
+remove:xaeros-world-map                  # OFF: replaced by Map Atlases
+remove:compass-to-map-xaeros             # OFF: needed Xaero's
+mr:map-atlases-forge                     # Map Atlases (NeoForge, by the Supplementaries author, needs Moonlight): atlas of vanilla maps, minimap while held. Paper refills it (pack/config)
 
 # --- Scripting and quests ---
 kubejs
@@ -129,7 +150,9 @@ disabler
 remove:numismatics                       # OFF: removed with Chunk Upkeep (its bank)
 
 # --- Quality of life ---
-emi                                      # recipe viewer (EXP Research hides locked items here)
+emi                                      # recipe viewer (EXP Research greys out locked items here)
+remove:bro-know-my-emi-folder            # OFF: replaced by Reliable EMI below (looked rough)
+mr:reliable-emi                          # Reliable EMI (REMI): folds colour/wood variants into one expandable EMI entry; groups in config/remi/stack_groups (written by tools/emi/build_emi_folds.py)
 vercte-satchels                          # Vercte's Satchels: a satchel that adds 6 slots under the hotbar
 remove:jei                               # TMRV (client section) runs JEI plugins inside EMI without JEI
 jade
@@ -138,6 +161,8 @@ yagm                                     # (?) Yet Another Gravestone Mod: items
 # --- Server ---
 spark
 simple-voice-chat
+remove:chunky                            # OFF: replaced by Chunksmith (Chunky + client DH never sent far terrain to players)
+mr:chunksmith@Po0AayNO                   # Chunksmith 4.9.0 (PINNED: server and client must share a major version). Pre-gen with /cs; also builds Distant Horizons LODs and sends them to players. Server + client. Config: config/chunksmith/config.json; LOD data uses game port + 1
 
 # --- Guide books ---
 mr:akashic-tome                          # one book that holds every mod's guide book (craft a book + bookshelf, add books in a crafting grid)
@@ -154,7 +179,7 @@ noisium                                  # faster worldgen (check new sky island
 sodium
 mr:iris@KduFYu4t                         # shaders; pinned to the Iris build made for Sodium 0.8.13
 mr:complementary-reimagined              # shader pack, on by default (settings: client/complementary-settings.txt)
-distanthorizons                          # far terrain (also on the server, sends LODs to players)
+distanthorizons                          # far terrain, client only (Chunksmith on the server supplies the LODs; don't put DH on the server)
 immediatelyfast                          # faster text, GUI and item-icon drawing
 entityculling                            # skips entities and block entities you can't see (if blocks on a ship vanish when you look away, change to remove:entityculling)
 dynamic-fps                              # lowers FPS when the game is in the background
@@ -175,10 +200,26 @@ mr:IGCrWfL7                              # Not Enough Animations: EMF Compat, pa
 cf:touch-and-motion                      # (?) Touch'n Motion: EMF player gestures (levers, Create cranks and valves, leaning); its NEA Compat option is on by default
 eating-animation-forge                   # (?) NeoForge port of Eating Animation: the food in your hand gets bitten as you eat
 
+# --- 0.2 additions ---
+mr:create-steam-n-rails-1.21.1           # Create: Steam 'n' Rails (unofficial NeoForge 1.21.1 port, beta; tracks newest Create) - trains, tracks, semaphores, conductors
+mr:create-ore-excavation                 # Create Ore Excavation: vein-mining that respects Create drills/blocks
+mr:ok-zoomer                             # Ok Zoomer: hold-to-zoom (NeoForge beta build); client-side
+mr:controlling                           # Controlling: search box in the Controls keybind screen; find/resolve conflicts
+mr:cluttered                             # Cluttered: decorative clutter blocks (bottles, books, tools, etc.)
+create-deco                              # Create Deco: industrial decor in Create's style (catwalks, cage lamps, sheet metal, shipping containers, coloured bricks)
+cf:create-riftborne                      # Create Riftborne (BETA): Rift Engines warp whole ships across the world and between dimensions; endgame. Check it doesn't clash with dimensional-sable above
+cf:simulated-addition                    # Simulated Addition: wooden sails, directional propeller bearings, Floatite (buoyancy) and Ballasite (ballast)
+
 # --- Resource packs (client) ---
 mr:silent-updated                        # (?) Silent Gear / Metalworks retexture
 mr:fresh-animations                      # animated mobs (needs EMF + ETF above)
 mr:fa-player-extension                   # Fresh Animations: Player Extension, the player in Fresh Animations' style (install-client keeps it above Fresh Animations)
-mr:recolourful-containers-gui-hud-dark   # UI theme "dark" (the default): dark GUIs and HUD, each container tinted to its block (vanilla screens; modded screens keep their own look)
-cf:create-new-age-retexture@5554251      # resource pack: Create-style textures and models for New Age (switched on by install-client); pinned to its 1.21 file, it has none tagged 1.21.1
+mr:recolourful-containers-gui-hud-dark   # UI theme "dark" (the default): dark GUIs and HUD, each container tinted to its block (vanilla screens)
+mr:default-dark-mode                     # dark base under Recolourful DARK, for the screens it doesn't cover (EMI, modded); /uitheme switches it with the dark theme
+mr:default-dark-mode-expansion           # Default Dark Mode: Expansion, the same for 100+ mods' screens. install-client orders: DDM < Expansion < Recolourful
+remove:create-new-age-retexture          # OFF: New Age keeps its own textures (install-client takes the zip out of the profile, client\retired-resourcepacks.txt)
+cf:ftb-quests-create@7913337            # resource pack: Create-themed FTB Quests book and screens (switched on by install-client, sits above the dark UI packs); pinned to its 1.21.1 file
 mr:recolourful-containers-gui            # UI theme "light": the same, light. Not switched on by install-client; choose with /uitheme grey|light|dark
+
+# --- Rubber ---
+create-polymer                           # Create: Polymer: rubber trees (all Overworld biomes) and rubber, an alternative to kelp in Create recipes; rubber is in #c:rubber for the Airtight Mechanism

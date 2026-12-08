@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Accumulator (WIP)",
+  "description": "Research storing electricity.",
+  "icon": "createaddition:modular_accumulator",
+  "x": 11,
+  "y": 3,
+  "parents": [
+    "emp_engines:the_elctric_age"
+  ],
+  "xp": 32,
+  "samples": [
+    {
+      "item": "createaddition:electric_motor",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 64,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_accumulator"
+  ],
+  "locks": [
+    "emp_engines:lock_research_accumulator"
+  ]
+}

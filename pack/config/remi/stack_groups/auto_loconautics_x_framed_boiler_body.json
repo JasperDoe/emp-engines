@@ -1,0 +1,23 @@
+{
+  "id": "emp_engines:auto_loconautics_x_framed_boiler_body",
+  "name": "Framed Boiler Body",
+  "type": "remi:group",
+  "contents": [
+    "loconautics:black_framed_boiler_body",
+    "loconautics:blue_framed_boiler_body",
+    "loconautics:brown_framed_boiler_body",
+    "loconautics:cyan_framed_boiler_body",
+    "loconautics:gray_framed_boiler_body",
+    "loconautics:green_framed_boiler_body",
+    "loconautics:light_blue_framed_boiler_body",
+    "loconautics:light_gray_framed_boiler_body",
+    "loconautics:lime_framed_boiler_body",
+    "loconautics:magenta_framed_boiler_body",
+    "loconautics:orange_framed_boiler_body",
+    "loconautics:pink_framed_boiler_body",
+    "loconautics:purple_framed_boiler_body",
+    "loconautics:red_framed_boiler_body",
+    "loconautics:white_framed_boiler_body",
+    "loconautics:yellow_framed_boiler_body"
+  ]
+}

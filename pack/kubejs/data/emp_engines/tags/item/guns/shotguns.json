@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "pointblank:m590",
+      "required": false
+    },
+    {
+      "id": "pointblank:m870",
+      "required": false
+    },
+    {
+      "id": "pointblank:spas12",
+      "required": false
+    },
+    {
+      "id": "pointblank:m1014",
+      "required": false
+    },
+    {
+      "id": "pointblank:aa12",
+      "required": false
+    },
+    {
+      "id": "pointblank:citoricxs",
+      "required": false
+    },
+    {
+      "id": "pointblank:hs12",
+      "required": false
+    }
+  ]
+}

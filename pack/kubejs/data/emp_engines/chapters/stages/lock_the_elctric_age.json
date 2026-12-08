@@ -1,0 +1,31 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "createaddition:alternator",
+    "createaddition:electric_motor",
+    "createaddition:rolling_mill",
+    "createaddition:barbed_wire",
+    "createaddition:copper_wire",
+    "createaddition:electrum_wire",
+    "createaddition:gold_wire",
+    "createaddition:iron_wire",
+    "createaddition:copper_spool",
+    "createaddition:electrum_spool",
+    "createaddition:festive_spool",
+    "createaddition:gold_spool",
+    "createaddition:connector",
+    "createaddition:large_connector",
+    "createaddition:small_light_connector",
+    "createaddition:electric_pump",
+    "createaddition:electrum_amulet",
+    "createaddition:portable_energy_interface",
+    "createaddition:redstone_relay",
+    "createaddition:servo_motor"
+  ]
+}

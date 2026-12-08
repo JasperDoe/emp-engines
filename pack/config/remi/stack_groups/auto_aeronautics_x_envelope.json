@@ -1,0 +1,23 @@
+{
+  "id": "emp_engines:auto_aeronautics_x_envelope",
+  "name": "Hot Air Envelope",
+  "type": "remi:group",
+  "contents": [
+    "aeronautics:black_envelope",
+    "aeronautics:blue_envelope",
+    "aeronautics:brown_envelope",
+    "aeronautics:cyan_envelope",
+    "aeronautics:gray_envelope",
+    "aeronautics:green_envelope",
+    "aeronautics:light_blue_envelope",
+    "aeronautics:light_gray_envelope",
+    "aeronautics:lime_envelope",
+    "aeronautics:magenta_envelope",
+    "aeronautics:orange_envelope",
+    "aeronautics:pink_envelope",
+    "aeronautics:purple_envelope",
+    "aeronautics:red_envelope",
+    "aeronautics:white_envelope",
+    "aeronautics:yellow_envelope"
+  ]
+}

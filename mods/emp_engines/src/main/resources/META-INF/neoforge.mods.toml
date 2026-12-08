@@ -9,6 +9,9 @@ displayName="Create: Empyrean Engines"
 description='''The Skyward Launcher, Resonance Pylons, the Etheric Skies and the Sky Raiders.'''
 
 [[mixins]]
+config="emp_engines.quiet.mixins.json"
+
+[[mixins]]
 config="emp_engines.mixins.json"
 
 [[mixins]]

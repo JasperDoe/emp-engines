@@ -2,6 +2,7 @@ package dev.empengines.expresearch.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
+import dev.empengines.expresearch.ModRegistry;
 import dev.empengines.expresearch.menu.ResearchTableMenu;
 import dev.empengines.expresearch.net.DoResearchPayload;
 import dev.empengines.expresearch.research.ResearchCategory;
@@ -9,6 +10,7 @@ import dev.empengines.expresearch.research.ResearchNode;
 import dev.empengines.expresearch.research.ResearchRegistry;
 import dev.empengines.expresearch.research.ResearchService;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -120,10 +122,17 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         panY = (TREE_H - treeH) / 2 - minY * CELL;
     }
 
+    /** The tab's nodes the team can see: a node shows once it is researched or all its parents are. */
     private List<ResearchNode> nodesInTab() {
         List<ResearchNode> out = new ArrayList<>();
-        for (ResearchNode n : ResearchRegistry.nodes().values()) if (n.category().equals(tab)) out.add(n);
+        for (Map.Entry<ResourceLocation, ResearchNode> e : ResearchRegistry.nodes().entrySet())
+            if (e.getValue().category().equals(tab) && visible(e.getKey(), e.getValue())) out.add(e.getValue());
         return out;
+    }
+
+    private static boolean visible(ResourceLocation id, ResearchNode n) {
+        Set<ResourceLocation> done = ClientResearch.unlocked();
+        return done.contains(id) || ResearchService.parentsMet(n, done);
     }
 
     private int nodeScreenX(ResearchNode n) { return leftPos + TREE_X + (int) Math.round(panX) + n.x() * CELL; }
@@ -177,7 +186,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         }
         for (Map.Entry<ResourceLocation, ResearchNode> e : all.entrySet()) {
             ResearchNode n = e.getValue();
-            if (!n.category().equals(tab)) continue;
+            if (!n.category().equals(tab) || !visible(e.getKey(), n)) continue;
             int nx = nodeScreenX(n), ny = nodeScreenY(n);
             State st = state(e.getKey(), n);
             g.blitSprite(st == State.DONE ? FRAME_DONE : st == State.READY ? FRAME_READY : FRAME_OPEN, nx, ny, NODE, NODE);
@@ -204,21 +213,18 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         if (node == null) {
             g.drawWordWrap(font, Component.translatable("expresearch.screen.pick"), tx, y + INFO_Y + 3, tw, text);
         } else {
-            g.drawString(font, font.plainSubstrByWidth(node.title(), tw), tx, y + INFO_Y + 3, text, false);
+            scrollingText(g, node.title(), tx, y + INFO_Y + 3, tw, text);
             boolean done = ClientResearch.unlocked().contains(selected);
             if (done) {
                 g.drawString(font, Component.translatable("expresearch.screen.known").withStyle(ChatFormatting.GREEN), tx, y + INFO_Y + 13, text, true);
             } else {
                 boolean enoughXp = minecraft.player.isCreative() || ResearchService.totalXp(minecraft.player) >= node.xp();
                 g.drawString(font, Component.translatable("expresearch.screen.xp", node.xp()), tx, y + INFO_Y + 13, enoughXp ? 0x80FF20 : 0xFF5555, true);
-                int sx = tx - 1;
-                for (ResearchNode.Sample s : node.samples()) {
-                    if (sx + 16 > x + INFO_X + INFO_W) break;
-                    ItemStack st = icon(s.item());
-                    st.setCount(Math.max(1, Math.min(99, s.count())));
-                    g.renderItem(st, sx, y + INFO_Y + 23);
-                    g.renderItemDecorations(font, st, sx, y + INFO_Y + 23);
-                    sx += 18;
+                List<ResearchNode.Sample> samples = node.samples();
+                for (int i = 0; i < samples.size() && sampleX(i) + 16 <= x + INFO_X + INFO_W; i++) {
+                    ItemStack st = sampleStack(samples.get(i));
+                    g.renderItem(st, sampleX(i), sampleY());
+                    g.renderItemDecorations(font, st, sampleX(i), sampleY());
                 }
             }
         }
@@ -233,6 +239,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
 
         // Slots and the furnace's arrow between them
         slot(g, x + ResearchTableMenu.INPUT_X, y + ResearchTableMenu.INPUT_Y);
+        if (menu.getSlot(ResearchTableMenu.INPUT).getItem().isEmpty()) blueprintHint(g, x + ResearchTableMenu.INPUT_X, y + ResearchTableMenu.INPUT_Y);
         slot(g, x + ResearchTableMenu.OUTPUT_X, y + ResearchTableMenu.OUTPUT_Y);
         // a small arrow between them, in the panel's text colour
         int ax = x + ResearchTableMenu.INPUT_X + 19, ay = y + ResearchTableMenu.INPUT_Y + 7, ac = 0xFF000000 | text;
@@ -264,6 +271,26 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         super.render(g, mouseX, mouseY, partial);
         renderTooltip(g, mouseX, mouseY);
+        // The cost items: their name and full tooltip
+        ResearchNode sel = selected == null ? null : ResearchRegistry.nodes().get(selected);
+        if (sel != null && !ClientResearch.unlocked().contains(selected)) {
+            List<ResearchNode.Sample> samples = sel.samples();
+            for (int i = 0; i < samples.size() && sampleX(i) + 16 <= leftPos + INFO_X + INFO_W; i++) {
+                if (inside(mouseX, mouseY, sampleX(i), sampleY(), 16, 16)) {
+                    g.renderTooltip(font, sampleStack(samples.get(i)), mouseX, mouseY);
+                    break;
+                }
+            }
+        }
+        // The empty blueprint slot says what goes in it
+        int bx = leftPos + ResearchTableMenu.INPUT_X, by = topPos + ResearchTableMenu.INPUT_Y;
+        if (menu.getSlot(ResearchTableMenu.INPUT).getItem().isEmpty() && menu.getCarried().isEmpty() && inside(mouseX, mouseY, bx, by, 16, 16)) {
+            List<Component> lines = new ArrayList<>();
+            ItemStack bp = blueprintIcon();
+            if (!bp.isEmpty()) lines.add(bp.getHoverName());
+            lines.add(Component.translatable("expresearch.screen.blueprint_slot").withStyle(ChatFormatting.GRAY));
+            g.renderComponentTooltip(font, lines, mouseX, mouseY);
+        }
         // Node tooltips
         if (inside(mouseX, mouseY, leftPos + TREE_X, topPos + TREE_Y, TREE_W, TREE_H)) {
             for (ResearchNode n : nodesInTab()) {
@@ -303,7 +330,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             }
             if (inside(mx, my, leftPos + TREE_X, topPos + TREE_Y, TREE_W, TREE_H)) {
                 for (Map.Entry<ResourceLocation, ResearchNode> e : ResearchRegistry.nodes().entrySet()) {
-                    if (e.getValue().category().equals(tab)
+                    if (e.getValue().category().equals(tab) && visible(e.getKey(), e.getValue())
                             && inside(mx, my, nodeScreenX(e.getValue()), nodeScreenY(e.getValue()), NODE, NODE)) {
                         selected = e.getKey();
                         return true;
@@ -339,6 +366,49 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     // --- helpers --------------------------------------------------------------
+
+    private int sampleX(int i) { return leftPos + INFO_X + 2 + i * 18; }
+    private int sampleY() { return topPos + INFO_Y + 23; }
+
+    private static ItemStack sampleStack(ResearchNode.Sample s) {
+        ItemStack st = icon(s.item());
+        st.setCount(Math.max(1, Math.min(99, s.count())));
+        return st;
+    }
+
+    /** The first item in tag expresearch:research_blueprints, shown faded in the empty input slot. */
+    private static ItemStack blueprintIcon() {
+        return BuiltInRegistries.ITEM.getTag(ModRegistry.RESEARCH_BLUEPRINTS)
+                .flatMap(tag -> tag.stream().findFirst())
+                .map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
+
+    /** Marks the input slot as the blueprint slot: a blueprint-blue outline and a faded blueprint inside. */
+    private static void blueprintHint(GuiGraphics g, int x, int y) {
+        outline(g, x - 1, y - 1, 18, 18, 0xFF4F7FD4);
+        ItemStack bp = blueprintIcon();
+        if (bp.isEmpty()) return;
+        g.renderFakeItem(bp, x, y);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        g.fill(x, y, x + 16, y + 16, 0xB08B8B8B);   // the slot's own grey over it, so it reads as a placeholder
+        g.pose().popPose();
+    }
+
+    /** Text wider than its space slides back and forth inside it, like vanilla's long button labels. */
+    private void scrollingText(GuiGraphics g, String s, int x, int y, int w, int color) {
+        int width = font.width(s);
+        if (width <= w) {
+            g.drawString(font, s, x, y, color, false);
+            return;
+        }
+        int over = width - w;
+        double period = Math.max(over * 0.5, 3.0);   // seconds for one sweep and back
+        double phase = Math.sin(Math.PI / 2 * Math.cos(2 * Math.PI * (Util.getMillis() / 1000.0) / period)) / 2 + 0.5;
+        g.enableScissor(x, y - 1, x + w, y + font.lineHeight);
+        g.drawString(font, s, x - (int) Math.round(phase * over), y, color, false);
+        g.disableScissor();
+    }
 
     private static boolean inside(double mx, double my, int x, int y, int w, int h) {
         return mx >= x && mx < x + w && my >= y && my < y + h;

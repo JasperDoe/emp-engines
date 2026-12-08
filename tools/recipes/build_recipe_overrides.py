@@ -20,21 +20,28 @@ What it does
   4. (Heat is Tiered Foundry's business now: each metal's melting temperature is in tools/foundry/gen.py.)
   6. The machines this leaves with nothing to do (Alloy Forge, Recrystallizer,
      Silent Gear's custom ingot/gem) are hidden from EMI, together with every recipe that uses them.
-  9. Vanilla tools and armour have no recipes and are hidden in EMI; Silent Gear tools and armour of iron tier
-     and below can be crafted straight from material + sticks in vanilla shapes (emp_engines:sg_direct/*).
+  9. Vanilla tools and armour have no recipes and are hidden in EMI; Silent Gear tools and armour from non-metal
+     materials of iron tier and below (wood, stone, flint, bone...) can be crafted straight from material + sticks
+     in vanilla shapes (emp_engines:sg_direct/*). Metal ones are cast.
      Coatings only come from pouring metal over gear on a casting table: every hand coating recipe is off and
      the coating items are hidden.
   8. Vanilla gear converts to Silent Gear automatically (Silent Apotheosis Raids, in players' inventories):
      Silent Gear's conversion recipes are copied to data/silentraids/gear_conversion/ and switched off as
      crafting recipes.
-  7. Hand crafting goes up to iron tier, for vanilla and Silent Gear alike:
+  10. The Lead Age and The Silver Age: their tools, weapons and armour (silver arrows, horse and nautilus armour and
+     grappling hooks too) have no recipes, are
+     hidden in EMI and no longer turn up in chests (their loot modifiers are switched off). Lead and silver are
+     Silent Gear materials instead (Silent Gear's own lead.json and silver.json, from c:ingots/lead and
+     c:ingots/silver). Any lead or silver gear that still turns up becomes the matching Silent Gear gear in the
+     player's inventory (conversions in data/silentraids/gear_conversion/, like vanilla gear).
+  7. Every metal tool is cast, and hand crafting stops at iron tier for everything else:
      - vanilla diamond tools and armour can't be crafted, and the netherite smithing upgrades are off;
-     - every Silent Gear tool material above iron (harvest level over 2: diamond, crimson iron,
-       netherite, the Silent Gear alloys...) gets the category "emp_cast_only", and every hand recipe
-       that takes a head/plate, rod, tip or coating material (crafting grid and the coating smithing
-       recipe) refuses that category. Iron tier and below can be made by hand.
-       Above iron the head is cast (Tiered Foundry part casts), so a recipe viewer shows hand
-       recipes with iron-tier materials only, and "head + rod" for the finished tool.
+     - every Silent Gear tool material that is a metal (Silent Gear's own "metal" category, with a harvest
+       tier: iron, copper, gold, silver, lead, brass, the alloys...) or above iron (harvest level over 2:
+       diamond...) gets the category "emp_cast_only", and every hand recipe that takes a head/plate, rod, tip
+       or coating material (crafting grid and the coating smithing recipe) refuses that category.
+       Those heads are cast (Tiered Foundry part casts, in the Melter or a foundry), so a recipe viewer shows
+       hand recipes with non-metal materials only, and "head + rod" for the finished tool.
 
 Besides the datapack files it writes pack/kubejs/server_scripts/foundry_overrides.js, which removes
 the same recipes by id (so they go even if a mod's own data loads after ours) and hides the items.
@@ -92,6 +99,9 @@ for item in VANILLA_GEAR:
         OFF.append(item)
 HIDE += VANILLA_GEAR
 
+# Create: Recipe Need RPM's machines have no crafting recipe until the pack gives them RPM recipes: hidden for now
+HIDE += ["createrecipeneedrpm:rpm_mechanical_mixer", "createrecipeneedrpm:rpm_mechanical_press", "createrecipeneedrpm:rpm_millstone", "createrecipeneedrpm:rpm_crushing_wheel"]
+
 # Silent Gear coatings only come from the casting table (Silent Apotheosis Raids' CastCoating): the coating part,
 # its blueprint/template, the coating smithing template and every coating smithing recipe are gone.
 OFF += ["silentgear:part/coating", "silentgear:coating_blueprint", "silentgear:coating_template",
@@ -99,7 +109,7 @@ OFF += ["silentgear:part/coating", "silentgear:coating_blueprint", "silentgear:c
 HIDE += ["silentgear:coating", "silentgear:coating_blueprint", "silentgear:coating_template",
          "silentgear:coating_smithing_template"]
 
-# Silent Gear: hand crafting up to iron tier (see 7. above)
+# Silent Gear: metals are cast, other materials hand-craft up to iron tier (see 7. above)
 CAST_ONLY = "emp_cast_only"
 HAND_MAX_LEVEL = 2.0                     # iron
 HAND_PART_TYPES = {"silentgear:main", "silentgear:rod", "silentgear:tip", "silentgear:coating"}
@@ -158,12 +168,14 @@ def harvest_level(material):
 
 
 def hand_tier_cap(folder):
-    """Tag materials above iron as cast-only and make the hand recipes refuse them."""
+    """Tag metals and materials above iron as cast-only and make the hand recipes refuse them."""
     materials = 0
     for prefix in ("silentgear/silentgear_materials/",):
         for rel, d in effective(folder, prefix).items():
             level = harvest_level(d)
-            if level is None or level <= HAND_MAX_LEVEL:
+            # metals with a harvest tier (Silent Gear's blaze/breeze/end rods and redstone are "metal" with none)
+            metal = "metal" in (d.get("crafting") or {}).get("categories", [])
+            if level is None or (level <= HAND_MAX_LEVEL and not metal):
                 continue
             d = json.loads(json.dumps(d))
             cats = d.setdefault("crafting", {}).setdefault("categories", [])
@@ -198,7 +210,7 @@ def hand_tier_cap(folder):
     return materials, recipes
 
 
-# Silent Gear tools and armour straight from the crafting grid, vanilla style (material + sticks), for iron tier
+# Silent Gear tools and armour straight from the crafting grid, vanilla style (material + sticks), for non-metal iron tier
 # and below: emp_engines:sg_direct/<item>. Above iron the head is cast.
 DIRECT_SHAPES = {
     "pickaxe": ["###", " / ", " / "],
@@ -248,6 +260,84 @@ def gear_conversions(folder):
     return moved
 
 
+# The Lead Age / The Silver Age gear -> Silent Gear (see 10. above). Their horse armour, nautilus armour and grappling
+# hooks (Yo-Hooks items) go too, with no Silent Gear stand-in.
+METAL_AGES = {"theleadage": "lead", "thesilverage": "silver"}
+AGE_GEAR = TOOL_PIECES + ARMOUR_PIECES + ("knife", "spear")
+# conversions with no vanilla template: (head part, material count) on a wooden rod
+AGE_EXTRA = {"knife": ("silentgear:knife_blade", 1), "spear": ("silentgear:spear_tip", 1)}
+
+
+def age_jar(folder, ns):
+    for name, z in jars(folder):
+        if ns in name.lower().replace("-", "").replace("_", ""):
+            return z
+    return None
+
+
+def metal_ages(folder):
+    """Hides The Lead Age / The Silver Age gear, switches off its recipes and chest loot, and converts it."""
+    iron = effective(folder, "silentgear/recipe/gear/convert/")
+    counts = [0, 0, 0]
+    for ns, metal in METAL_AGES.items():
+        z = age_jar(folder, ns)
+        if z is None:
+            print(f"  ({ns} jar not found: skipped)")
+            continue
+        items = [f"{ns}:{metal}_{p}" for p in AGE_GEAR]
+        if ns == "thesilverage":
+            items.append(f"{ns}:silver_arrow")
+        items += [f"{ns}:{metal}_horse_armor", f"{ns}:{metal}_nautilus_armor",
+                  f"yo_hooks:{metal}_grappling_hook", f"yo_hooks:{metal}_hook_head"]
+        for i in items:
+            if i not in HIDE:
+                HIDE.append(i)
+        gear = set(items)
+        for entry in z.namelist():
+            if not entry.endswith(".json"):
+                continue
+            try:
+                d = json.loads(z.read(entry))
+            except ValueError:
+                continue
+            text = json.dumps(d)
+            # every recipe that makes the gear or melts it back down
+            if entry.startswith(f"data/{ns}/recipe/") and any(f'"{g}"' in text for g in gear):
+                rid = ns + ":" + entry[len(f"data/{ns}/recipe/"):-len(".json")]
+                ing = d.get("ingredient")
+                keep = [i for i in ing if i.get("item") not in gear] if isinstance(ing, list) else []
+                if keep and d.get("result", {}).get("id") not in gear:
+                    d["ingredient"] = keep   # a shared smelt-down recipe: keep it for the rest (horse armour)
+                    write(entry[len("data/"):], d)
+                elif rid not in OFF:
+                    OFF.append(rid)
+                    counts[0] += 1
+            # chest loot that swaps iron gear for theirs: never fires
+            elif entry.startswith(f"data/{ns}/loot_modifiers/") and d.get("item") in gear:
+                d["conditions"] = [{"condition": "minecraft:random_chance", "chance": 0.0}]
+                write(entry[len("data/"):], d)
+                counts[1] += 1
+        # conversions, from Silent Gear's iron ones (lead and silver in place of iron), plus knife and spear
+        for piece in AGE_GEAR:
+            src = iron.get(f"silentgear/recipe/gear/convert/iron_{piece}.json")
+            if src is not None:
+                d = json.loads(json.dumps(src).replace('"minecraft:iron_' + piece + '"', f'"{ns}:{metal}_{piece}"')
+                               .replace('"silentgear:iron"', f'"silentgear:{metal}"'))
+            elif piece in AGE_EXTRA:
+                part, n = AGE_EXTRA[piece]
+                d = {"type": "silentgear:conversion", "category": "misc", "ingredients": [{"item": f"{ns}:{metal}_{piece}"}],
+                     "result": {"item": f"silentgear:{piece}", "parts": [
+                         {"item": {"components": {"silentgear:material_list": [{"material": f"silentgear:{metal}"}] * n},
+                                   "count": 1, "id": part}, "part": part},
+                         {"item": {"components": {"silentgear:material_list": [{"material": "silentgear:wood"}]},
+                                   "count": 1, "id": "silentgear:rod"}, "part": "silentgear:rod"}]}}
+            else:
+                continue
+            write(f"silentraids/gear_conversion/{metal}_{piece}.json", d)
+            counts[2] += 1
+    return counts
+
+
 def retire_metalworks():
     """Productive Metalworks and Silent Gear Metalworks left the pack: drop every override this script once
     wrote for them. (Silent Gear reads its material files with its own loader, which doesn't understand
@@ -265,6 +355,7 @@ def retire_metalworks():
 
 def main(folder):
     converted = gear_conversions(folder)
+    ages = metal_ages(folder)
     coating_smithing(folder)
     direct = direct_recipes()
     for rid in OFF:
@@ -306,9 +397,10 @@ def main(folder):
 
     materials, recipes = hand_tier_cap(folder)
     print(f"{len(OFF)} recipes switched off, {retired} old Metalworks override files switched off, written to {OUT}")
-    print(f"{materials} Silent Gear materials above iron marked {CAST_ONLY}, {recipes} hand recipes refuse them")
+    print(f"{materials} Silent Gear materials (metals, and anything above iron) marked {CAST_ONLY}, {recipes} hand recipes refuse them")
     print(f"{converted} vanilla -> Silent Gear conversions moved to data/silentraids/gear_conversion")
-    print(f"{direct} direct Silent Gear recipes (iron tier and below) written to emp_engines/recipe/sg_direct")
+    print(f"Lead/Silver Age gear: {ages[0]} recipes off, {ages[1]} chest loot swaps off, {ages[2]} conversions to Silent Gear")
+    print(f"{direct} direct Silent Gear recipes (non-metal, iron tier and below) written to emp_engines/recipe/sg_direct")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,14 @@
+{
+  "category": "emp_engines:armory",
+  "title": "Assault Rifles",
+  "description": "Lets your team build assault rifles at the Point Blank workstation. Found only as a blueprint in chests out in the world.",
+  "icon": "pointblank:m4a1",
+  "x": 2,
+  "y": 0,
+  "parents": [],
+  "xp": 0,
+  "samples": [],
+  "locks": [
+    "emp_engines:guns_rifles"
+  ]
+}

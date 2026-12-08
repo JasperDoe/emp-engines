@@ -1,0 +1,39 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "the_end"
+	group: "1692EDFE2DE3589D"
+	icon: {
+		count: 1
+		id: "emp_engines:obsidian_key"
+	}
+	id: "00889DDDFB19D178"
+	order_index: 20
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "minecraft:end_stone"
+			}
+			id: "6BAD394034393EDD"
+			rewards: [
+				{
+					id: "76398C0362C91230"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					dimension: "minecraft:the_end"
+					id: "657597E244FB8600"
+					type: "dimension"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+	]
+}

@@ -1,0 +1,15 @@
+# Empyrean Engines: every backpack holds half its usual slots (rounded up). Upgrade slots are left at the defaults.
+# Only these values are set here; Sophisticated Backpacks fills in the rest of its settings with their defaults.
+[server]
+	[server.leatherBackpack]
+		inventorySlotCount = 14
+	[server.copperBackpack]
+		inventorySlotCount = 23
+	[server.ironBackpack]
+		inventorySlotCount = 27
+	[server.goldBackpack]
+		inventorySlotCount = 41
+	[server.diamondBackpack]
+		inventorySlotCount = 54
+	[server.netheriteBackpack]
+		inventorySlotCount = 60

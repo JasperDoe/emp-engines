@@ -1,0 +1,16 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "pointblank:sl8",
+    "pointblank:mk14ebr",
+    "pointblank:uar10",
+    "pointblank:g3"
+  ],
+  "namespaces": []
+}

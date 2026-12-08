@@ -1,0 +1,427 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "1_5_metal_works"
+	group: "702A3E854920CEED"
+	icon: {
+		count: 1
+		id: "tieredfoundry:foundry_controller"
+	}
+	id: "2A2EA75CDDAE7FD0"
+	order_index: 3
+	quest_links: [
+		{
+			id: "0B33518A2925A1D4"
+			linked_quest: "1DDE83C75F74BA65"
+			shape: "diamond"
+			size: 1.5d
+			x: 12.5d
+			y: 2.5d
+		}
+	]
+	quests: [
+		{
+			dependencies: [
+				"23A9DE9294E67789"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "minecraft:bricks"
+			}
+			id: "28EFE6167F48C828"
+			rewards: [
+				{
+					id: "21D4D0FC39E7EA35"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 16L
+					id: "5C16B1C49E95E27E"
+					item: {
+						count: 1
+						id: "minecraft:bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"28EFE6167F48C828"
+				"4FDCCE646309041B"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_controller"
+			}
+			id: "3FC5C27D1E75D9B6"
+			rewards: [
+				{
+					id: "5675500E7ABE0AED"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "19A47DB2FD88143F"
+					item: {
+						count: 1
+						id: "tieredfoundry:foundry_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "6610294F6A051EC6"
+					item: {
+						count: 1
+						id: "tieredfoundry:solid_fuel_heater"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"23A9DE9294E67789"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:casting_table"
+			}
+			id: "4FDCCE646309041B"
+			rewards: [
+				{
+					id: "0399EC05985E6A4C"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "6778458AE7EF0659"
+					item: {
+						count: 1
+						id: "tieredfoundry:casting_table"
+					}
+					type: "item"
+				}
+				{
+					id: "176D8F5CA17473D7"
+					item: {
+						count: 1
+						id: "tieredfoundry:foundry_tap"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"40DB60BE4206CF7B"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_agitator"
+			}
+			id: "35E4F6F50724E555"
+			rewards: [
+				{
+					id: "5726ED7A4A2AC349"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1CE259AB71E1E2FC"
+					item: {
+						count: 1
+						id: "tieredfoundry:foundry_agitator"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"3FC5C27D1E75D9B6"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:air_duct"
+			}
+			id: "40DB60BE4206CF7B"
+			rewards: [
+				{
+					id: "5A84F711B0E8E31B"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "66C1B974B11EB7AB"
+					item: {
+						count: 1
+						id: "tieredfoundry:air_duct"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"1DDE83C75F74BA65"
+			]
+			icon: {
+				count: 1
+				id: "tieredfoundry:fire_bricks"
+			}
+			id: "07AC27B52308C32E"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "41C3296460B3CFA4"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "6A9A3FF2BC9BC2BF"
+					stage: "emp_engines:age_of_metalurgy"
+					team_stage: false
+					type: "gamestage"
+				}
+				{
+					count: 16L
+					id: "307DF1E65EE293F5"
+					item: {
+						count: 1
+						id: "tieredfoundry:fire_bricks"
+					}
+					type: "item"
+				}
+			]
+			x: 13.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"1DDE83C75F74BA65"
+				"23A9DE9294E67789"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createmechanisms:heat_mechanism"
+			}
+			id: "5ABF7C1642CA5E05"
+			rewards: [
+				{
+					id: "3003251BCD92785B"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "57FBE7011EE62EC6"
+					item: {
+						count: 1
+						id: "createmechanisms:heat_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"07AC27B52308C32E"
+				"662206E1EF945115"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_glass"
+			}
+			id: "247FCDC752B019A1"
+			rewards: [
+				{
+					id: "45FC80CFEEC7BBD4"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "2F68E84C4441EAE4"
+					item: {
+						count: 1
+						id: "tieredfoundry:foundry_glass"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5ABF7C1642CA5E05"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:lava_heater"
+			}
+			id: "662206E1EF945115"
+			rewards: [
+				{
+					id: "7C0062F6F42F419C"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "7E5433C2F9ED3768"
+					item: {
+						count: 1
+						id: "tieredfoundry:lava_heater"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"23719768D73F558A"
+			]
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_controller"
+			}
+			id: "23A9DE9294E67789"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "42F4E672D3FC9A1D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "239FFE37BBB556C0"
+					stage: "emp_engines:age_of_metalurgy"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"35E4F6F50724E555"
+			]
+			hide_until_deps_visible: true
+			id: "58CD86A42D9E4D43"
+			tasks: [
+				{
+					id: "5A1013F8DB1A7B22"
+					type: "checkmark"
+				}
+			]
+			x: 13.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"58CD86A42D9E4D43"
+			]
+			hide_until_deps_visible: true
+			id: "6D210ADC48851C08"
+			tasks: [
+				{
+					id: "46A0DE5C4387AB2F"
+					type: "checkmark"
+				}
+			]
+			x: 16.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"6D210ADC48851C08"
+			]
+			hide_until_deps_visible: true
+			id: "3BC3DB8329FA960D"
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "139E745450085284"
+					type: "checkmark"
+				}
+			]
+			x: 20.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"3FC5C27D1E75D9B6"
+			]
+			hide_until_deps_visible: true
+			id: "1EC990F0B236E3A2"
+			tasks: [
+				{
+					id: "59E4129E47600845"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 5.0d
+		}
+	]
+}

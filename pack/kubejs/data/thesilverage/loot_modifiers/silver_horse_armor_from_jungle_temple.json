@@ -1,0 +1,16 @@
+{
+  "type": "thesilverage:replace_item",
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "in_stacks": 1,
+  "item": "thesilverage:silver_horse_armor",
+  "max_stacks": 1,
+  "removed_item": [
+    "minecraft:iron_horse_armor",
+    "minecraft:golden_horse_armor"
+  ]
+}

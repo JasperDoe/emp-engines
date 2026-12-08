@@ -61,15 +61,22 @@ New-Item -ItemType Directory -Force $dstMods | Out-Null
 $want = @(Get-ChildItem $srcMods -Filter *.jar)
 $manualMods = Join-Path $Root 'manual-mods'
 $want += @(Get-ChildItem $manualMods -Filter *.jar -ErrorAction SilentlyContinue)
+# Chunky is a dedicated-server pre-gen tool with no synced registry content. In single
+# player the integrated server loads it alongside client-side Distant Horizons, and DH
+# 3.3.3 crashes trying to bind Chunky's generation event ("Chunky is not loaded"). Keep
+# Chunky off the client entirely; connecting to a Chunky server needs nothing from it.
+$want = @($want | Where-Object { $_.Name -notlike 'Chunky-*' -and $_.Name -notlike 'chunky-*' })
 $wantNames = $want.Name
 $removed = 0; $copied = 0
-Get-ChildItem $dstMods -Filter *.jar | Where-Object { $wantNames -notcontains $_.Name } | ForEach-Object { Remove-Item $_.FullName; $removed++ }
+# -LiteralPath throughout: a jar name with [brackets] (e.g. "cluttered-[NeoForge]-...") is otherwise read as a
+# wildcard pattern, matches nothing, and the jar is silently never copied
+Get-ChildItem -LiteralPath $dstMods -Filter *.jar | Where-Object { $wantNames -notcontains $_.Name } | ForEach-Object { Remove-Item -LiteralPath $_.FullName; $removed++ }
 foreach ($jar in $want) {
     $dst = Join-Path $dstMods $jar.Name
     # size alone misses a rebuilt jar that happens to keep its size, so compare contents when the sizes match
-    $same = (Test-Path $dst) -and (Get-Item $dst).Length -eq $jar.Length -and
-            (Get-FileHash $dst -Algorithm MD5).Hash -eq (Get-FileHash $jar.FullName -Algorithm MD5).Hash
-    if (-not $same) { Copy-Item $jar.FullName $dst -Force; $copied++ }
+    $same = (Test-Path -LiteralPath $dst) -and (Get-Item -LiteralPath $dst).Length -eq $jar.Length -and
+            (Get-FileHash -LiteralPath $dst -Algorithm MD5).Hash -eq (Get-FileHash -LiteralPath $jar.FullName -Algorithm MD5).Hash
+    if (-not $same) { Copy-Item -LiteralPath $jar.FullName -Destination $dst -Force; $copied++ }
 }
 
 # 4. Configs, scripts, resource packs and shader packs from the pack (overwrites
@@ -82,6 +89,10 @@ foreach ($rel in $keep) {
     $p = Join-Path $target $rel
     if (Test-Path $p) { $saved[$p] = Get-Content $p -Raw }
 }
+# The quest book belongs to the pack too: mirror it, so chapters that were renamed or removed don't linger
+# (old chapter files left behind would still load as extra chapters)
+$questDir = Join-Path $target 'config\ftbquests\quests'
+if ((Test-Path (Join-Path $src 'config\ftbquests\quests')) -and (Test-Path $questDir)) { Remove-Item $questDir -Recurse -Force }
 # KubeJS scripts and data belong to the pack: mirror them, so renamed or removed files don't linger
 foreach ($sub in 'data', 'assets', 'server_scripts', 'startup_scripts', 'client_scripts') {
     $old = Join-Path $target "kubejs\$sub"
@@ -97,6 +108,28 @@ foreach ($dir in 'config', 'defaultconfigs', 'kubejs', 'resourcepacks', 'shaderp
 }
 foreach ($p in $saved.Keys) { Set-Content $p $saved[$p] -NoNewline }
 
+# Resource packs the pack has dropped (client\retired-resourcepacks.txt, one file name a line): out of the profile's
+# resourcepacks folder and out of its resource pack list
+$retiredFile = Join-Path $Root 'client\retired-resourcepacks.txt'
+if (Test-Path $retiredFile) {
+    $retired = @(Get-Content $retiredFile | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
+    foreach ($name in $retired) {
+        $f = Join-Path $target "resourcepacks\$name"
+        if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force; Write-Host "Removed retired resource pack: $name" }
+    }
+    $optFile = Join-Path $target 'options.txt'
+    if ($retired -and (Test-Path $optFile)) {
+        [string[]]$ol = @(Get-Content $optFile)
+        for ($n = 0; $n -lt $ol.Count; $n++) {
+            if ($ol[$n] -like 'resourcePacks:*' -or $ol[$n] -like 'incompatibleResourcePacks:*') {
+                foreach ($name in $retired) { $ol[$n] = $ol[$n] -replace (',?"' + [regex]::Escape("file/$name") + '"'), '' }
+                $ol[$n] = $ol[$n] -replace '\[,', '['
+            }
+        }
+        Set-Content $optFile $ol
+    }
+}
+
 # 5. Switch on the pack's resource packs in the profile's settings
 #    (options.txt line: resourcePacks:["vanilla",...,"file/<name>.zip"])
 $packs = Get-ChildItem (Join-Path $src 'resourcepacks') -File -ErrorAction SilentlyContinue | ForEach-Object { "file/$($_.Name)" }
@@ -110,8 +143,8 @@ if ($packs) {
     if ($i -ge 0) { $current = @([regex]::Matches($lines[$i], '"([^"]*)"') | ForEach-Object { $_.Groups[1].Value }) }
     if ($current -notcontains 'vanilla') { $current = @('vanilla') + $current }
     # Each pack is switched on once, the first time it shows up, so turning one off (or picking another UI
-    # theme with /uitheme) sticks. The light UI theme is never switched on here. The seen list ignores version
-    # numbers, so an update of a pack you turned off stays off.
+    # theme with /uitheme) sticks. The light UI theme (Recolourful Containers, not DARK) is never switched on here.
+    # The seen list ignores version numbers, so an update of a pack you turned off stays off.
     $seenFile = Join-Path $target 'emp_resourcepacks_seen.txt'
     $seen = @()
     if (Test-Path $seenFile) { $seen = @(Get-Content $seenFile) }
@@ -133,12 +166,21 @@ if ($packs) {
     if ($fa -ge 0 -and $pe -ge 0 -and $pe -lt $fa) {
         $item = $list[$pe]; $list.RemoveAt($pe); $list.Insert($fa, $item); $moved = $true
     }
+    # Dark theme layering, bottom to top: Default Dark Mode < its Expansion < Recolourful Containers DARK
+    # (Recolourful styles the vanilla screens; Default Dark Mode darkens everything it doesn't cover, like EMI)
+    $order = @('(?i)default.?dark.?mode(?!.?expansion)', '(?i)dark.?mode.?expansion', '(?i)recolourful.*dark')
+    $slots = @(for ($n = 0; $n -lt $list.Count; $n++) { foreach ($rx in $order) { if ($list[$n] -match $rx) { $n; break } } })
+    if ($slots.Count -gt 1) {
+        $items = @($slots | ForEach-Object { $list[$_] })
+        $sorted = @($items | Sort-Object { $it = $_; for ($k = 0; $k -lt $order.Count; $k++) { if ($it -match $order[$k]) { return $k } } })
+        for ($k = 0; $k -lt $slots.Count; $k++) { if ($list[$slots[$k]] -ne $sorted[$k]) { $list[$slots[$k]] = $sorted[$k]; $moved = $true } }
+    }
     if ($added -or $moved) {
         $newLine = 'resourcePacks:[' + (($list | ForEach-Object { '"' + $_ + '"' }) -join ',') + ']'
         if ($i -ge 0) { $lines[$i] = $newLine } else { $lines += $newLine }
         Set-Content $opt $lines
         if ($added) { Write-Host "Enabled resource pack(s): $($added -join ', ')" }
-        if ($moved) { Write-Host 'Moved FA: Player Extension above Fresh Animations' }
+        if ($moved) { Write-Host 'Reordered resource packs (FA: Player Extension above Fresh Animations; Default Dark Mode < Expansion < Recolourful DARK)' }
     }
 }
 

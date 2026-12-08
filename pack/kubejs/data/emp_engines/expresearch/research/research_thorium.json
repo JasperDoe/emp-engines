@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Thorium (WIP)",
+  "description": "Research refining thorium into fuel.",
+  "icon": "create_new_age:thorium",
+  "x": 10,
+  "y": 5,
+  "parents": [
+    "emp_engines:the_elctric_age"
+  ],
+  "xp": 34,
+  "samples": [
+    {
+      "item": "create_new_age:thorium_ore",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 96,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_thorium"
+  ],
+  "locks": [
+    "emp_engines:lock_research_thorium"
+  ]
+}

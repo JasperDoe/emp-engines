@@ -2,26 +2,50 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "brass_age"
-	group: "F02A3E854920CEED"
+	group: "702A3E854920CEED"
 	icon: {
 		count: 1
 		id: "create:brass_casing"
 	}
-	id: "B9FAA0D099C43966"
-	order_index: 4
-	quest_links: [ ]
+	id: "39FAA0D099C43966"
+	order_index: 5
+	quest_links: [
+		{
+			id: "7A1381C4D4A77933"
+			linked_quest: "2B4F7097DF66357E"
+			shape: "circle"
+			x: 12.5d
+			y: 7.5d
+		}
+		{
+			id: "7CAA089A1183D957"
+			linked_quest: "2FC10E6C1EBC1D5E"
+			shape: "circle"
+			x: 12.5d
+			y: 2.5d
+		}
+	]
 	quests: [
 		{
 			dependencies: [
-				"99B23FA3B8E06D0D"
+				"35E4F6F50724E555"
 			]
 			icon: {
 				count: 1
 				id: "create:brass_casing"
 			}
-			id: "9DDE83C75F74BA65"
-			shape: "gear"
-			size: 2.0d
+			id: "1DDE83C75F74BA65"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "04C59249C9B8847F"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "diamond"
+			size: 1.5d
 			tasks: [
 				{
 					id: "4166EACEC3D791A4"
@@ -30,18 +54,32 @@
 					type: "gamestage"
 				}
 			]
-			x: 0.0d
-			y: 0.0d
+			x: -0.5d
+			y: 5.0d
 		}
 		{
 			dependencies: [
-				"9DDE83C75F74BA65"
+				"1DDE83C75F74BA65"
 			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:brass_casing"
+			}
 			id: "2251A18945B19799"
+			rewards: [
+				{
+					id: "728650ED79352F74"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
 			tasks: [
 				{
 					count: 8L
-					id: "C31A5A97528F6FC6"
+					id: "431A5A97528F6FC6"
 					item: {
 						count: 1
 						id: "create:brass_casing"
@@ -50,17 +88,30 @@
 				}
 			]
 			x: 2.5d
-			y: 0.0d
+			y: 5.0d
 		}
 		{
 			dependencies: [
 				"2251A18945B19799"
 			]
-			id: "909F688C9015F0C6"
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:electron_tube"
+			}
+			id: "109F688C9015F0C6"
+			rewards: [
+				{
+					id: "42028BF521E20AF5"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
 			tasks: [
 				{
 					count: 4L
-					id: "B5FDB52020C1B7AF"
+					id: "35FDB52020C1B7AF"
 					item: {
 						count: 1
 						id: "create:electron_tube"
@@ -68,18 +119,31 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: -2.0d
+			x: 5.0d
+			y: 2.5d
 		}
 		{
 			dependencies: [
 				"2251A18945B19799"
 			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:mechanical_crafter"
+			}
 			id: "0618566213779297"
+			rewards: [
+				{
+					id: "611B0452A8D206B0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
 			tasks: [
 				{
 					count: 9L
-					id: "FF54DE68833A9147"
+					id: "7F54DE68833A9147"
 					item: {
 						count: 1
 						id: "create:mechanical_crafter"
@@ -87,14 +151,27 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 0.0d
+			x: 5.0d
+			y: 7.5d
 		}
 		{
 			dependencies: [
-				"2251A18945B19799"
+				"0618566213779297"
 			]
-			id: "AD88A160457BA96D"
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:crushing_wheel"
+			}
+			id: "2D88A160457BA96D"
+			rewards: [
+				{
+					id: "64BE1EBB46E9B112"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
 			tasks: [
 				{
 					count: 2L
@@ -106,33 +183,28 @@
 					type: "item"
 				}
 			]
-			x: 4.5d
-			y: 2.0d
+			x: 5.0d
+			y: 10.5d
 		}
 		{
 			dependencies: [
-				"909F688C9015F0C6"
-			]
-			id: "FA5E2AA3C9E46332"
-			tasks: [
-				{
-					id: "1C9EB9C3C020F548"
-					item: {
-						count: 1
-						id: "create:deployer"
-					}
-					type: "item"
-				}
-			]
-			x: 6.5d
-			y: -2.0d
-		}
-		{
-			dependencies: [
-				"909F688C9015F0C6"
+				"109F688C9015F0C6"
 				"0618566213779297"
 			]
-			id: "E17A9DE819FE4B0D"
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:mechanical_arm"
+			}
+			id: "617A9DE819FE4B0D"
+			rewards: [
+				{
+					id: "2907114F88EF7EF7"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
 			tasks: [
 				{
 					id: "5C79F2B8C4204A46"
@@ -143,37 +215,30 @@
 					type: "item"
 				}
 			]
-			x: 6.5d
-			y: 0.0d
+			x: 7.5d
+			y: 5.0d
 		}
 		{
 			dependencies: [
-				"FA5E2AA3C9E46332"
+				"617A9DE819FE4B0D"
 			]
-			id: "D1D85BFBAF44A09D"
-			shape: "hexagon"
-			tasks: [
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:rotation_speed_controller"
+			}
+			id: "1D408503336B6F94"
+			rewards: [
 				{
-					count: 4L
-					id: "1E2744B2C644828F"
-					item: {
-						count: 1
-						id: "create:precision_mechanism"
-					}
-					type: "item"
+					id: "035A92E98E5BDC18"
+					type: "xp"
+					xp: 20
 				}
 			]
-			x: 8.5d
-			y: -1.0d
-		}
-		{
-			dependencies: [
-				"E17A9DE819FE4B0D"
-			]
-			id: "1D408503336B6F94"
+			shape: "circle"
 			tasks: [
 				{
-					id: "D6672C2D9E28937C"
+					id: "56672C2D9E28937C"
 					item: {
 						count: 1
 						id: "create:rotation_speed_controller"
@@ -181,8 +246,47 @@
 					type: "item"
 				}
 			]
-			x: 8.5d
-			y: 1.0d
+			x: 10.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"109F688C9015F0C6"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:brass_funnel"
+			}
+			id: "78DDEE12568A6CA8"
+			rewards: [
+				{
+					id: "2BE22DFC675E04FF"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "14001A1D9101360B"
+					item: {
+						count: 1
+						id: "create:brass_funnel"
+					}
+					type: "item"
+				}
+				{
+					id: "6BB01F05BCA86CD7"
+					item: {
+						count: 1
+						id: "create:brass_tunnel"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
 		}
 	]
 }

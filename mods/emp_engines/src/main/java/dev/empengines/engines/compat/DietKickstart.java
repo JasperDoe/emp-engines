@@ -22,7 +22,7 @@ public final class DietKickstart {
             Class.forName("net.appleseed.appleseed.common.data.food.FoodNutritionAutoCalculator")
                     .getMethod("calculateAllAsync", MinecraftServer.class, boolean.class)
                     .invoke(null, server, false);
-            EmpyreanEngines.LOGGER.info("Started Diet's food nutrition calculation (modded foods)");
+            EmpyreanEngines.LOGGER.debug("Started Diet's food nutrition calculation (modded foods)");
         } catch (Throwable t) {
             EmpyreanEngines.LOGGER.warn("Couldn't start Diet's food nutrition calculation; run /reload once to do it by hand", t);
         }

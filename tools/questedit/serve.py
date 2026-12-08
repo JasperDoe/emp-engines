@@ -14,7 +14,7 @@ moddev build folder or your .minecraft folder). The index is cached in
 tools/questedit/.cache and rebuilt when a jar changes. Nothing leaves your computer; the
 server only listens on 127.0.0.1.
 """
-import argparse, glob, hashlib, http.server, io, json, os, re, shutil, sys, threading, time
+import argparse, glob, hashlib, http.server, importlib, io, json, os, re, shutil, sys, threading, time
 import urllib.parse, webbrowser, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -305,6 +305,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if origin and not re.match(r"^http://(127\.0\.0\.1|localhost):\d+$", origin):
             return self.send(403, {"ok": False, "message": "refused: not from the editor page"})
         try:
+            importlib.reload(build_quests)   # pick up changes to build_quests.py without restarting the editor
             n = int(self.headers.get("Content-Length", "0"))
             book = json.loads(self.rfile.read(n).decode("utf-8"))
             bad = build_quests.problems(book)

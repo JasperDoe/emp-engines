@@ -1,0 +1,11 @@
+{
+  "id": "emp_engines:auto_cluttered_bicycle_with_flowers_x",
+  "name": "Bicycle with Flowers",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:bicycle_with_flowers_blue",
+    "cluttered:bicycle_with_flowers_pink",
+    "cluttered:bicycle_with_flowers_purple",
+    "cluttered:bicycle_with_flowers_yellow"
+  ]
+}

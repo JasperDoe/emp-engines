@@ -1,0 +1,23 @@
+{
+  "id": "emp_engines:auto_loconautics_x_ribbed_boiler_body",
+  "name": "Ribbed Boiler Body",
+  "type": "remi:group",
+  "contents": [
+    "loconautics:black_ribbed_boiler_body",
+    "loconautics:blue_ribbed_boiler_body",
+    "loconautics:brown_ribbed_boiler_body",
+    "loconautics:cyan_ribbed_boiler_body",
+    "loconautics:gray_ribbed_boiler_body",
+    "loconautics:green_ribbed_boiler_body",
+    "loconautics:light_blue_ribbed_boiler_body",
+    "loconautics:light_gray_ribbed_boiler_body",
+    "loconautics:lime_ribbed_boiler_body",
+    "loconautics:magenta_ribbed_boiler_body",
+    "loconautics:orange_ribbed_boiler_body",
+    "loconautics:pink_ribbed_boiler_body",
+    "loconautics:purple_ribbed_boiler_body",
+    "loconautics:red_ribbed_boiler_body",
+    "loconautics:white_ribbed_boiler_body",
+    "loconautics:yellow_ribbed_boiler_body"
+  ]
+}

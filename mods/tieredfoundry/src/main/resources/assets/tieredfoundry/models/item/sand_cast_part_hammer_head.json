@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "tieredfoundry:item/sand_cast_hammer_head"
+    "layer0": "tieredfoundry:item/sand_cast_part_hammer_head"
   }
 }

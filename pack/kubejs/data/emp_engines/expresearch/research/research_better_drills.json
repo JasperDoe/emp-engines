@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Harder Drills",
+  "description": "Research faster, stronger drills.",
+  "icon": "createoreexcavation:diamond_drill",
+  "x": 7,
+  "y": 2,
+  "parents": [
+    "emp_engines:research_drilling_machine"
+  ],
+  "xp": 30,
+  "samples": [
+    {
+      "item": "createoreexcavation:drill",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 48,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_better_drills"
+  ],
+  "locks": [
+    "emp_engines:lock_research_better_drills"
+  ]
+}

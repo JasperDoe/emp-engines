@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "emp_engines"
+    }
+  ],
+  "type": "tieredfoundry:casting",
+  "block": "table",
+  "pattern": "plate",
+  "fluid": {
+    "tag": "c:molten_diamond",
+    "amount": 90
+  },
+  "result": {
+    "id": "emp_engines:diamond_plate",
+    "count": 1
+  }
+}

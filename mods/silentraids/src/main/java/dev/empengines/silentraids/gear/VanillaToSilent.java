@@ -132,7 +132,7 @@ public final class VanillaToSilent {
                 }
             }
             conversions = Map.copyOf(map);
-            SilentRaids.LOGGER.info("{} vanilla items convert to Silent Gear", map.size());
+            SilentRaids.LOGGER.debug("{} vanilla items convert to Silent Gear", map.size());
         }
     }
 

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "tieredfoundry:item/sand_cast_adze_head"
+    "layer0": "tieredfoundry:item/sand_cast_part_shovel_head"
   }
 }

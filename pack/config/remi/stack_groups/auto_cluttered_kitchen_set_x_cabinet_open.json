@@ -1,0 +1,12 @@
+{
+  "id": "emp_engines:auto_cluttered_kitchen_set_x_cabinet_open",
+  "name": "Open Cabinet",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:kitchen_set_brown_cabinet_open",
+    "cluttered:kitchen_set_pink_cabinet_open",
+    "cluttered:kitchen_set_purple_cabinet_open",
+    "cluttered:kitchen_set_white_cabinet_open",
+    "cluttered:kitchen_set_yellow_cabinet_open"
+  ]
+}

@@ -2,19 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "BCB",
+    "LCL",
     "CGC",
-    "BCB"
+    "LML"
   ],
   "key": {
-    "B": {
-      "item": "minecraft:bricks"
+    "L": {
+      "tag": "emp_engines:low_heat_mechanisms"
     },
     "C": {
       "tag": "c:ingots/copper"
     },
     "G": {
       "item": "minecraft:glass_pane"
+    },
+    "M": {
+      "item": "tieredfoundry:melter"
     }
   },
   "result": {

@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Mysticism: Enchanting",
+  "description": "Research the enchanting table.",
+  "icon": "minecraft:enchanting_table",
+  "x": 3,
+  "y": 5,
+  "parents": [
+    "emp_engines:age_of_metalurgy"
+  ],
+  "xp": 15,
+  "samples": [
+    {
+      "item": "researchenchanting:research_notes",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 32,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:myticsinm"
+  ],
+  "locks": [
+    "emp_engines:lock_myticsinm"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "the_ruins"
+	group: "1692EDFE2DE3589D"
+	icon: {
+		count: 1
+		id: "minecraft:mossy_cobblestone"
+	}
+	id: "1DE6F912538C2B8D"
+	order_index: 19
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "minecraft:mossy_cobblestone"
+			}
+			id: "2B356581CCFBDEF7"
+			rewards: [
+				{
+					id: "1F893CE48E4275B6"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "7458D2ABF0E1BC4E"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2B356581CCFBDEF7"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:rail"
+			}
+			id: "108FE25DAFC7FA45"
+			rewards: [
+				{
+					id: "606B33B5988458B6"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "0117A8C256F0D429"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"2B356581CCFBDEF7"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:chest"
+			}
+			id: "653060F8B2E30B87"
+			rewards: [
+				{
+					id: "73EE2EEF0AF0BE28"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "1D15832E54EB300F"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"2B356581CCFBDEF7"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:spawner"
+			}
+			id: "0A2782BBE01CF4BF"
+			rewards: [
+				{
+					id: "470C2467D1461D16"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "52B5263479A4A1EA"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+	]
+}

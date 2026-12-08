@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:sophisticated_shulkers",
+  "name": "Sophisticated Shulker Boxes",
+  "type": "remi:group",
+  "regexes": [
+    "sophisticatedstorage:([a-z]+_)?shulker_box"
+  ],
+  "priority": 16
+}

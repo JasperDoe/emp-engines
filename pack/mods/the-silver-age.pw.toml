@@ -1,0 +1,13 @@
+name = "The Silver Age"
+filename = "thesilverage-neoforge-1.21.1-1.4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/LEHsZZ4j/versions/Wvrwu9GP/thesilverage-neoforge-1.21.1-1.4.0.jar"
+hash-format = "sha512"
+hash = "3d32e8e66b15d4d8cfde3374b5934c150d8da480a3f40070f489a72b0309d1e73d50801874e94bc6e5847309459818594cad5e6ec189015dbc377bace6bd39e7"
+
+[update]
+[update.modrinth]
+mod-id = "LEHsZZ4j"
+version = "Wvrwu9GP"

@@ -1,0 +1,989 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "reserach_overiview"
+	group: ""
+	icon: {
+		count: 1
+		id: "expresearch:research_table"
+	}
+	id: "4CDFADB861F0D0E3"
+	order_index: 23
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"1769D683F9724BA9"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createmechanisms:wooden_mechanism"
+			}
+			id: "62C3E3177AAB48D1"
+			invisible: true
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "279CE8175ED79AF8"
+					stage: "emp_engines:andesite_age"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 2.5d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"62C3E3177AAB48D1"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:large_water_wheel"
+			}
+			id: "7864D521B767055B"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "0C6FFFA403493AAE"
+					stage: "emp_engines:research_large_water_wheel"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "silentgear:hammer"
+			}
+			id: "1769D683F9724BA9"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "79944F23B3E3678A"
+					stage: "emp_engines:adcaned_tools"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"162BB17DC4A36E53"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_controller"
+			}
+			id: "08819E8E5C3895C4"
+			invisible: true
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1C1959EF69FC73AD"
+					stage: "emp_engines:age_of_metalurgy"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 7.5d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"08819E8E5C3895C4"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_agitator"
+			}
+			id: "0E5A34E548DB4643"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "5AF2EDC199E41F1C"
+					stage: "emp_engines:research_foundry_alloying"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 10.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"4515EC5C5920E3A4"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:lava_heater"
+			}
+			id: "5EBD213FB8A31B12"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "06F06E09CE0DDA9B"
+					stage: "emp_engines:research_lava_heater"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 10.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"08819E8E5C3895C4"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "minecraft:enchanting_table"
+			}
+			id: "50C3BE6F38A1B6FF"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "6A141EAF631B93AF"
+					stage: "emp_engines:myticsinm"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 7.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"50C3BE6F38A1B6FF"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "apotheosis:sigil_of_socketing"
+			}
+			id: "2BE747F907269C6D"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "2159AF2A4301CAF7"
+					stage: "emp_engines:research_gems"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 7.5d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"2BE747F907269C6D"
+				"62F07309AFA13364"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "apotheosis:gem_cutting_table"
+			}
+			id: "4B939448DD719B85"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "24CA8B3FFC03C2ED"
+					stage: "emp_engines:research_gem_cutting"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 10.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"4B939448DD719B85"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "apotheosis:reforging_table"
+			}
+			id: "275882C4AC750771"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "5642AA6AC677C212"
+					stage: "emp_engines:research_affixes"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 10.0d
+			y: 17.5d
+		}
+		{
+			dependencies: [
+				"0E5A34E548DB4643"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:precision_mechanism"
+			}
+			id: "62F07309AFA13364"
+			invisible: true
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "35A5CA35AB001940"
+					stage: "emp_engines:brass_age"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 12.5d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"62F07309AFA13364"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:mechanical_crafter"
+			}
+			id: "3ABF1209A4F70D69"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "5592C6BBE8540B03"
+					stage: "emp_engines:research_mechanical_crafter"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 12.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"62F07309AFA13364"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:mechanical_arm"
+			}
+			id: "5F9C9E4C15415B45"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "6D307A87B9318FEC"
+					stage: "emp_engines:research_mechanical_arm"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 12.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"62F07309AFA13364"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:crushing_wheel"
+			}
+			id: "38297568DA748954"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "43A57EE62F541253"
+					stage: "emp_engines:research_crushing_wheels"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 15.0d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"62F07309AFA13364"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:steam_engine"
+			}
+			id: "65D53B3B03BA4D86"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "065BD872A8B434B5"
+					stage: "emp_engines:steam_engines"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 17.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"62F07309AFA13364"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createoreexcavation:vein_finder"
+			}
+			id: "3B51D0C6371378BB"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "47AEFECBC017F430"
+					stage: "emp_engines:renewnabe_resources"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 15.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"3B51D0C6371378BB"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createoreexcavation:drilling_machine"
+			}
+			id: "69A0405431F3BFBD"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "23117B2DFE8D6085"
+					stage: "emp_engines:research_drilling_machine"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 15.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"69A0405431F3BFBD"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createoreexcavation:diamond_drill"
+			}
+			id: "65BB0253FD1E4937"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "0B6A0E614CCF2050"
+					stage: "emp_engines:research_better_drills"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 17.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"0FC326C5A280CA2E"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createaddition:alternator"
+			}
+			id: "442F185683F285BD"
+			invisible: true
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "65A4156B8C4DB32B"
+					stage: "emp_engines:the_elctric_age"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 25.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"442F185683F285BD"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createaddition:modular_accumulator"
+			}
+			id: "0FD66D5BC45C2F24"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "6BA2B95FDA978B91"
+					stage: "emp_engines:research_accumulator"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 27.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"0FD66D5BC45C2F24"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createaddition:tesla_coil"
+			}
+			id: "7D9FA7F98862D08B"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "4BAB8DF0EF6B37B6"
+					stage: "emp_engines:research_tesla_coil"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 29.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"442F185683F285BD"
+				"2F217DD47B1C6204"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create_new_age:heat_pipe"
+			}
+			id: "08B5A636DEB3945A"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "5730402933A6BCD0"
+					stage: "emp_engines:research_heat_pipes"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 25.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"08B5A636DEB3945A"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:fire_bricks"
+			}
+			id: "349471D186200FFB"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "17107B3779EDD4F8"
+					stage: "emp_engines:research_tier3_foundry"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 25.0d
+			y: -0.5d
+		}
+		{
+			dependencies: [
+				"442F185683F285BD"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create_new_age:thorium"
+			}
+			id: "71C153222AF81C4B"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "315B204635C0A6EE"
+					stage: "emp_engines:research_thorium"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 25.0d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"71C153222AF81C4B"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create_new_age:reactor_rod"
+			}
+			id: "639FC799265EF4CA"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "0FDD57B6D29E8C31"
+					stage: "emp_engines:nuclear_reactors"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 25.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"62C3E3177AAB48D1"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "simulated:physics_assembler"
+			}
+			id: "5546A672A86D4F65"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "26EA9999393AE149"
+					stage: "emp_engines:research_vessels"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 2.5d
+			y: 20.0d
+		}
+		{
+			dependencies: [
+				"5546A672A86D4F65"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "let_it_walk:walker_core"
+			}
+			id: "7F0BBF451D7E0E5C"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "3732876B995096A2"
+					stage: "emp_engines:research_walkers"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 2.5d
+			y: 22.5d
+		}
+		{
+			dependencies: [
+				"7F0BBF451D7E0E5C"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "let_it_walk:remote_pilot_controller"
+			}
+			id: "275836BE2B03FCE5"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "353310E8004DD236"
+					stage: "emp_engines:research_remote_pilot"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 2.5d
+			y: 25.0d
+		}
+		{
+			dependencies: [
+				"7F0BBF451D7E0E5C"
+				"162BB17DC4A36E53"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "let_it_walk:jet_foot"
+			}
+			id: "34E6C7034631907D"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "29FDC3325CEA047E"
+					stage: "emp_engines:research_walker_feet"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 5.0d
+			y: 22.5d
+		}
+		{
+			dependencies: [
+				"62F07309AFA13364"
+				"7E0D6CCF6D85AA7A"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "aeronautics:smart_propeller"
+			}
+			id: "53CBAFDC42CDC6ED"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "053D78E27A4CC2E5"
+					stage: "emp_engines:research_smart_propellers"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 12.5d
+			y: 20.0d
+		}
+		{
+			dependencies: [
+				"38297568DA748954"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "offroad:borehead_bearing"
+			}
+			id: "4B795BC10E32582C"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "5849A48EFB864919"
+					stage: "emp_engines:research_borehead"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 15.0d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"442F185683F285BD"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "minecraft:nether_star"
+			}
+			id: "2013A11A9D7C490D"
+			invisible: true
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "41CB5CF5E95CD2DA"
+					stage: "emp_engines:exotics_age"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 30.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"5546A672A86D4F65"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "aeronautics:propeller_bearing"
+			}
+			id: "7E0D6CCF6D85AA7A"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "2CC7C6962BDD0C7A"
+					stage: "emp_engines:basic_propulsion"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 7.5d
+			y: 20.0d
+		}
+		{
+			dependencies: [
+				"62F07309AFA13364"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "emp_engines:vector_planar_computer"
+			}
+			id: "0FC326C5A280CA2E"
+			invisible: true
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "0DB319E52D15D232"
+					stage: "emp_engines:exploration_age"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 20.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"0FC326C5A280CA2E"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "aeronautics:levitite"
+			}
+			id: "589A9F9026F32AE7"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "2B8E2CDBCE2FA02D"
+					stage: "emp_engines:research_levitite"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 20.0d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"0FC326C5A280CA2E"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create_riftborne:pulse_drive"
+			}
+			id: "28D6F182D3012FAD"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "344246FE5A937D20"
+					stage: "emp_engines:research_riftborne"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 20.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"62C3E3177AAB48D1"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createmechanisms:fluid_mechanism"
+			}
+			id: "162BB17DC4A36E53"
+			invisible: true
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "76BA48D35AD967E7"
+					stage: "emp_engines:age_of_copper"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 5.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"162BB17DC4A36E53"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:hose_pulley"
+			}
+			id: "7742CB8A327A173A"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "567CC3A646A35584"
+					stage: "emp_engines:rope_hose"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 5.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"62F07309AFA13364"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "createmechanisms:heat_mechanism"
+			}
+			id: "4515EC5C5920E3A4"
+			invisible: true
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "75C558636B154A07"
+					stage: "emp_engines:research_heat_components"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 10.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"5EBD213FB8A31B12"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "tieredfoundry:foundry_glass"
+			}
+			id: "2F217DD47B1C6204"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "6A72BC5FA110AE36"
+					stage: "emp_engines:research_t2_foundry"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 10.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"65D53B3B03BA4D86"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:blaze_burner"
+			}
+			id: "0C7840842BB786B2"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "50F7354B4454E222"
+					stage: "emp_engines:research_blaze_burners"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 17.5d
+			y: 15.0d
+		}
+		{
+			dependencies: [
+				"0C7840842BB786B2"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				count: 1
+				id: "create:blaze_cake"
+			}
+			id: "1D9E0BA7DD1C325C"
+			invisible: true
+			shape: "circle"
+			tasks: [
+				{
+					id: "587D982DBC5B05F8"
+					stage: "emp_engines:research_superheated"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 17.5d
+			y: 17.5d
+		}
+	]
+}

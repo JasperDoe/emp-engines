@@ -23,8 +23,9 @@ public class ControllerMenu extends AbstractContainerMenu {
     public static final int COLS = 3, ROWS = 5, VISIBLE = COLS * ROWS;
     public static final int WIDTH = 176, HEIGHT = 216;   // vanilla container width
     public static final int INV_X = 8, INV_Y = 134, HOTBAR_Y = 192;
-    public static final int FUEL_X = 135, FUEL_Y = 18;
-    public static final int GRID_X = 8, GRID_Y = 18;
+    // fuel (or the lava gauge) in one column on the left, then the melting grid
+    public static final int FUEL_X = 8, FUEL_Y = 18;
+    public static final int GRID_X = 30, GRID_Y = 18;
 
     public final ControllerBlockEntity be;
     private int scroll;
@@ -41,7 +42,7 @@ public class ControllerMenu extends AbstractContainerMenu {
         for (int i = 0; i < VISIBLE; i++) addSlot(new MeltSlot(dummy, i, meltX(i % COLS), meltY(i / COLS)));
         meltEnd = slots.size();
         for (int i = 0; i < ControllerBlockEntity.FUEL_SLOTS; i++) {
-            addSlot(new SlotItemHandler(be.fuel(), i, FUEL_X + (i % 2) * 18, FUEL_Y + (i / 2) * 18) {
+            addSlot(new SlotItemHandler(be.fuel(), i, FUEL_X, FUEL_Y + i * 18) {
                 @Override public boolean isActive() { return be.isFormed() && be.showsSolid(); }
             });
         }

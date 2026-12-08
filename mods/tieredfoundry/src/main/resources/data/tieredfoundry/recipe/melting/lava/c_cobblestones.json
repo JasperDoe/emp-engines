@@ -1,0 +1,11 @@
+{
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "tag": "c:cobblestones"
+  },
+  "result": {
+    "id": "minecraft:lava",
+    "amount": 100
+  },
+  "temperature": 1300
+}

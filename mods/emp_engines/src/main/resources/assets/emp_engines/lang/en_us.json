@@ -49,5 +49,13 @@
   "gui.emp_engines.console.nav_slot": "Nav data",
   "biome.emp_engines.sky_desert": "Sky Desert",
   "biome.emp_engines.sky_jungle": "Sky Jungle",
-  "message.emp_engines.sky_village_protected": "Sky villages can't be broken or built on."
+  "message.emp_engines.sky_village_protected": "Sky villages can't be broken or built on.",
+  "message.emp_engines.gun_locked": "You haven't learned to build %s yet: find its class blueprint out in the world",
+  "message.emp_engines.research_loot_only": "This is only found as a blueprint in chests out in the world",
+  "item.emp_engines.diamond_plate": "Diamond Plate",
+  "item.emp_engines.netherite_plate": "Netherite Plate",
+  "item.emp_engines.copper_dust": "Copper Dust",
+  "item.emp_engines.zinc_dust": "Zinc Dust",
+  "item.emp_engines.brass_dust": "Brass Dust",
+  "message.emp_engines.high_winds": "High winds! Get under a roof or into a ship"
 }

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "pointblank"
+    }
+  ],
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "item": "pointblank:gunmetal_nugget"
+  },
+  "result": {
+    "id": "tieredfoundry:molten_gun_metal",
+    "amount": 10
+  },
+  "temperature": 1100
+}

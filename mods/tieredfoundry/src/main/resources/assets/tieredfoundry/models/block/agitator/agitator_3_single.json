@@ -1,0 +1,13 @@
+{
+  "loader": "neoforge:obj",
+  "model": "tieredfoundry:models/block/agitator/agitator_3_single.obj",
+  "flip_v": true,
+  "emissive_ambient": false,
+  "automatic_culling": false,
+  "shade_quads": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "texture": "tieredfoundry:block/agitator",
+    "particle": "tieredfoundry:block/agitator"
+  }
+}

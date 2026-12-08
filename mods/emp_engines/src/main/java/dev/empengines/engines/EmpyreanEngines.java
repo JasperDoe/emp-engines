@@ -18,6 +18,7 @@ public final class EmpyreanEngines {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public EmpyreanEngines(IEventBus modBus, ModContainer container) {
+        LOGGER.info("Empyrean Engines {}", container.getModInfo().getVersion());
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         ModRegistry.register(modBus);
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() ->
@@ -30,6 +31,7 @@ public final class EmpyreanEngines {
         NeoForge.EVENT_BUS.register(dev.empengines.engines.portal.NetherKeys.class);
         NeoForge.EVENT_BUS.register(dev.empengines.engines.compat.DietKickstart.class);
         NeoForge.EVENT_BUS.register(dev.empengines.engines.sky.SkyVillageProtection.class);
+        NeoForge.EVENT_BUS.register(dev.empengines.engines.wind.HighWinds.class);
     }
 
     public static ResourceLocation id(String path) {

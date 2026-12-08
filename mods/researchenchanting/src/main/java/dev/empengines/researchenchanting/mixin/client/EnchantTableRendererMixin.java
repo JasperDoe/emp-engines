@@ -84,7 +84,7 @@ public abstract class EnchantTableRendererMixin {
 
         // rune circle on the ground around the table
         float turn = time * 0.25F + (enchanting ? p * p * 360 : 0);
-        float size = 2.0F - e * 0.4F;
+        float size = 1.4F - e * 0.3F;
         pose.pushPose();
         pose.translate(0.5, 0.02, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(turn));

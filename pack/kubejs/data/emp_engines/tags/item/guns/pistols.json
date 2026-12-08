@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "pointblank:glock17",
+      "required": false
+    },
+    {
+      "id": "pointblank:glock18",
+      "required": false
+    },
+    {
+      "id": "pointblank:m9",
+      "required": false
+    },
+    {
+      "id": "pointblank:m1911a1",
+      "required": false
+    },
+    {
+      "id": "pointblank:p30l",
+      "required": false
+    },
+    {
+      "id": "pointblank:usp45",
+      "required": false
+    },
+    {
+      "id": "pointblank:tti_viper",
+      "required": false
+    },
+    {
+      "id": "pointblank:deserteagle",
+      "required": false
+    },
+    {
+      "id": "pointblank:rhino",
+      "required": false
+    }
+  ]
+}

@@ -21,12 +21,16 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * A foundry block that links to a controller: floor heaters and ducts, and wall drains. Its textures follow the
+ * A foundry block that links to a controller: floor heaters and ducts, and wall parts (fluid I/O ports, hatches). Its textures follow the
  * foundry's tier (TIER) and whether it is burning (LIT).
  */
 public class PartBlock extends Block implements EntityBlock {
-    public enum Kind { SOLID_HEATER, LAVA_HEATER, AIR_DUCT, DRAIN;
+    public enum Kind { SOLID_HEATER, LAVA_HEATER, AIR_DUCT, DRAIN, ITEM_HATCH, ADDITIVE_INPUT;
         public boolean heater() { return this == SOLID_HEATER || this == LAVA_HEATER; }
+        /** Parts that sit in the wall ring (not the floor): fluid I/O ports (DRAIN) and the input hatches. */
+        public boolean wallPart() { return this == DRAIN || this == ITEM_HATCH || this == ADDITIVE_INPUT; }
+        /** Parts a player can drop items into by hand. */
+        public boolean takesItems() { return this == SOLID_HEATER || this == ITEM_HATCH || this == ADDITIVE_INPUT; }
     }
 
     public final Kind kind;
@@ -56,12 +60,9 @@ public class PartBlock extends Block implements EntityBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof PartBlockEntity part)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (kind == Kind.SOLID_HEATER && !stack.isEmpty()) {
+        if (kind.takesItems() && !stack.isEmpty()) {
             IItemHandler h = part.items();
-            if (h == null) {
-                if (!level.isClientSide) player.displayClientMessage(Component.translatable("message.tieredfoundry.not_linked"), true);
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
-            }
+            if (h == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (level.isClientSide) return ItemInteractionResult.SUCCESS;
             ItemStack left = ItemHandlerHelper.insertItemStacked(h, stack.copy(), false);
             if (left.getCount() == stack.getCount()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -77,11 +78,12 @@ public class PartBlock extends Block implements EntityBlock {
 
     @Override
     protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        // any linked part opens the controller's screen
-        if (!(level.getBlockEntity(pos) instanceof PartBlockEntity part) || part.controller() == null) return net.minecraft.world.InteractionResult.PASS;
-        if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+        // Only the controller opens the foundry screen. A fluid port says what it does where it sits.
+        if (kind != Kind.DRAIN) return net.minecraft.world.InteractionResult.PASS;
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof PartBlockEntity part) {
             ControllerBlockEntity c = part.controller();
-            sp.openMenu(c, buf -> buf.writeBlockPos(c.getBlockPos()));
+            String key = c == null ? "not_linked" : part.lavaLevel(c) ? "port_lava" : "port_molten";
+            player.displayClientMessage(Component.translatable("message.tieredfoundry." + key), true);
         }
         return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
     }

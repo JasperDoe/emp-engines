@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Remote Piloting",
+  "description": "Research steering a walker from a distance.",
+  "icon": "let_it_walk:remote_pilot_controller",
+  "x": 1,
+  "y": 10,
+  "parents": [
+    "emp_engines:research_walkers"
+  ],
+  "xp": 8,
+  "samples": [
+    {
+      "item": "let_it_walk:pilot_controls",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 8,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_remote_pilot"
+  ],
+  "locks": [
+    "emp_engines:lock_research_remote_pilot"
+  ]
+}

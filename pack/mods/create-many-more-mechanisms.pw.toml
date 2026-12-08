@@ -1,0 +1,13 @@
+name = "Create Many More Mechanisms"
+filename = "createmechanisms-3.2.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "489da9486a99ba46d5eb503aac619464bae25523"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9061250
+project-id = 1218144

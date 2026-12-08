@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_emerald",
+  "name": "Emerald Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?emerald_ore"
+  ],
+  "priority": 30
+}

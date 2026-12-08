@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:bat_monolith",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 140,
+    "separation": 95,
+    "salt": 63515397,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

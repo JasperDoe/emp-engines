@@ -1,0 +1,14 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "quest"
+	group: "1692EDFE2DE3589D"
+	icon: {
+		count: 1
+		id: "minecraft:book"
+	}
+	id: "2F7486FCDC63B81A"
+	order_index: 21
+	quest_links: [ ]
+	quests: [ ]
+}

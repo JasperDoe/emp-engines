@@ -1,0 +1,14 @@
+{
+  "category": "emp_engines:armory",
+  "title": "Marksman Rifles",
+  "description": "Lets your team build marksman rifles at the Point Blank workstation. Found only as a blueprint in chests out in the world.",
+  "icon": "pointblank:mk14ebr",
+  "x": 2,
+  "y": 1,
+  "parents": [],
+  "xp": 0,
+  "samples": [],
+  "locks": [
+    "emp_engines:guns_marksman"
+  ]
+}

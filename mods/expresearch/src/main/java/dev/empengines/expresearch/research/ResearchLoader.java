@@ -27,7 +27,7 @@ public final class ResearchLoader {
                     .resultOrPartial(err -> ExpResearch.LOGGER.error("Bad research category {}: {}", id, err))
                     .ifPresent(c -> out.put(id, c)); });
             ResearchRegistry.setCategories(out);
-            ExpResearch.LOGGER.info("Loaded {} research categories", out.size());
+            ExpResearch.LOGGER.debug("Loaded {} research categories", out.size());
         }
     }
 
@@ -41,7 +41,7 @@ public final class ResearchLoader {
                     .resultOrPartial(err -> ExpResearch.LOGGER.error("Bad research {}: {}", id, err))
                     .ifPresent(n -> out.put(id, n)); });
             ResearchRegistry.setNodes(out);
-            ExpResearch.LOGGER.info("Loaded {} research nodes", out.size());
+            ExpResearch.LOGGER.debug("Loaded {} research nodes", out.size());
             ResearchService.resyncAll();
         }
     }

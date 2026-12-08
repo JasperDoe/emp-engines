@@ -1,0 +1,12 @@
+{
+  "id": "emp_engines:auto_cluttered_kitchen_set_x_counter_outer_corner_left",
+  "name": "Outer Left Counter",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:kitchen_set_brown_counter_outer_corner_left",
+    "cluttered:kitchen_set_pink_counter_outer_corner_left",
+    "cluttered:kitchen_set_purple_counter_outer_corner_left",
+    "cluttered:kitchen_set_white_counter_outer_corner_left",
+    "cluttered:kitchen_set_yellow_counter_outer_corner_left"
+  ]
+}

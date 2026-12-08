@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "betterdungeons:spider_dungeon",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 596523129,
+    "spacing": 44,
+    "separation": 22,
+    "type": "minecraft:random_spread",
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

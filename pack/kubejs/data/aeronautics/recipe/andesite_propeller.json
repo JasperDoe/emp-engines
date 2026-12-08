@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "M": {
+      "tag": "emp_engines:crude_mechanisms"
+    }
+  },
+  "pattern": [
+    " P",
+    "MC",
+    " S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeronautics:andesite_propeller"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tieredfoundry:horse_glue"
+    },
+    {
+      "item": "tieredfoundry:deer_glue"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "result": {
+    "id": "tieredfoundry:animal_glue",
+    "count": 1
+  }
+}

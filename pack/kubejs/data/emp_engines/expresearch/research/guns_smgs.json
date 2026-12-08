@@ -1,0 +1,14 @@
+{
+  "category": "emp_engines:armory",
+  "title": "Submachine Guns",
+  "description": "Lets your team build submachine guns at the Point Blank workstation. Found only as a blueprint in chests out in the world.",
+  "icon": "pointblank:mp5",
+  "x": 1,
+  "y": 0,
+  "parents": [],
+  "xp": 0,
+  "samples": [],
+  "locks": [
+    "emp_engines:guns_smgs"
+  ]
+}

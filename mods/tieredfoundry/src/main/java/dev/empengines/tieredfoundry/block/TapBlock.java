@@ -27,7 +27,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * A tap on the outside of a drain (or any tank), pouring down into the block below. Click it or give it a redstone
+ * A tap on the outside of a fluid port (or any tank), pouring down into the block below. Click it or give it a redstone
  * pulse to pour; it stops when the cast below is full or the source runs dry. FACING points away from the source.
  */
 public class TapBlock extends HorizontalDirectionalBlock implements EntityBlock {
@@ -35,11 +35,11 @@ public class TapBlock extends HorizontalDirectionalBlock implements EntityBlock 
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
 
     static {
-        // The Tinkers faucet model faces the source to the south: x 4..12, y 4..10, z 10..16
-        SHAPES.put(Direction.NORTH, box(4, 4, 10, 12, 10, 16));
-        SHAPES.put(Direction.SOUTH, box(4, 4, 0, 12, 10, 6));
-        SHAPES.put(Direction.EAST, box(0, 4, 4, 6, 10, 12));
-        SHAPES.put(Direction.WEST, box(10, 4, 4, 16, 10, 12));
+        // The iron spout model (block/tap) has its source to the south: x 3..13, y 2..13, z 8..16
+        SHAPES.put(Direction.NORTH, box(3, 2, 8, 13, 13, 16));
+        SHAPES.put(Direction.SOUTH, box(3, 2, 0, 13, 13, 8));
+        SHAPES.put(Direction.EAST, box(0, 2, 3, 8, 13, 13));
+        SHAPES.put(Direction.WEST, box(8, 2, 3, 16, 13, 13));
     }
 
     public TapBlock(Properties p) {

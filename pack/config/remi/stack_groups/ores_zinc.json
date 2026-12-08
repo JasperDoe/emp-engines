@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_zinc",
+  "name": "Zinc Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?zinc_ore"
+  ],
+  "priority": 30
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "KMK",
+    "KCK"
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "K": {
+      "tag": "c:ingots/iron"
+    },
+    "M": {
+      "item": "let_it_walk:stabilization_module"
+    },
+    "C": {
+      "item": "let_it_walk:klaxium_casing"
+    }
+  },
+  "result": {
+    "id": "let_it_walk:walker_core",
+    "count": 1
+  }
+}

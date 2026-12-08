@@ -1,0 +1,10 @@
+{
+  "id": "emp_engines:apotheosis_charms",
+  "name": "Potion Charms",
+  "type": "remi:group",
+  "contents": [
+    "apotheosis:potion_charm",
+    "apotheosis:potion_charm_glow",
+    "apotheosis:potion_charm_broke"
+  ]
+}

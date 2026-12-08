@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "wabi_sabi_structures:effigy_patch_jungle",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "random_spread",
+    "spacing": 14,
+    "separation": 8,
+    "salt": 31976610,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

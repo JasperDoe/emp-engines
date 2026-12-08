@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Set;
 
 /**
- * Research Table: one input slot (blank blueprint) and one output slot (researched blueprint).
+ * Research Table: one input slot (anything in item tag expresearch:research_blueprints) and one output slot (researched blueprint).
  * Items in the slots are returned to the player when the screen closes, like a crafting table.
  */
 public class ResearchTableMenu extends AbstractContainerMenu {
@@ -45,7 +45,7 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         this.pos = pos;
         addSlot(new Slot(table, INPUT, INPUT_X, INPUT_Y) {
             @Override
-            public boolean mayPlace(ItemStack stack) { return stack.is(ModRegistry.BLUEPRINT.get()); }
+            public boolean mayPlace(ItemStack stack) { return stack.is(ModRegistry.RESEARCH_BLUEPRINTS); }
         });
         addSlot(new Slot(table, OUTPUT, OUTPUT_X, OUTPUT_Y) {
             @Override
@@ -66,7 +66,7 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         Component problem = null;
         if (unlocked.contains(id)) problem = Component.translatable("expresearch.msg.already_known");
         else if (!ResearchService.parentsMet(node, unlocked)) problem = Component.translatable("expresearch.msg.needs_parents");
-        else if (!table.getItem(INPUT).is(ModRegistry.BLUEPRINT.get())) problem = Component.translatable("expresearch.msg.needs_blueprint");
+        else if (!table.getItem(INPUT).is(ModRegistry.RESEARCH_BLUEPRINTS)) problem = Component.translatable("expresearch.msg.needs_blueprint");
         else if (!table.getItem(OUTPUT).isEmpty()) problem = Component.translatable("expresearch.msg.output_full");
         else if (!player.isCreative() && ResearchService.totalXp(player) < node.xp()) problem = Component.translatable("expresearch.msg.needs_xp", node.xp());
         else if (!player.isCreative() && !ResearchService.hasSamples(player, node)) problem = Component.translatable("expresearch.msg.needs_samples");
@@ -94,7 +94,7 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         ItemStack copy = stack.copy();
         if (index <= OUTPUT) {
             if (!moveItemStackTo(stack, 2, slots.size(), true)) return ItemStack.EMPTY;
-        } else if (stack.is(ModRegistry.BLUEPRINT.get())) {
+        } else if (stack.is(ModRegistry.RESEARCH_BLUEPRINTS)) {
             if (!moveItemStackTo(stack, INPUT, INPUT + 1, false)) return ItemStack.EMPTY;
         } else {
             return ItemStack.EMPTY;

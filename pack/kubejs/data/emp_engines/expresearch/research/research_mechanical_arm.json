@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Mechanical Arm",
+  "description": "Research moving items between machines.",
+  "icon": "create:mechanical_arm",
+  "x": 5,
+  "y": 2,
+  "parents": [
+    "emp_engines:brass_age"
+  ],
+  "xp": 22,
+  "samples": [
+    {
+      "item": "create:deployer",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_mechanical_arm"
+  ],
+  "locks": [
+    "emp_engines:lock_research_mechanical_arm"
+  ]
+}

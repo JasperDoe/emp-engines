@@ -1,0 +1,18 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "pointblank:wa2000",
+    "pointblank:xm3",
+    "pointblank:c14",
+    "pointblank:l96a1",
+    "pointblank:ballista",
+    "pointblank:gm6lynx"
+  ],
+  "namespaces": []
+}

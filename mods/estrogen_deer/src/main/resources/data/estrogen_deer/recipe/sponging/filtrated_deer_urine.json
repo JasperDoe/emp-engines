@@ -1,0 +1,7 @@
+{
+  "type": "estrogen:sponging",
+  "input": {
+    "fluid": "estrogen_deer:deer_urine"
+  },
+  "output": "estrogen_deer:filtrated_deer_urine"
+}

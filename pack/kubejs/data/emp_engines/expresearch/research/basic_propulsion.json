@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Basic Propulsion",
+  "description": "Research simple propellers, sails and balloons.",
+  "icon": "aeronautics:propeller_bearing",
+  "x": 3,
+  "y": 8,
+  "parents": [
+    "emp_engines:research_vessels"
+  ],
+  "xp": 8,
+  "samples": [
+    {
+      "item": "create:propeller",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 6,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:basic_propulsion"
+  ],
+  "locks": [
+    "emp_engines:lock_basic_propulsion"
+  ]
+}

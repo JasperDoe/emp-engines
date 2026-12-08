@@ -1,0 +1,42 @@
+{
+  "type": "silentgear:conversion",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "theleadage:lead_knife"
+    }
+  ],
+  "result": {
+    "item": "silentgear:knife",
+    "parts": [
+      {
+        "item": {
+          "components": {
+            "silentgear:material_list": [
+              {
+                "material": "silentgear:lead"
+              }
+            ]
+          },
+          "count": 1,
+          "id": "silentgear:knife_blade"
+        },
+        "part": "silentgear:knife_blade"
+      },
+      {
+        "item": {
+          "components": {
+            "silentgear:material_list": [
+              {
+                "material": "silentgear:wood"
+              }
+            ]
+          },
+          "count": 1,
+          "id": "silentgear:rod"
+        },
+        "part": "silentgear:rod"
+      }
+    ]
+  }
+}

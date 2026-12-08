@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_silver",
+  "name": "Silver Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?silver_ore"
+  ],
+  "priority": 30
+}

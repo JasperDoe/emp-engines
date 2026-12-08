@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Walkers",
+  "description": "Research vehicles that walk on legs.",
+  "icon": "let_it_walk:walker_core",
+  "x": 1,
+  "y": 9,
+  "parents": [
+    "emp_engines:research_vessels"
+  ],
+  "xp": 8,
+  "samples": [
+    {
+      "item": "simulated:physics_assembler",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 6,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_walkers"
+  ],
+  "locks": [
+    "emp_engines:lock_research_walkers"
+  ]
+}

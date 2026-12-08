@@ -9,6 +9,12 @@
     "tieredfoundry:foundry_drain",
     "tieredfoundry:foundry_tap",
     "tieredfoundry:casting_table",
-    "tieredfoundry:casting_basin"
+    "tieredfoundry:casting_basin",
+    "tieredfoundry:item_input_hatch",
+    "tieredfoundry:additive_input",
+    "tieredfoundry:foundry_glass",
+    "tieredfoundry:foundry_agitator",
+    "tieredfoundry:melter",
+    "tieredfoundry:molten_cauldron"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "id": "emp_engines:auto_cluttered_osson_pendant_x",
+  "name": "Pendant Lamp",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:osson_pendant_black",
+    "cluttered:osson_pendant_brown",
+    "cluttered:osson_pendant_orange",
+    "cluttered:osson_pendant_red",
+    "cluttered:osson_pendant_white",
+    "cluttered:osson_pendant_yellow"
+  ]
+}

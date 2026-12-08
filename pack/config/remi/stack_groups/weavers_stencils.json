@@ -1,0 +1,8 @@
+{
+  "id": "emp_engines:weavers_stencils",
+  "name": "Weaver's Stencils",
+  "type": "remi:group",
+  "contents": [
+    "#weaversparadise:stensils"
+  ]
+}

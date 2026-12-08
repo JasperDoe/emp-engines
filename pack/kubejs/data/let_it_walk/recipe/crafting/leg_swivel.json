@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P",
+    "A",
+    "S"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "A": {
+      "item": "let_it_walk:articulation_unit"
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "id": "let_it_walk:leg_swivel",
+    "count": 2
+  }
+}

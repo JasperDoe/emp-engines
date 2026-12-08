@@ -1,0 +1,311 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "genesis"
+	group: "702A3E854920CEED"
+	icon: {
+		count: 1
+		id: "minecraft:grass_block"
+	}
+	id: "3BDEAD61271C77CA"
+	order_index: 0
+	quest_links: [
+		{
+			id: "58A7807C6E44E7C9"
+			linked_quest: "617081294127E2E4"
+			shape: "circle"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			id: "2298174A15D5434D"
+			linked_quest: "1A0EC283BED3BE91"
+			shape: "diamond"
+			size: 1.5d
+			x: 2.5d
+			y: 17.5d
+		}
+	]
+	quests: [
+		{
+			dependencies: [
+				"617081294127E2E4"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:wooden_pickaxe"
+			}
+			id: "68AD8C3D37BA15E0"
+			rewards: [
+				{
+					id: "3CCA89CC1BA59815"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "43ACB9E2BF38295B"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"68AD8C3D37BA15E0"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:red_bed"
+			}
+			id: "4C3C3AFCFBBE3874"
+			rewards: [
+				{
+					id: "17650BE318EF5F96"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "68AA4CABA93B0E69"
+					item: {
+						count: 1
+						id: "minecraft:red_bed"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"68AD8C3D37BA15E0"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:torch"
+			}
+			id: "0D91295385AB0271"
+			rewards: [
+				{
+					id: "595CB389BA7F6DDD"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "33FB6EA571B99264"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"68AD8C3D37BA15E0"
+			]
+			icon: {
+				count: 1
+				id: "naturescompass:naturescompass"
+			}
+			id: "5F45161C50B00B9D"
+			rewards: [
+				{
+					id: "3792EC2CA78285D1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "4EB53E05447453B6"
+					item: {
+						count: 1
+						id: "naturescompass:naturescompass"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"0D91295385AB0271"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:andesite"
+			}
+			id: "458A004AAFEC1B4B"
+			rewards: [
+				{
+					id: "483B6B8ADA262AD5"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					count: 16L
+					id: "15F1E066C2A2518B"
+					item: {
+						count: 1
+						id: "minecraft:andesite"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"0D91295385AB0271"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:raw_iron"
+			}
+			id: "4C5E2ED0C2AA5D34"
+			rewards: [
+				{
+					id: "32F9D984E6A35714"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "59F7B66C9128A157"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+				}
+				{
+					id: "4842578A423C9371"
+					item: {
+						count: 1
+						id: "minecraft:raw_copper"
+					}
+					type: "item"
+				}
+				{
+					id: "3CBDE2BF219BB85D"
+					item: {
+						count: 1
+						id: "create:raw_zinc"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 7.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "silentgear:blueprint_paper"
+			}
+			id: "608E850B2C5027E4"
+			rewards: [
+				{
+					id: "721D02E609FA610C"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "50862A91A10907A6"
+					item: {
+						count: 1
+						id: "silentgear:blueprint_paper"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"608E850B2C5027E4"
+			]
+			icon: {
+				count: 1
+				id: "expresearch:research_table"
+			}
+			id: "306AF6786B773453"
+			rewards: [
+				{
+					id: "02669A4B0D787593"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4F42A7A5245CBD0E"
+					item: {
+						count: 1
+						id: "expresearch:research_table"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"458A004AAFEC1B4B"
+				"4C5E2ED0C2AA5D34"
+				"306AF6786B773453"
+			]
+			icon: {
+				count: 1
+				id: "expresearch:researched_blueprint"
+			}
+			id: "22FF3A9860B4762D"
+			rewards: [
+				{
+					id: "0C6388310E660C81"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "272E58E9C4187EE6"
+					item: {
+						count: 1
+						id: "expresearch:researched_blueprint"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 14.0d
+		}
+	]
+}

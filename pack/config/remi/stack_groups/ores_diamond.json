@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_diamond",
+  "name": "Diamond Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?diamond_ore"
+  ],
+  "priority": 30
+}

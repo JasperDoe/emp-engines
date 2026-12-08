@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_thorium",
+  "name": "Thorium Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?thorium_ore"
+  ],
+  "priority": 30
+}

@@ -1,0 +1,108 @@
+{
+  "values": [
+    {
+      "id": "aeronauticsdiscovery:creative_pin",
+      "required": false
+    },
+    {
+      "id": "create:creative_blaze_cake",
+      "required": false
+    },
+    {
+      "id": "create:creative_crate",
+      "required": false
+    },
+    {
+      "id": "create:creative_fluid_tank",
+      "required": false
+    },
+    {
+      "id": "create:creative_motor",
+      "required": false
+    },
+    {
+      "id": "create:handheld_worldshaper",
+      "required": false
+    },
+    {
+      "id": "create_riftborne:creative_pulse_drive",
+      "required": false
+    },
+    {
+      "id": "create_riftborne:creative_rift_anchor",
+      "required": false
+    },
+    {
+      "id": "create_riftborne:debug_tuner",
+      "required": false
+    },
+    {
+      "id": "createaddition:creative_energy",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:debug_pumpkin_pie",
+      "required": false
+    },
+    {
+      "id": "loconautics:creative_train_relocator",
+      "required": false
+    },
+    {
+      "id": "minecraft:barrier",
+      "required": false
+    },
+    {
+      "id": "minecraft:chain_command_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:command_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:command_block_minecart",
+      "required": false
+    },
+    {
+      "id": "minecraft:debug_stick",
+      "required": false
+    },
+    {
+      "id": "minecraft:jigsaw",
+      "required": false
+    },
+    {
+      "id": "minecraft:knowledge_book",
+      "required": false
+    },
+    {
+      "id": "minecraft:light",
+      "required": false
+    },
+    {
+      "id": "minecraft:repeating_command_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:structure_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:structure_void",
+      "required": false
+    },
+    {
+      "id": "pointblank:ammocreative",
+      "required": false
+    },
+    {
+      "id": "simulated:creative_physics_staff",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:debug_tool",
+      "required": false
+    }
+  ]
+}

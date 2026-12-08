@@ -1,0 +1,62 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/copper"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "createmechanisms:fluid_mechanism"
+    }
+  ],
+  "transitional_item": {
+    "id": "createmechanisms:incomplete_fluid_mechanism"
+  },
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createmechanisms:incomplete_fluid_mechanism"
+        },
+        {
+          "tag": "c:plates/lead"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmechanisms:incomplete_fluid_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "createmechanisms:incomplete_fluid_mechanism"
+        },
+        {
+          "tag": "emp_engines:airtight_seals"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmechanisms:incomplete_fluid_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "createmechanisms:incomplete_fluid_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "createmechanisms:incomplete_fluid_mechanism"
+        }
+      ]
+    }
+  ]
+}

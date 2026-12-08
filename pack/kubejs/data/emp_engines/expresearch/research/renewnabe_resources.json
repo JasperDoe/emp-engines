@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Ore Veins",
+  "description": "Research finding ore veins deep underground.",
+  "icon": "createoreexcavation:vein_finder",
+  "x": 6,
+  "y": 3,
+  "parents": [
+    "emp_engines:brass_age"
+  ],
+  "xp": 22,
+  "samples": [
+    {
+      "item": "create:mechanical_drill",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:renewnabe_resources"
+  ],
+  "locks": [
+    "emp_engines:lock_renewnabe_resources"
+  ]
+}

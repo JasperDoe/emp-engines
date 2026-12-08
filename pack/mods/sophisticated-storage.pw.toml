@@ -1,0 +1,13 @@
+name = "Sophisticated Storage"
+filename = "sophisticatedstorage-1.21.1-1.5.68.1931.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/hMlaZH8f/versions/iPaGPdIW/sophisticatedstorage-1.21.1-1.5.68.1931.jar"
+hash-format = "sha512"
+hash = "bf8638a86c9e910c41f32d029899b380404c818e1730f92ce14c1e716f8b996a8dc74993b7ae881db58ea6014984d7868fd3ee2872e880691bfa5ed11d09d4e2"
+
+[update]
+[update.modrinth]
+mod-id = "hMlaZH8f"
+version = "iPaGPdIW"

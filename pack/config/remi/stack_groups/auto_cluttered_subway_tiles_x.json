@@ -1,0 +1,11 @@
+{
+  "id": "emp_engines:auto_cluttered_subway_tiles_x",
+  "name": "Subway Tiles",
+  "type": "remi:group",
+  "contents": [
+    "cluttered:subway_tiles_green",
+    "cluttered:subway_tiles_pink",
+    "cluttered:subway_tiles_purple",
+    "cluttered:subway_tiles_yellow"
+  ]
+}

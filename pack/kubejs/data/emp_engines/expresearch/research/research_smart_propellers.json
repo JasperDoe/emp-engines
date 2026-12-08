@@ -1,0 +1,31 @@
+{
+  "category": "emp_engines:research",
+  "title": "Advanced Propellers",
+  "description": "Research propellers that aim and balance themselves.",
+  "icon": "aeronautics:smart_propeller",
+  "x": 5,
+  "y": 8,
+  "parents": [
+    "emp_engines:brass_age",
+    "emp_engines:basic_propulsion"
+  ],
+  "xp": 24,
+  "samples": [
+    {
+      "item": "aeronautics:propeller_bearing",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_smart_propellers"
+  ],
+  "locks": [
+    "emp_engines:lock_research_smart_propellers"
+  ]
+}

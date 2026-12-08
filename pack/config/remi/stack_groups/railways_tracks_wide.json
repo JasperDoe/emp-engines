@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_tracks_wide",
+  "name": "Wide Tracks",
+  "type": "remi:group",
+  "regexes": [
+    "railways:track_.*_wide"
+  ],
+  "priority": 10
+}

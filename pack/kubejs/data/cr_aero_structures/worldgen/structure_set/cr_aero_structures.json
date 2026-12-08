@@ -1,0 +1,52 @@
+{
+  "structures": [
+    {
+      "structure": "cr_aero_structures:engineering_house",
+      "weight": 1
+    },
+    {
+      "structure": "cr_aero_structures:airship",
+      "weight": 6
+    },
+    {
+      "structure": "cr_aero_structures:airballoon",
+      "weight": 6
+    },
+    {
+      "structure": "cr_aero_structures:pillager_airballoon",
+      "weight": 4
+    },
+    {
+      "structure": "cr_aero_structures:pillager_airship",
+      "weight": 4
+    },
+    {
+      "structure": "cr_aero_structures:crash_airballoon",
+      "weight": 8
+    },
+    {
+      "structure": "cr_aero_structures:crash_pillager_airballoon",
+      "weight": 4
+    },
+    {
+      "structure": "cr_aero_structures:crash_pillager_airship",
+      "weight": 4
+    },
+    {
+      "structure": "cr_aero_structures:crash_plane",
+      "weight": 2
+    },
+    {
+      "structure": "cr_aero_structures:crash_airship",
+      "weight": 7
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1654321,
+    "spacing": 31,
+    "separation": 12,
+    "frequency": 0.7,
+    "frequency_reduction_method": "default"
+  }
+}

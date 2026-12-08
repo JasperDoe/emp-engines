@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "G": {
+      "item": "simulated:gyroscopic_mechanism"
+    },
+    "M": {
+      "tag": "emp_engines:crude_mechanisms"
+    }
+  },
+  "pattern": [
+    " A ",
+    "MG ",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeronautics:gyroscopic_propeller_bearing"
+  }
+}

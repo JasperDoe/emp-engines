@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "tieredfoundry:item/sand_cast_broad_blade"
+    "layer0": "tieredfoundry:item/sand_cast_part_machete_blade"
   }
 }

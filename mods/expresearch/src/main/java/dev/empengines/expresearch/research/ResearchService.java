@@ -19,6 +19,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -77,28 +78,48 @@ public final class ResearchService {
         ResearchNode node = ResearchRegistry.node(id);
         UUID team = teamOf(player);
         if (!TeamResearchData.get(player.server).remove(team, id)) return false;
-        if (node != null) {
-            for (ServerPlayer member : onlineMembers(player.server, team)) {
-                node.stages().forEach(s -> ChaptersAPI.removeStage(member, s));
-                sync(member);
-            }
+        for (ServerPlayer member : onlineMembers(player.server, team)) {
+            if (node != null) node.stages().forEach(s -> ChaptersAPI.removeStage(member, s));
+            grantAndSync(member);
         }
         return true;
     }
 
     private static void grantStages(ServerPlayer player, ResearchNode node) {
-        for (ResourceLocation stage : node.stages()) {
-            if (!ChaptersAPI.hasStage(player, stage)) ChaptersAPI.addStage(player, stage);
-        }
+        for (ResourceLocation stage : node.stages()) set(player, stage, true);
+        for (ResourceLocation stage : node.locks()) set(player, stage, true);
     }
 
-    /** Gives a player every stage their team's research grants, then sends them the tree. */
+    /**
+     * Gives a player every stage their team's research grants, then sends them the tree. Lock stages are also
+     * given for every research while locks are lifted, and taken away when neither applies (only lock stages are
+     * ever taken away here).
+     */
     public static void grantAndSync(ServerPlayer player) {
-        for (ResourceLocation id : unlocked(player)) {
-            ResearchNode node = ResearchRegistry.node(id);
-            if (node != null) grantStages(player, node);
+        Set<ResourceLocation> have = unlocked(player);
+        boolean lifted = TeamResearchData.get(player.server).locksLifted();
+        Set<ResourceLocation> keepLocks = new HashSet<>(), allLocks = new HashSet<>();
+        for (var e : ResearchRegistry.nodes().entrySet()) {
+            ResearchNode node = e.getValue();
+            boolean on = have.contains(e.getKey());
+            if (on) node.stages().forEach(s -> set(player, s, true));
+            allLocks.addAll(node.locks());
+            if (on || lifted) keepLocks.addAll(node.locks());
         }
+        for (ResourceLocation s : allLocks) set(player, s, keepLocks.contains(s));
         sync(player);
+    }
+
+    private static void set(ServerPlayer player, ResourceLocation stage, boolean on) {
+        boolean has = ChaptersAPI.hasStage(player, stage);
+        if (on && !has) ChaptersAPI.addStage(player, stage);
+        else if (!on && has) ChaptersAPI.removeStage(player, stage);
+    }
+
+    /** /expresearch unlock all and lock all: lifts or restores every research recipe lock, for everyone. */
+    public static void setLocksLifted(MinecraftServer server, boolean lifted) {
+        TeamResearchData.get(server).setLocksLifted(lifted);
+        server.getPlayerList().getPlayers().forEach(ResearchService::grantAndSync);
     }
 
     public static void sync(ServerPlayer player) {

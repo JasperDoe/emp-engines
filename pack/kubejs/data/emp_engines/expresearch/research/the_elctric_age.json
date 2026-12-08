@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Electric Age (WIP)",
+  "description": "Research generating electricity and wiring it up.",
+  "icon": "createaddition:alternator",
+  "x": 10,
+  "y": 4,
+  "parents": [
+    "emp_engines:exploration_age"
+  ],
+  "xp": 30,
+  "samples": [
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 64,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 64,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:the_elctric_age"
+  ],
+  "locks": [
+    "emp_engines:lock_the_elctric_age"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "offroad:borehead_bearing",
+    "offroad:rockcutting_wheel",
+    "offroad:monstrous_tire"
+  ]
+}

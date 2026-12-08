@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "pointblank:m4a1",
+      "required": false
+    },
+    {
+      "id": "pointblank:m4a1mod1",
+      "required": false
+    },
+    {
+      "id": "pointblank:m4sopmodii",
+      "required": false
+    },
+    {
+      "id": "pointblank:m16a1",
+      "required": false
+    },
+    {
+      "id": "pointblank:hk416",
+      "required": false
+    },
+    {
+      "id": "pointblank:scarl",
+      "required": false
+    },
+    {
+      "id": "pointblank:xm7",
+      "required": false
+    },
+    {
+      "id": "pointblank:g36c",
+      "required": false
+    },
+    {
+      "id": "pointblank:g36k",
+      "required": false
+    },
+    {
+      "id": "pointblank:aug",
+      "required": false
+    },
+    {
+      "id": "pointblank:g41",
+      "required": false
+    },
+    {
+      "id": "pointblank:ak47",
+      "required": false
+    },
+    {
+      "id": "pointblank:ak74",
+      "required": false
+    },
+    {
+      "id": "pointblank:ak12",
+      "required": false
+    },
+    {
+      "id": "pointblank:an94",
+      "required": false
+    },
+    {
+      "id": "pointblank:ar57",
+      "required": false
+    },
+    {
+      "id": "pointblank:star15",
+      "required": false
+    },
+    {
+      "id": "pointblank:xm29",
+      "required": false
+    }
+  ]
+}

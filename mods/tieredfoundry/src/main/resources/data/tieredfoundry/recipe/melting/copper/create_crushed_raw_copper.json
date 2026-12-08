@@ -13,6 +13,6 @@
     "id": "tieredfoundry:molten_copper",
     "amount": 90
   },
-  "temperature": 800,
+  "temperature": 1000,
   "ore": true
 }

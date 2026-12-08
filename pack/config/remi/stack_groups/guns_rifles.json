@@ -1,0 +1,26 @@
+{
+  "id": "emp_engines:guns_rifles",
+  "name": "Assault Rifles",
+  "type": "remi:group",
+  "contents": [
+    "pointblank:m4a1",
+    "pointblank:m4a1mod1",
+    "pointblank:m4sopmodii",
+    "pointblank:m16a1",
+    "pointblank:hk416",
+    "pointblank:scarl",
+    "pointblank:xm7",
+    "pointblank:g36c",
+    "pointblank:g36k",
+    "pointblank:aug",
+    "pointblank:g41",
+    "pointblank:ak47",
+    "pointblank:ak74",
+    "pointblank:ak12",
+    "pointblank:an94",
+    "pointblank:ar57",
+    "pointblank:star15",
+    "pointblank:xm29"
+  ],
+  "priority": 18
+}

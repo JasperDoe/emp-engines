@@ -13,16 +13,21 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Set;
 
-/** Hides items (and recipes that make them) that the player hasn't researched yet. */
+/**
+ * Locked (not yet researched) items are hidden from EMI's item list and the recipes that make them are removed until
+ * the research is done. Where a locked item still shows up (as an ingredient in another recipe), it is drawn greyed
+ * out ({@link LockedStacks}, ItemEmiStackMixin).
+ */
 @EmiEntrypoint
 public class ExpResearchEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
         Set<ResourceLocation> locked = ClientStageView.computeFlagRestricted(
                 ClientStageIndices.itemsView(), ClientStageIndices.itemJeiView(), ClientStageCache.snapshot());
+        LockedStacks.set(locked);
         if (locked.isEmpty()) return;
         registry.removeEmiStacks(stack -> isLocked(stack, locked));
-        registry.removeRecipes(recipe -> recipe.getOutputs().stream().anyMatch(out -> isLocked(out, locked)));
+        registry.removeRecipes(recipe -> recipe.getOutputs().stream().anyMatch(s -> isLocked(s, locked)));
     }
 
     private static boolean isLocked(EmiStack stack, Set<ResourceLocation> locked) {

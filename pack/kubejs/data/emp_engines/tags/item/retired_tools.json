@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "farmersdelight:flint_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:iron_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:golden_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:diamond_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:netherite_knife",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:copper_saw",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:iron_saw",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:diamond_saw",
+      "required": false
+    },
+    {
+      "id": "createmechanisms:netherite_saw",
+      "required": false
+    },
+    {
+      "id": "supplementaries:wrench",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,675 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "1_age_of_andesite"
+	group: "702A3E854920CEED"
+	icon: {
+		count: 1
+		id: "create:andesite_alloy"
+	}
+	id: "67C1C427968C40F6"
+	order_index: 1
+	quest_links: [
+		{
+			id: "57543665E81899B6"
+			linked_quest: "23A9DE9294E67789"
+			shape: "diamond"
+			size: 1.5d
+			x: 20.0d
+			y: 12.5d
+		}
+	]
+	quests: [
+		{
+			dependencies: [
+				"1A0EC283BED3BE91"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:andesite_alloy"
+			}
+			id: "770B89D2BE049779"
+			rewards: [
+				{
+					id: "4E67A1A5135C069F"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					count: 8L
+					id: "45E302D150FCE5D7"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"770B89D2BE049779"
+				"1EE62545C7AC3716"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createmechanisms:wooden_mechanism"
+			}
+			id: "1C367199D7202287"
+			rewards: [
+				{
+					id: "1338BE1DDFC748E9"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					count: 4L
+					id: "40959E16EC06C1AA"
+					item: {
+						count: 1
+						id: "createmechanisms:wooden_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"770B89D2BE049779"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:goggles"
+			}
+			id: "61FEBD44C7CCC68D"
+			rewards: [
+				{
+					id: "0D02EF8BD0A757C5"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "22AE6AA5BEF69CA9"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"61FEBD44C7CCC68D"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:water_wheel"
+			}
+			id: "4AE9DF7800EA9C3C"
+			rewards: [
+				{
+					id: "7ACAB41B30FC5EF3"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3BC6CF7C48ED63B9"
+					item: {
+						count: 1
+						id: "create:water_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: -0.5d
+		}
+		{
+			dependencies: [
+				"61FEBD44C7CCC68D"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:windmill_bearing"
+			}
+			id: "5E2AD5DC7D6D271D"
+			rewards: [
+				{
+					id: "58B44E35EA638BBF"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "14ADFA60EBF8B619"
+					item: {
+						count: 1
+						id: "create:windmill_bearing"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -0.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "create:andesite_alloy"
+			}
+			id: "1A0EC283BED3BE91"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					id: "14136E584A523BAB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "70C4EF2AFF4A4F99"
+					stage: "emp_engines:andesite_age"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"770B89D2BE049779"
+				"6671F841CADFB729"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:gearbox"
+			}
+			id: "11A530AE4C8AA61E"
+			rewards: [
+				{
+					id: "54F53E1F35B31EE7"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "61DE227B208FE954"
+					item: {
+						count: 1
+						id: "create:belt_connector"
+					}
+					type: "item"
+				}
+				{
+					id: "7AE7DE80CBDD6038"
+					item: {
+						count: 1
+						id: "create:gearbox"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"1C367199D7202287"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:andesite_casing"
+			}
+			id: "53E2C4787D6FC050"
+			rewards: [
+				{
+					id: "55BE138DD0FC97E9"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					count: 4L
+					id: "21F31D4E1892F479"
+					item: {
+						count: 1
+						id: "create:andesite_casing"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"53E2C4787D6FC050"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:mechanical_press"
+			}
+			id: "3325865A61DD22DF"
+			rewards: [
+				{
+					id: "687BD74E4DB293C8"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "05D66E66EFB184EF"
+					item: {
+						count: 1
+						id: "create:mechanical_press"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"53E2C4787D6FC050"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:encased_fan"
+			}
+			id: "2BB83334E0238CD3"
+			rewards: [
+				{
+					id: "066BFD9BE2F6A730"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "09F6612CC5BAD05B"
+					item: {
+						count: 1
+						id: "create:encased_fan"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"53E2C4787D6FC050"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:mechanical_mixer"
+			}
+			id: "3707F86C733D2363"
+			rewards: [
+				{
+					id: "4262684DB612B193"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "17890896A02E73E3"
+					item: {
+						count: 1
+						id: "create:mechanical_mixer"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"3325865A61DD22DF"
+				"702C66D4DE84BF23"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:belt_connector"
+			}
+			id: "648552E550372316"
+			rewards: [
+				{
+					id: "610DFEE1DD272714"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					count: 32L
+					id: "3A7DE1E64A388B26"
+					item: {
+						count: 1
+						id: "createmechanisms:wooden_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 20.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"3707F86C733D2363"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "emp_engines:brass_dust"
+			}
+			id: "4033C8B7415618B5"
+			rewards: [
+				{
+					id: "5F94EB9806E56A78"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3B6027BD8272034B"
+					item: {
+						count: 1
+						id: "emp_engines:brass_dust"
+					}
+					type: "item"
+				}
+			]
+			x: 17.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"4033C8B7415618B5"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:deployer"
+			}
+			id: "702C66D4DE84BF23"
+			rewards: [
+				{
+					id: "38C94DF629F62718"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "12D3B147CC81EA7E"
+					item: {
+						count: 1
+						id: "create:deployer"
+					}
+					type: "item"
+				}
+			]
+			x: 20.5d
+			y: 5.0d
+		}
+		{
+			dependencies: [
+				"1C367199D7202287"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:fluid_pipe"
+			}
+			id: "720221F9FDCCF75C"
+			rewards: [
+				{
+					id: "23040E3BAA9294CF"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "41FD7A08251F4CB4"
+					type: "checkmark"
+				}
+			]
+			x: 9.0d
+			y: 9.5d
+		}
+		{
+			dependencies: [
+				"720221F9FDCCF75C"
+				"6671F841CADFB729"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createmechanisms:fluid_mechanism"
+			}
+			id: "2E54776498E269CF"
+			rewards: [
+				{
+					id: "5BB65018545A85F1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2D4C388615F9BDF6"
+					item: {
+						count: 1
+						id: "createmechanisms:fluid_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"2E54776498E269CF"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:spout"
+			}
+			id: "79E9D249FCEF1EF5"
+			rewards: [
+				{
+					id: "614EF7D9C72B0511"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "088A939BD3DA41D8"
+					item: {
+						count: 1
+						id: "create:spout"
+					}
+					type: "item"
+				}
+			]
+			x: 15.0d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"79E9D249FCEF1EF5"
+				"648552E550372316"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "createmechanisms:low_heat_mechanism"
+			}
+			id: "23719768D73F558A"
+			rewards: [
+				{
+					id: "13DA1868017A6245"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "star"
+			size: 1.5d
+			tasks: [
+				{
+					count: 4L
+					id: "125E11634C6E2D45"
+					item: {
+						count: 1
+						id: "createmechanisms:low_heat_mechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 17.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"23719768D73F558A"
+			]
+			hide_until_deps_visible: true
+			id: "7E09AF086457915A"
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1AD96A0F99A00322"
+					type: "checkmark"
+				}
+			]
+			x: 20.5d
+			y: 12.5d
+		}
+		{
+			dependencies: [
+				"53E2C4787D6FC050"
+			]
+			hide_until_deps_visible: true
+			icon: {
+				count: 1
+				id: "create:mechanical_saw"
+			}
+			id: "0B6C73F7D2010B73"
+			tasks: [
+				{
+					id: "7509FE11487593C8"
+					type: "checkmark"
+				}
+			]
+			x: 12.5d
+			y: 2.0d
+		}
+		{
+			id: "1EE62545C7AC3716"
+			invisible: true
+			invisible_until_tasks: 1
+			tasks: [
+				{
+					id: "6267A94887DFD2B4"
+					stage: "emp_engines:andesite_age"
+					team_stage: false
+					type: "gamestage"
+				}
+				{
+					id: "4092F5BCBB274179"
+					type: "checkmark"
+				}
+			]
+			x: 9.0d
+			y: 2.0d
+		}
+		{
+			icon: {
+				count: 1
+				id: "createpolymer:rubber"
+			}
+			id: "6671F841CADFB729"
+			invisible: true
+			invisible_until_tasks: 1
+			tasks: [
+				{
+					id: "0EB682BAB3BEBCAB"
+					stage: "emp_engines:andesite_age"
+					team_stage: false
+					type: "gamestage"
+				}
+				{
+					id: "0A162CF654BD7AEA"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 12.5d
+		}
+	]
+}

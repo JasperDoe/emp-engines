@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Empyrean Engines Recipe Editor</title>
+<style>
+:root {
+  --bg: #16171c; --panel: #1e2027; --panel2: #262932; --line: #343846; --text: #e6e6ea; --dim: #9a9db0;
+  --accent: #e0b04a; --accent2: #6aa9ff; --bad: #ff6b6b; --ok: #5fd38a;
+  --slot: #8b8b8b; --slotIn: #373737; --card: #c6c6c6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, "Segoe UI", sans-serif; }
+button, input, select, textarea { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; }
+button { padding: 4px 10px; cursor: pointer; }
+button:hover { border-color: var(--dim); }
+button.primary { background: var(--accent); color: #1a1500; border-color: var(--accent); font-weight: 600; }
+button.danger { color: var(--bad); }
+button.small { padding: 1px 7px; font-size: 12px; }
+button:disabled { opacity: .45; cursor: default; }
+input, select, textarea { padding: 4px 6px; }
+textarea { width: 100%; resize: vertical; font: 12px/1.35 ui-monospace, Consolas, monospace; min-height: 220px; }
+label.f { display: block; color: var(--dim); font-size: 11px; margin: 10px 0 3px; text-transform: uppercase; letter-spacing: .04em; }
+.note { color: var(--dim); font-size: 12px; margin-top: 4px; }
+.warn { color: var(--accent); font-size: 12px; margin: 6px 0; }
+.err { color: var(--bad); font-size: 12px; margin: 6px 0; white-space: pre-line; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+#app { display: grid; grid-template-columns: 330px 1fr 440px; grid-template-rows: 44px 1fr; height: 100vh; }
+header { grid-column: 1 / 4; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 14px; margin: 0 8px 0 0; font-weight: 600; white-space: nowrap; }
+header .spacer { flex: 1; }
+#status { color: var(--dim); white-space: pre-line; overflow: hidden; max-width: 36vw; max-height: 40px; font-size: 12px; }
+#status.bad { color: var(--bad); } #status.ok { color: var(--ok); }
+
+/* item index (EMI's right-hand list) */
+#index { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+#index .top { padding: 8px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+#index .top input, #index .top select { width: 100%; }
+#grid { flex: 1; overflow-y: auto; padding: 6px; display: grid; grid-template-columns: repeat(auto-fill, 36px); gap: 2px; align-content: start; }
+#grid .it { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 3px; cursor: pointer; }
+#grid .it:hover { background: #ffffff1a; }
+#grid .more { grid-column: 1 / -1; text-align: center; padding: 8px; }
+.ico { width: 32px; height: 32px; image-rendering: pixelated; }
+.noico { width: 28px; height: 28px; border: 1px dashed #777; border-radius: 3px; font-size: 9px; color: #bbb; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; line-height: 1; }
+
+/* recipe list */
+#list { overflow-y: auto; padding: 10px 14px 60px; min-width: 0; }
+#list .head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+#list .head h2 { font-size: 14px; margin: 0; }
+#list .head .crumb { color: var(--dim); }
+.cards { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.card { background: var(--card); color: #3f3f3f; border-radius: 4px; border: 2px solid #fff; border-right-color: #555; border-bottom-color: #555; padding: 6px 8px 8px; cursor: pointer; position: relative; max-width: 100%; }
+.card.sel { outline: 3px solid var(--accent); outline-offset: 1px; }
+.card .ttl { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #404040; margin-bottom: 4px; min-height: 18px; }
+.card .ttl .mach { display: flex; gap: 1px; }
+.card .ttl .mach .ico { width: 18px; height: 18px; }
+.card .ttl .rid { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
+.badge { font-size: 10px; padding: 0 5px; border-radius: 8px; color: #fff; white-space: nowrap; }
+.b-override { background: #a77a10; } .b-ours { background: #3c7d3c; } .b-script { background: #2f62b0; }
+.b-removed { background: #b03030; } .b-inactive { background: #666; } .b-hidden { background: #7a4fa0; } .b-gen { background: #8a5a20; } .b-broken { background: #b03030; }
+.card.removed .body, .card.inactive .body { opacity: .45; filter: grayscale(.7); }
+.card.removed::after { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; border-top: 3px solid #b03030cc; pointer-events: none; }
+
+/* EMI-like slots */
+.body { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.slot { width: 36px; height: 36px; background: var(--slot); border: 2px solid; border-color: var(--slotIn) #fff #fff var(--slotIn); position: relative; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.slot.big { width: 52px; height: 52px; }
+.slot.empty { }
+.slot.out { background: #9a9a9a; }
+.slot.cat { background: #b8b8b8; border-color: #b8b8b8; }
+.slot.editable { cursor: pointer; }
+.slot.editable:hover { outline: 2px solid var(--accent); z-index: 2; }
+.slot .cnt { position: absolute; right: 1px; bottom: -1px; color: #fff; font: bold 12px/1 "Segoe UI", sans-serif; text-shadow: 1px 1px 0 #3f3f3f; pointer-events: none; }
+.slot .chance { position: absolute; left: 1px; top: 0; color: #ffe066; font: bold 9px/1 sans-serif; text-shadow: 1px 1px 0 #3f3f3f; pointer-events: none; }
+.slot .tagmark { position: absolute; left: 1px; top: 0; color: #fff; font: bold 10px/1 sans-serif; text-shadow: 1px 1px 0 #333; pointer-events: none; }
+.slot.fluid .cnt { font-size: 10px; }
+.fluidbox { width: 32px; height: 32px; image-rendering: pixelated; background-size: 100% auto; background-position: top; background-repeat: no-repeat; }
+.grid { display: grid; gap: 0; }
+.arrow { width: 26px; height: 18px; position: relative; flex: 0 0 auto; }
+.arrow::before { content: ""; position: absolute; left: 0; top: 7px; width: 18px; height: 5px; background: #8b8b8b; }
+.arrow::after { content: ""; position: absolute; right: 0; top: 2px; border-left: 9px solid #8b8b8b; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.plus { font: bold 16px sans-serif; color: #6b6b6b; }
+.col { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.ins, .outs { display: flex; flex-wrap: wrap; gap: 2px; max-width: 200px; }
+.info { font-size: 11px; color: #404040; line-height: 1.25; }
+.heat { font-size: 10px; font-weight: 700; padding: 0 4px; border-radius: 3px; color: #fff; }
+.heat.heated { background: #d06b10; } .heat.superheated { background: #3a6bd8; }
+.seq { display: flex; align-items: stretch; gap: 4px; flex-wrap: wrap; }
+.step { background: #b2b2b2; border-radius: 3px; padding: 3px; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 48px; }
+.step .n { font-size: 10px; color: #333; }
+.loops { font-size: 11px; color: #333; font-weight: 600; align-self: center; }
+.script pre { margin: 6px 0 0; padding: 6px; background: #2b2b2b; color: #ddd; font-size: 11px; max-width: 560px; overflow-x: auto; border-radius: 3px; }
+
+/* editor */
+#editor { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 10px 12px 60px; }
+#editor h3 { margin: 4px 0 6px; font-size: 13px; word-break: break-all; }
+#editor .preview { background: #111216; padding: 10px; border-radius: 6px; margin: 6px 0; overflow-x: auto; }
+#editor .preview .card { cursor: default; }
+.extras { display: grid; grid-template-columns: 140px 1fr auto; gap: 4px 6px; align-items: center; }
+.extras .k { color: var(--dim); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.extras input, .extras select { width: 100%; }
+.steps .st { display: grid; grid-template-columns: 22px 1fr auto auto auto auto; gap: 4px; align-items: center; margin-bottom: 4px; }
+.btnrow { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.empty-ed { color: var(--dim); padding: 30px 6px; text-align: center; }
+
+/* slot popover + picker */
+#pop { position: fixed; z-index: 20; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; width: 330px; box-shadow: 0 8px 30px #000a; display: none; }
+#pop.on { display: block; }
+#pop .cur { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+#pop .cur .name { font-weight: 600; word-break: break-all; }
+#pop .grid2 { display: grid; grid-template-columns: 90px 1fr; gap: 4px 6px; align-items: center; }
+#pop .grid2 input, #pop .grid2 select { width: 100%; }
+#modal { position: fixed; inset: 0; background: #000a; display: none; align-items: center; justify-content: center; z-index: 30; }
+#modal.on { display: flex; }
+#picker { width: min(940px, 94vw); height: min(660px, 88vh); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+#picker .top { display: flex; gap: 8px; padding: 10px; border-bottom: 1px solid var(--line); align-items: center; }
+#picker .top input { flex: 2; } #picker .top select { flex: 1; }
+#pgrid { flex: 1; overflow-y: auto; padding: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px; align-content: start; }
+.pick { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border-radius: 5px; cursor: pointer; overflow: hidden; }
+.pick:hover { background: var(--panel2); }
+.pick .t { overflow: hidden; } .pick .t div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick .t .id { color: var(--dim); font-size: 11px; }
+.ptabs button.on { border-color: var(--accent); color: var(--accent); }
+#tip { position: fixed; z-index: 40; pointer-events: none; background: #100010f0; border: 2px solid #2a0a5a; border-radius: 4px; padding: 4px 7px; color: #fff; font-size: 12px; display: none; max-width: 360px; }
+#tip .id { color: #888; font-size: 11px; } #tip .mod { color: #5555ff; font-style: italic; font-size: 11px; } #tip .ex { color: #aaa; font-size: 11px; }
+#newdlg { position: fixed; inset: 0; background: #000a; display: none; align-items: center; justify-content: center; z-index: 25; }
+#newdlg.on { display: flex; }
+#newdlg .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; width: 460px; }
+#newdlg .box input, #newdlg .box select { width: 100%; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Recipe Editor</h1>
+    <button id="newBtn" title="Start a new recipe from a template">+ New recipe</button>
+    <button id="backBtn" title="Back (Backspace)">&larr;</button>
+    <div class="spacer"></div>
+    <div id="status">Loading items and recipes...</div>
+  </header>
+
+  <aside id="index">
+    <div class="top">
+      <input id="itemSearch" placeholder="Search items (@mod, #tag)">
+      <select id="itemMod"><option value="">All mods</option></select>
+      <div class="note">Click an item for its recipes, right-click for its uses (like R / U in EMI).</div>
+    </div>
+    <div id="grid"></div>
+  </aside>
+
+  <main id="list">
+    <div class="head">
+      <h2 id="listTitle">Recipes</h2>
+      <span class="crumb" id="listCount"></span>
+      <div class="spacer" style="flex:1"></div>
+      <input id="recSearch" placeholder="Filter: recipe id, item, type" style="width:220px">
+      <select id="recType"><option value="">All types</option></select>
+      <select id="recState">
+        <option value="">Active recipes</option>
+        <option value="all">Everything (incl. missing mods)</option>
+        <option value="changed">Changed by us</option>
+        <option value="override">Overrides</option>
+        <option value="ours">Our own recipes</option>
+        <option value="script">From scripts</option>
+        <option value="removed">Removed</option>
+        <option value="inactive">Inactive (mod missing)</option>
+        <option value="gen">Written by a generator</option>
+      </select>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div style="text-align:center;margin-top:12px"><button id="moreBtn" style="display:none">Show more</button></div>
+  </main>
+
+  <aside id="editor"><div class="empty-ed">Pick a recipe to edit it, or start a new one.</div></aside>
+</div>
+
+<div id="pop"></div>
+<div id="tip"></div>
+<div id="modal"><div id="picker">
+  <div class="top">
+    <span class="ptabs row"><button data-k="item" class="on">Items</button><button data-k="tag">Item tags</button><button data-k="fluid">Fluids</button><button data-k="fluidtag">Fluid tags</button></span>
+    <input id="pSearch" placeholder="Search">
+    <select id="pMod"><option value="">All mods</option></select>
+    <button id="pClose">Close</button>
+  </div>
+  <div id="pgrid"></div>
+</div></div>
+<div id="newdlg"><div class="box">
+  <h3 style="margin-top:0">New recipe</h3>
+  <label class="f">Kind</label><select id="nType"></select>
+  <label class="f">Recipe id</label><input id="nId" placeholder="emp_engines:my_recipe">
+  <div class="note">A new id adds a recipe. Using an existing mod recipe's id replaces that recipe.</div>
+  <div class="btnrow" style="justify-content:flex-end"><button id="nCancel">Cancel</button><button class="primary" id="nOk">Create</button></div>
+</div></div>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- data
+const S = { items: [], byId: {}, mods: {}, rows: [], rowById: {}, tags: { item: {}, fluid: {} }, fluids: {}, fluidIds: [],
+            outIdx: {}, inIdx: {}, ns: "emp_engines" };
+const V = { query: null, page: 60, history: [], sel: null, ed: null };
+const $ = s => document.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const clone = o => JSON.parse(JSON.stringify(o));
+const RL = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
+
+function status(msg, cls) { const s = $("#status"); s.textContent = msg; s.className = cls || ""; }
+
+async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); }
+
+async function load() {
+  const [it, rc, tg, fl] = await Promise.all([getJSON("/api/items"), getJSON("/api/recipes"), getJSON("/api/tags"), getJSON("/api/fluids")]);
+  S.items = it.items; S.mods = it.mods; S.byId = {}; for (const i of S.items) S.byId[i.id] = i;
+  S.tags = tg; S.fluids = fl; S.ns = rc.ns || "emp_engines";
+  const fset = new Set(Object.keys(fl));
+  for (const t of Object.values(tg.fluid)) for (const f of t) fset.add(f);
+  S.fluidIds = [...fset].sort();
+  setRows(rc.rows);
+  const mods = Object.entries(S.mods).sort((a, b) => a[1].localeCompare(b[1]));
+  for (const sel of [$("#itemMod"), $("#pMod")]) for (const [id, n] of mods) { const o = el("option", null, n); o.value = id; sel.appendChild(o); }
+  renderIndex();
+  status(`${S.items.length} items, ${S.rows.length} recipes from ${it.jars} jars` + (it.error ? `\nItem scan: ${it.error}` : "") + (rc.error ? `\nRecipe scan: ${rc.error}` : ""), it.error || rc.error ? "bad" : "");
+  showQuery({ kind: "all" });
+}
+
+function setRows(rows) {
+  S.rows = rows; S.rowById = {}; S.outIdx = {}; S.inIdx = {};
+  const types = new Set();
+  for (const r of rows) {
+    S.rowById[r.id] = r; types.add(r.type);
+    for (const o of r.out || []) (S.outIdx[o] ||= []).push(r);
+    for (const i of r.in || []) (S.inIdx[i] ||= []).push(r);
+  }
+  const ts = $("#recType"), cur = ts.value;
+  ts.innerHTML = '<option value="">All types</option>';
+  for (const t of [...types].sort()) { const o = el("option", null, t); o.value = t; ts.appendChild(o); }
+  ts.value = cur;
+}
+
+async function reloadRows(keepSel) {
+  const rc = await getJSON("/api/recipes");
+  setRows(rc.rows);
+  renderList();
+  if (keepSel && S.rowById[keepSel]) await openRecipe(keepSel, true);
+}
+
+// ---------------------------------------------------------------- names and icons
+function itemName(id) { return S.byId[id]?.name || (id || "?").split(":").pop().replace(/[_/]/g, " "); }
+function fluidName(id) {
+  const b = S.fluids[id]?.bucket; if (b && S.byId[b]) return S.byId[b].name.replace(/ Bucket$/, "");
+  return (id || "?").split(":").pop().replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+}
+function tagMembers(kind, t) {
+  const m = S.tags[kind === "fluid" ? "fluid" : "item"][t] || [];
+  return m;
+}
+const ICON_CACHE = {};
+function itemIcon(id, size) {
+  const it = S.byId[id];
+  if (it && it.icon) { const i = el("img", "ico"); i.src = "/api/tex?id=" + encodeURIComponent(it.icon); i.loading = "lazy"; i.draggable = false; if (size) { i.style.width = i.style.height = size + "px"; } return i; }
+  const d = el("div", "noico", (id || "?").split(":").pop().slice(0, 12)); if (size) { d.style.width = d.style.height = (size - 4) + "px"; } return d;
+}
+const FLUID_TINT = { "minecraft:water": "#3f76e4", "minecraft:flowing_water": "#3f76e4" };
+function fluidIcon(id) {
+  const f = S.fluids[id] || {};
+  if (f.tex) {
+    const d = el("div", "fluidbox"); d.style.backgroundImage = `url(/api/tex?id=${encodeURIComponent(f.tex)})`;
+    if (FLUID_TINT[id]) { d.style.backgroundColor = FLUID_TINT[id]; d.style.backgroundBlendMode = "multiply"; }
+    return d;
+  }
+  if (f.bucket && S.byId[f.bucket]) return itemIcon(f.bucket);
+  const d = el("div", "noico", "~" + (id || "?").split(":").pop().slice(0, 10)); d.style.background = hashColor(id); return d;
+}
+function hashColor(s) { let h = 0; for (const c of s || "") h = (h * 31 + c.charCodeAt(0)) | 0; return `hsl(${Math.abs(h) % 360} 45% 40%)`; }
+
+// ---------------------------------------------------------------- reading recipe JSON
+// A "stack" is what a slot shows: {kind: item|tag|fluid|fluidtag|special, ids, count, amount, chance, text}
+function toStack(node, fluidHint) {
+  if (node == null) return null;
+  if (typeof node === "string") return RL.test(node) ? { kind: "item", ids: [node], count: 1 } : { kind: "special", text: node };
+  if (Array.isArray(node)) {
+    const parts = node.map(n => toStack(n, fluidHint)).filter(Boolean);
+    if (!parts.length) return null;
+    const first = parts[0];
+    const ids = []; for (const p of parts) for (const i of expandIds(p)) ids.push(i);
+    return { ...first, kind: first.kind === "tag" || first.kind === "item" ? "item" : first.kind, ids: [...new Set(ids)], alts: parts.length > 1 ? parts : null, tagname: null };
+  }
+  if (typeof node !== "object") return null;
+  if (node.item && typeof node.item === "object") {   // Farmer's Delight results: {"item": {"id", "count"}, "chance"}
+    const s = toStack(node.item, fluidHint); if (s && node.chance != null) s.chance = node.chance; return s;
+  }
+  const amount = node.amount ?? node.amount_per_tick;
+  const isFluidish = node.fluid != null || (node.type || "").includes("fluid") || (amount != null && node.count == null) || fluidHint;
+  let s = null;
+  if (node.type === "neoforge:compound" && Array.isArray(node.children)) return toStack(node.children, fluidHint);
+  if (typeof node.fluid === "string") s = { kind: "fluid", ids: [node.fluid] };
+  else if (Array.isArray(node.fluids)) s = { kind: "fluid", ids: node.fluids.map(f => typeof f === "string" ? f : f.fluid || f.id) };
+  else if (typeof node.tag === "string") s = isFluidish ? { kind: "fluidtag", tagname: node.tag, ids: tagMembers("fluid", node.tag) } : { kind: "tag", tagname: node.tag, ids: tagMembers("item", node.tag) };
+  else if (typeof node.item === "string") s = { kind: "item", ids: [node.item] };
+  else if (typeof node.id === "string") s = isFluidish && !S.byId[node.id] ? { kind: "fluid", ids: [node.id] } : (amount != null && node.count == null && !S.byId[node.id]) ? { kind: "fluid", ids: [node.id] } : { kind: "item", ids: [node.id] };
+  else if (typeof node.items === "object" && Array.isArray(node.items)) s = { kind: "item", ids: node.items.map(x => typeof x === "string" ? x : x.id || x.item) };
+  else if (node.type) s = { kind: "special", text: node.type.split(":").pop().replace(/_/g, " ") + (node.gear_type ? " (" + node.gear_type.split(":").pop() + ")" : "") + (node.action ? " " + node.action : "") };
+  else return null;
+  if (s.kind === "fluid" || s.kind === "fluidtag") s.amount = amount ?? 1000;
+  else s.count = node.count ?? 1;
+  if (node.chance != null) s.chance = node.chance;
+  return s;
+}
+function expandIds(s) { return s.ids || []; }
+
+const OUT_KEYS = ["result", "results", "output", "outputs"];
+const SKIP = new Set(["type", "neoforge:conditions", "conditions", "category", "group", "pattern", "key", "sequence", "transitional_item", "show_notification", "recipe_book_tab", "sound"]);
+function isIngredientLike(v) {
+  if (v == null) return false;
+  if (typeof v === "string") return RL.test(v) && (S.byId[v] || S.fluids[v]);
+  if (Array.isArray(v)) return v.length > 0 && v.every(x => isIngredientLike(x));
+  if (typeof v !== "object") return false;
+  if (v.item && typeof v.item === "object") return true;
+  return ["item", "tag", "fluid", "id", "fluids", "items", "children"].some(k => k in v) || (typeof v.type === "string" && /ingredient|blueprint|material|item_ability|single|compound/.test(v.type));
+}
+const SINGULAR = new Set(["ingredient", "input", "base", "addition", "template", "cast", "fluid", "tool", "result", "output", "container", "catalyst"]);
+
+// Slots of a recipe: [{role: in|out, path, stack, label, list?}] plus scalar "extras".
+function describe(j) {
+  const d = { kind: "machine", ins: [], outs: [], extras: [], lists: [] };
+  if (!j || typeof j !== "object") return d;
+  const t = j.type || "";
+  if (j.pattern && j.key) { d.kind = "grid"; }
+  else if (t === "create:sequenced_assembly") d.kind = "sequence";
+  else if (/crafting_shapeless|shapeless/.test(t) && Array.isArray(j.ingredients)) d.kind = "shapeless";
+  else if (t === "minecraft:smithing_transform" || t === "minecraft:smithing_trim") d.kind = "smithing";
+  for (const [k, v] of Object.entries(j)) {
+    if (SKIP.has(k)) continue;
+    const isOut = OUT_KEYS.includes(k);
+    const fluidHint = /fluid/i.test(k) && !/item/i.test(k);
+    if (isOut || isIngredientLike(v) || (Array.isArray(v) && v.length === 0 && /s$/.test(k) && /ingredient|input|result|output|item|fluid/.test(k))) {
+      if (d.kind === "shapeless" && k === "ingredients") continue;
+      if (d.kind === "sequence" && k === "ingredient") continue;
+      const role = isOut ? "out" : "in";
+      if (Array.isArray(v) && !SINGULAR.has(k) && !(v.length && !isIngredientLike(v[0]))) {
+        d.lists.push({ role, key: k });
+        v.forEach((x, i) => d[role + "s"].push({ role, path: [k, i], stack: toStack(x, fluidHint), key: k, inList: true }));
+      } else {
+        d[role + "s"].push({ role, path: [k], stack: toStack(v, fluidHint), key: k, label: (k === "ingredient" || k === "ingredients" || isOut) ? null : k });
+      }
+    } else if (v === null || typeof v !== "object") {
+      d.extras.push({ key: k, value: v });
+    }
+  }
+  return d;
+}
+
+// ---------------------------------------------------------------- machines
+const MACHINES = {
+  "minecraft:crafting_shaped": ["minecraft:crafting_table"], "minecraft:crafting_shapeless": ["minecraft:crafting_table"],
+  "minecraft:smelting": ["minecraft:furnace"], "minecraft:blasting": ["minecraft:blast_furnace"], "minecraft:smoking": ["minecraft:smoker"],
+  "minecraft:campfire_cooking": ["minecraft:campfire"], "minecraft:stonecutting": ["minecraft:stonecutter"],
+  "minecraft:smithing_transform": ["minecraft:smithing_table"], "minecraft:smithing_trim": ["minecraft:smithing_table"],
+  "create:mixing": ["create:mechanical_mixer", "create:basin"], "create:compacting": ["create:mechanical_press", "create:basin"],
+  "create:pressing": ["create:mechanical_press"], "create:crushing": ["create:crushing_wheel"], "create:milling": ["create:millstone"],
+  "create:cutting": ["create:mechanical_saw"], "create:deploying": ["create:deployer"], "create:filling": ["create:spout"],
+  "create:emptying": ["create:item_drain"], "create:splashing": ["create:encased_fan", "minecraft:water_bucket"],
+  "create:haunting": ["create:encased_fan", "minecraft:soul_campfire"], "create:sandpaper_polishing": ["create:sand_paper"],
+  "create:mechanical_crafting": ["create:mechanical_crafter"], "create:item_application": [], "create:sequenced_assembly": [],
+  "create_dragons_plus:freezing": ["create:encased_fan", "minecraft:powder_snow_bucket"], "create_dragons_plus:ending": ["create:encased_fan", "minecraft:dragon_head"],
+  "createaddition:charging": ["createaddition:tesla_coil"], "createaddition:rolling": ["createaddition:rolling_mill"],
+  "createaddition:liquid_burning": ["create:blaze_burner"],
+  "create_new_age:energising": ["create_new_age:basic_energiser"],
+  "tieredfoundry:melting": ["tieredfoundry:foundry_controller"], "tieredfoundry:alloying": ["tieredfoundry:foundry_controller"],
+  "tieredfoundry:casting": ["tieredfoundry:casting_table"], "tieredfoundry:part_casting": ["tieredfoundry:casting_table"],
+  "farmersdelight:cutting": ["farmersdelight:cutting_board"], "farmersdelight:cooking": ["farmersdelight:cooking_pot"],
+  "createestrogen:centrifuging": ["createestrogen:centrifuge"], "silentgear:gear_crafting": ["minecraft:crafting_table"],
+  "silentgear:compound_part": ["minecraft:crafting_table"], "silentgear:salvaging": ["silentgear:salvager"],
+};
+function machinesFor(j, type) {
+  let m = MACHINES[type];
+  if (type === "tieredfoundry:casting" && j && j.block === "basin") m = ["tieredfoundry:casting_basin"];
+  if (!m) {
+    const [ns, p] = (type || "x:x").split(":");
+    const base = (p || "").split("/")[0];
+    const guesses = [`${ns}:${base}`, `${ns}:${base.replace(/ing$/, "er")}`, `${ns}:${base.replace(/ing$/, "")}`, `${ns}:${base.replace(/ing$/, "e")}`, `${ns}:${base}_station`, `${ns}:${base}_table`];
+    m = guesses.filter(g => S.byId[g]).slice(0, 1);
+  }
+  return (m || []).filter(x => S.byId[x]);
+}
+function typeName(type) {
+  const m = MACHINES[type]?.[0]; if (m && S.byId[m]) return S.byId[m].name;
+  return (type || "?").split(":").pop().replace(/[_/]/g, " ");
+}
+
+// ---------------------------------------------------------------- tooltip
+const tip = $("#tip");
+function showTip(e, s) {
+  if (!s) return;
+  tip.innerHTML = "";
+  if (s.kind === "special") { tip.appendChild(el("div", null, s.text)); }
+  else {
+    const cur = currentId(s);
+    const nm = s.kind === "tag" || s.kind === "fluidtag" ? "#" + s.tagname : (s.kind === "fluid" ? fluidName(cur) : itemName(cur));
+    tip.appendChild(el("div", null, nm));
+    if (s.kind === "tag" || s.kind === "fluidtag") tip.appendChild(el("div", "ex", `${s.ids.length} ${s.kind === "tag" ? "items" : "fluids"}; showing ${s.kind === "tag" ? itemName(cur) : fluidName(cur)}`));
+    else if (s.alts) tip.appendChild(el("div", "ex", `any of ${s.ids.length}`));
+    if (s.amount != null) tip.appendChild(el("div", "ex", s.amount + " mB"));
+    if (s.chance != null) tip.appendChild(el("div", "ex", s.chance <= 1 ? `${+(s.chance * 100).toFixed(1)}% chance` : `weight ${s.chance}`));
+    if (cur) tip.appendChild(el("div", "id", cur));
+    const mod = (cur || "").split(":")[0]; if (S.mods[mod]) tip.appendChild(el("div", "mod", S.mods[mod]));
+  }
+  tip.style.display = "block"; moveTip(e);
+}
+function moveTip(e) { tip.style.left = Math.min(e.clientX + 14, innerWidth - 370) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+
+// ---------------------------------------------------------------- drawing slots
+let TICK = 0; setInterval(() => { TICK++; document.querySelectorAll(".slot[data-cycle]").forEach(cycleSlot); }, 1000);
+function currentId(s) { if (!s || !s.ids || !s.ids.length) return null; return s.ids[TICK % s.ids.length]; }
+function cycleSlot(div) { const s = div._stack; if (!s || !s.ids || s.ids.length < 2) return; fillSlot(div, s); }
+function fillSlot(div, s) {
+  [...div.childNodes].forEach(c => { if (!c.classList || !c.classList.contains("keep")) c.remove(); });
+  if (!s) return;
+  if (s.kind === "special") { div.appendChild(el("div", "noico", s.text.slice(0, 18))); return; }
+  const cur = currentId(s);
+  if (!cur) { div.appendChild(el("div", "noico", s.tagname ? "#" + s.tagname.split(/[:/]/).pop() : "empty")); }
+  else div.appendChild(s.kind === "fluid" || s.kind === "fluidtag" ? fluidIcon(cur) : itemIcon(cur));
+  if (s.kind === "tag" || s.kind === "fluidtag") div.appendChild(el("span", "tagmark", "#"));
+  if (s.amount != null) div.appendChild(el("span", "cnt", fmtAmount(s.amount)));
+  else if (s.count > 1) div.appendChild(el("span", "cnt", s.count));
+  if (s.chance != null && !(s.chance === 1)) div.appendChild(el("span", "chance", s.chance <= 1 ? Math.round(s.chance * 100) + "%" : "w" + s.chance));
+}
+function fmtAmount(a) { return a >= 1000 && a % 1000 === 0 ? (a / 1000) + "B" : a + ""; }
+function slot(s, opts = {}) {
+  const div = el("div", "slot" + (opts.out ? " out" : "") + (opts.cat ? " cat" : "") + (opts.big ? " big" : "") + (s ? "" : " empty") + ((s && (s.kind === "fluid" || s.kind === "fluidtag")) ? " fluid" : ""));
+  div._stack = s;
+  fillSlot(div, s);
+  if (s && s.ids && s.ids.length > 1) div.dataset.cycle = "1";
+  div.addEventListener("mouseenter", e => showTip(e, div._stack));
+  div.addEventListener("mousemove", moveTip);
+  div.addEventListener("mouseleave", hideTip);
+  if (opts.edit) {
+    div.classList.add("editable");
+    div.addEventListener("click", e => { e.stopPropagation(); hideTip(); opts.edit(div, e); });
+  } else if (s && s.kind !== "special") {
+    div.addEventListener("click", e => { e.stopPropagation(); navTo(s, "recipes"); });
+    div.addEventListener("contextmenu", e => { e.preventDefault(); e.stopPropagation(); navTo(s, "uses"); });
+  }
+  return div;
+}
+function navTo(s, mode) {
+  if (s.kind === "tag" || s.kind === "fluidtag") return showQuery({ kind: mode, id: "#" + s.tagname, also: s.ids });
+  const id = currentId(s); if (id) showQuery({ kind: mode, id });
+}
+
+// ---------------------------------------------------------------- drawing a recipe
+// ed: editing hooks or null. ed.slot(path, role, stack) -> click handler; ed.grid(x, y) for shaped grids.
+function drawRecipe(j, row, ed) {
+  const body = el("div", "body");
+  if (!j) return body;
+  const type = j.type || row?.type || "";
+  const d = describe(j);
+  const mk = (s, path, role, o = {}) => slot(s, { ...o, out: role === "out", edit: ed ? ed.slot(path, role, s) : null });
+  const machineCol = () => {
+    const c = el("div", "col");
+    const heat = j.heat_requirement || j.heatRequirement || (j.superheated ? "superheated" : null);
+    if (heat && heat !== "none") { c.appendChild(slot({ kind: "item", ids: ["create:blaze_burner"], count: 1 }, { cat: true })); c.appendChild(el("span", "heat " + heat, heat)); }
+    const info = infoLines(j, type); if (info) c.appendChild(el("div", "info", info));
+    return c;
+  };
+  const insBox = (list) => { const b = el("div", "ins"); for (const s of list) b.appendChild(labelled(mk(s.stack, s.path, "in"), s.label)); if (ed && d.lists.some(l => l.role === "in")) b.appendChild(addBtn(d, "in")); return b; };
+  const outsBox = (list) => { const b = el("div", "outs"); for (const s of list) b.appendChild(mk(s.stack, s.path, "out")); if (ed && d.lists.some(l => l.role === "out")) b.appendChild(addBtn(d, "out")); return b; };
+  function addBtn(d, role) {
+    const b = el("button", "small", "+"); b.title = role === "in" ? "Add an ingredient" : "Add an output";
+    b.onclick = e => { e.stopPropagation(); ed.add(d.lists.find(l => l.role === role).key, role); };
+    return b;
+  }
+
+  if (d.kind === "grid") {
+    const pat = j.pattern || []; const h = Math.max(pat.length, type.includes("mechanical") ? pat.length : 3);
+    const w = Math.max(...pat.map(r => r.length), type.includes("mechanical") ? 0 : 3);
+    const g = el("div", "grid"); g.style.gridTemplateColumns = `repeat(${w}, 36px)`;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const ch = (pat[y] || "")[x] || " ";
+      const s = ch !== " " && j.key[ch] != null ? toStack(j.key[ch]) : null;
+      g.appendChild(slot(s, { edit: ed ? ed.grid(x, y) : null }));
+    }
+    body.appendChild(g);
+    if (ed) { const c = el("div", "col"); const a = el("button", "small", "+ col"); a.onclick = e => { e.stopPropagation(); ed.resize(1, 0); }; const b = el("button", "small", "+ row"); b.onclick = e => { e.stopPropagation(); ed.resize(0, 1); }; const t = el("button", "small", "trim"); t.title = "Remove empty edge rows and columns"; t.onclick = e => { e.stopPropagation(); ed.resize(0, 0, true); }; c.append(a, b, t); body.appendChild(c); }
+    body.appendChild(machineCol()); body.appendChild(el("div", "arrow")); body.appendChild(outsBox(d.outs));
+  } else if (d.kind === "shapeless") {
+    const g = el("div", "grid"); const n = j.ingredients.length; const w = n > 4 ? 3 : n > 1 ? 2 : 1; g.style.gridTemplateColumns = `repeat(${Math.max(w, 1)}, 36px)`;
+    j.ingredients.forEach((x, i) => g.appendChild(mk(toStack(x), ["ingredients", i], "in")));
+    body.appendChild(g);
+    if (ed) { const b = el("button", "small", "+"); b.title = "Add an ingredient"; b.onclick = e => { e.stopPropagation(); ed.add("ingredients", "in"); }; body.appendChild(b); }
+    body.appendChild(el("span", "info", "shapeless"));
+    body.appendChild(machineCol()); body.appendChild(el("div", "arrow")); body.appendChild(outsBox(d.outs));
+  } else if (d.kind === "sequence") {
+    const seq = el("div", "seq");
+    seq.appendChild(labelled(mk(toStack(j.ingredient), ["ingredient"], "in"), "base"));
+    seq.appendChild(el("div", "arrow"));
+    (j.sequence || []).forEach((st, i) => {
+      const c = el("div", "step");
+      c.appendChild(el("span", "n", (i + 1) + ". " + typeName(st.type)));
+      const m = machinesFor(st, st.type)[0]; if (m) c.appendChild(slot({ kind: "item", ids: [m], count: 1 }, { cat: true }));
+      const extra = (st.ingredients || []).slice(1);
+      extra.forEach((x, k) => c.appendChild(mk(toStack(x), ["sequence", i, "ingredients", k + 1], "in")));
+      if (st.energy_needed) c.appendChild(el("span", "n", fmtEnergy(st.energy_needed)));
+      seq.appendChild(c);
+    });
+    seq.appendChild(el("span", "loops", "× " + (j.loops ?? 1)));
+    seq.appendChild(el("div", "arrow"));
+    body.appendChild(seq);
+    const tr = j.transitional_item ? toStack(j.transitional_item) : null;
+    const oc = el("div", "col"); oc.appendChild(outsBox(d.outs));
+    if (tr) { const t = el("div", "row"); t.appendChild(el("span", "info", "in progress:")); t.appendChild(slot(tr, { cat: true, edit: ed ? ed.slot(["transitional_item"], "trans", tr) : null })); oc.appendChild(t); }
+    body.appendChild(oc);
+  } else if (d.kind === "smithing") {
+    for (const k of ["template", "base", "addition"]) if (k in j) body.appendChild(labelled(mk(toStack(j[k]), [k], "in"), k));
+    body.appendChild(machineCol()); body.appendChild(el("div", "arrow")); body.appendChild(outsBox(d.outs));
+  } else {
+    body.appendChild(insBox(d.ins));
+    body.appendChild(machineCol());
+    body.appendChild(el("div", "arrow"));
+    body.appendChild(outsBox(d.outs));
+  }
+  return body;
+}
+function labelled(slotDiv, label) {
+  if (!label) return slotDiv;
+  const c = el("div", "col"); c.appendChild(slotDiv); c.appendChild(el("span", "info", label.replace(/_/g, " "))); return c;
+}
+function fmtEnergy(n) { return n >= 1e6 ? (n / 1e6) + "M FE" : n >= 1e3 ? (n / 1e3) + "k FE" : n + " FE"; }
+function infoLines(j, type) {
+  const out = [];
+  if (j.processing_time ?? j.processingTime) out.push(((j.processing_time ?? j.processingTime) / 20) + "s");
+  if (j.cookingtime) out.push((j.cookingtime / 20) + "s");
+  if (j.cooking_time) out.push((j.cooking_time / 20) + "s");
+  if (j.temperature) out.push(j.temperature + "°");
+  if (j.energy_needed) out.push(fmtEnergy(j.energy_needed));
+  if (j.energy) out.push(fmtEnergy(j.energy));
+  if (j.burnTime) out.push(j.burnTime + " ticks");
+  if (j.experience) out.push(j.experience + " xp");
+  if (j.block && type.startsWith("tieredfoundry")) out.push(j.block);
+  if (j.ore) out.push("ore");
+  return out.join(" · ");
+}
+
+function card(row, j, opts = {}) {
+  const c = el("div", "card" + (row.status ? " " + row.status : "") + (V.sel === row.id && !opts.preview ? " sel" : ""));
+  const t = el("div", "ttl");
+  const ms = el("span", "mach");
+  for (const m of machinesFor(j, row.type)) ms.appendChild(itemIcon(m, 18));
+  t.appendChild(ms);
+  t.appendChild(el("span", "rid", typeName(row.type) + "  ·  " + row.id)).title = row.id + "\n" + row.type;
+  for (const b of badges(row)) t.appendChild(b);
+  c.appendChild(t);
+  if (row.origin === "script") {
+    c.classList.add("script");
+    const sc = (opts.full || {}).script;
+    const b = el("div", "body");
+    const outs = el("div", "outs"); for (const o of row.out) outs.appendChild(slot({ kind: "item", ids: [o], count: 1 }, { out: true }));
+    const ins = el("div", "ins"); for (const i of row.in.slice(0, 12)) ins.appendChild(slot({ kind: "item", ids: [i], count: 1 }));
+    b.append(ins, el("div", "arrow"), outs); c.appendChild(b);
+    c.appendChild(el("div", "info", "Made by " + row.script + " (read-only here: change the script)"));
+    if (sc && opts.preview) c.appendChild(el("pre", null, sc.code));
+  } else {
+    c.appendChild(drawRecipe(j, row, opts.ed || null));
+  }
+  if (!opts.preview) c.addEventListener("click", () => openRecipe(row.id));
+  return c;
+}
+function badges(row) {
+  const out = [];
+  const b = (cls, txt, title) => { const s = el("span", "badge b-" + cls, txt); if (title) s.title = title; out.push(s); };
+  if (row.origin === "override") b("override", "override", row.file);
+  if (row.origin === "ours") b("ours", "ours", row.file);
+  if (row.origin === "script") b("script", "script", row.script);
+  if (row.status === "removed") b("removed", "removed", row.by ? "by " + row.by : row.file);
+  if (row.status === "inactive") b("inactive", "needs " + (row.needs || []).join(", "));
+  if (row.status === "broken") b("broken", "broken JSON", row.file);
+  if (row.hidden) b("hidden", "hidden", "every output is in c:hidden_from_recipe_viewers");
+  if (row.gen) b("gen", "generated", "written by " + row.gen);
+  return out;
+}
+
+// ---------------------------------------------------------------- item index
+function renderIndex() {
+  const q = $("#itemSearch").value.trim().toLowerCase(), mod = $("#itemMod").value;
+  const g = $("#grid"); g.innerHTML = "";
+  let list = S.items;
+  if (mod) list = list.filter(i => i.mod === mod);
+  if (q) {
+    if (q.startsWith("#")) { const t = q.slice(1); const set = new Set(); for (const [k, v] of Object.entries(S.tags.item)) if (k.includes(t)) v.forEach(x => set.add(x)); list = list.filter(i => set.has(i.id)); }
+    else if (q.startsWith("@")) { const m = q.slice(1); list = list.filter(i => i.mod.includes(m) || (S.mods[i.mod] || "").toLowerCase().includes(m)); }
+    else list = list.filter(i => i.name.toLowerCase().includes(q) || i.id.includes(q));
+  }
+  const max = V.indexMax || 600;
+  for (const it of list.slice(0, max)) {
+    const d = el("div", "it");
+    d.appendChild(itemIcon(it.id));
+    const s = { kind: "item", ids: [it.id], count: 1 };
+    d.addEventListener("mouseenter", e => showTip(e, s)); d.addEventListener("mousemove", moveTip); d.addEventListener("mouseleave", hideTip);
+    d.onclick = () => showQuery({ kind: "recipes", id: it.id });
+    d.oncontextmenu = e => { e.preventDefault(); showQuery({ kind: "uses", id: it.id }); };
+    g.appendChild(d);
+  }
+  if (list.length > max) { const m = el("div", "more"); const b = el("button", null, `Show more (${list.length - max} left)`); b.onclick = () => { V.indexMax = max + 600; renderIndex(); }; m.appendChild(b); g.appendChild(m); }
+}
+
+// ---------------------------------------------------------------- recipe list
+function showQuery(q, noHistory) {
+  if (V.query && !noHistory) V.history.push(V.query);
+  V.query = q; V.page = 60; renderList();
+}
+function queryRows() {
+  const q = V.query || { kind: "all" };
+  let rows;
+  if (q.kind === "recipes" || q.kind === "uses") {
+    const idx = q.kind === "recipes" ? S.outIdx : S.inIdx;
+    const keys = [q.id, ...(q.also || [])];
+    if (!q.id.startsWith("#")) for (const [t, m] of Object.entries(S.tags.item)) if (m.includes(q.id)) keys.push("#" + t);
+    if (!q.id.startsWith("#")) for (const [t, m] of Object.entries(S.tags.fluid)) if (m.includes(q.id)) keys.push("#" + t);
+    const set = new Set(); rows = [];
+    for (const k of keys) for (const r of idx[k] || []) if (!set.has(r.id)) { set.add(r.id); rows.push(r); }
+  } else rows = S.rows;
+  const f = $("#recSearch").value.trim().toLowerCase(), ty = $("#recType").value, st = $("#recState").value;
+  if (ty) rows = rows.filter(r => r.type === ty);
+  if (!st) rows = rows.filter(r => r.status !== "inactive");
+  if (st === "changed") rows = rows.filter(r => r.origin !== "mod" || r.status === "removed");
+  else if (st === "override" || st === "ours" || st === "script") rows = rows.filter(r => r.origin === st);
+  else if (st === "removed" || st === "inactive") rows = rows.filter(r => r.status === st);
+  else if (st === "gen") rows = rows.filter(r => r.gen);
+  if (f) rows = rows.filter(r => r.id.includes(f) || r.type.includes(f) || r.out.some(o => o.includes(f) || itemName(o).toLowerCase().includes(f)) || r.in.some(o => o.includes(f)));
+  return rows;
+}
+const FULL = {};
+async function fetchFull(id) { if (!FULL[id]) FULL[id] = await getJSON("/api/recipe?id=" + encodeURIComponent(id)); return FULL[id]; }
+let LIST_GEN = 0;
+async function renderList() {
+  const gen = ++LIST_GEN;
+  const q = V.query || { kind: "all" };
+  const rows = queryRows();
+  $("#listTitle").textContent = q.kind === "all" ? "All recipes" : (q.kind === "recipes" ? "Recipes for " : "Uses of ") + (q.id.startsWith("#") ? q.id : itemName(q.id) + " (" + q.id + ")");
+  $("#listCount").textContent = rows.length + " recipe" + (rows.length === 1 ? "" : "s");
+  const box = $("#cards"); box.innerHTML = "";
+  const show = rows.slice(0, V.page);
+  // fetch the shown recipes' JSON in small batches
+  const fulls = await Promise.all(show.map(r => fetchFull(r.id).catch(() => null)));
+  if (gen !== LIST_GEN) return;
+  show.forEach((r, i) => { const f = fulls[i]; box.appendChild(card(r, f ? f.json : null, { full: f })); });
+  $("#moreBtn").style.display = rows.length > V.page ? "" : "none";
+}
+
+// ---------------------------------------------------------------- editor
+async function openRecipe(id, keep) {
+  V.sel = id;
+  document.querySelectorAll(".card.sel").forEach(c => c.classList.remove("sel"));
+  delete FULL[id];
+  const full = await fetchFull(id);
+  const row = S.rowById[id];
+  V.ed = { id, row, full, json: full.json ? clone(full.json) : null, dirty: false, isNew: false };
+  if (row && row.status === "removed" && full.ours && full.ours["neoforge:conditions"] && Object.keys(full.ours).length === 1) V.ed.json = clone(full.mod || full.json);
+  renderEditor();
+  [...document.querySelectorAll("#cards .card")].forEach(c => { if (c.querySelector(".rid")?.title.startsWith(id + "\n")) c.classList.add("sel"); });
+}
+function newRecipe(type, id) {
+  const tpl = clone(TEMPLATES[type] || { type });
+  V.sel = id; V.ed = { id, row: S.rowById[id] || { id, type: tpl.type, origin: "ours", in: [], out: [] }, full: {}, json: tpl, dirty: true, isNew: !S.rowById[id] };
+  renderEditor();
+}
+function renderEditor() {
+  const ed = V.ed, box = $("#editor"); box.innerHTML = "";
+  if (!ed) { box.appendChild(el("div", "empty-ed", "Pick a recipe to edit it, or start a new one.")); return; }
+  const row = ed.row || {};
+  const h = el("h3", null, ed.id); box.appendChild(h);
+  const where = el("div", "note");
+  where.textContent = ed.isNew ? "New recipe (not saved yet)." : row.origin === "script" ? `Added by pack/kubejs/server_scripts/${row.script}.`
+    : row.origin === "mod" ? `From ${row.jar}. Saving writes an override with the same id.`
+    : row.origin === "override" ? `Our override ${row.file} replaces the recipe in ${row.jar}.`
+    : row.origin === "ours" ? `Our recipe: ${row.file}.` : "New recipe (not saved yet).";
+  box.appendChild(where);
+  const bb = el("div"); for (const b of badges(row)) { bb.appendChild(b); bb.appendChild(document.createTextNode(" ")); } box.appendChild(bb);
+  if (row.gen) box.appendChild(el("div", "warn", `Written by ${row.gen}: saving here works, but the next run of that script overwrites it. For a lasting change, edit the script.`));
+  if (row.status === "removed" && row.by) box.appendChild(el("div", "warn", `Removed by ${row.by}. A save here doesn't bring it back while the script still removes it.`));
+  if (row.status === "inactive") box.appendChild(el("div", "note", `Only loads when ${(row.needs || []).join(", ")} is installed.`));
+
+  if (row.origin === "script") {
+    const p = el("div", "preview"); p.appendChild(card(row, null, { preview: true, full: ed.full })); box.appendChild(p);
+    const b = el("div", "btnrow"); const cp = el("button", null, "Copy as a JSON recipe"); cp.title = "Start a JSON recipe with a new id (you fill in the slots)";
+    cp.onclick = () => { $("#nType").value = guessTemplate(row.kind); $("#nId").value = ed.id + "_json"; openNew(); };
+    b.appendChild(cp); box.appendChild(b);
+    return;
+  }
+
+  const prev = el("div", "preview");
+  const err = el("div", "err");
+  const draw = () => {
+    prev.innerHTML = "";
+    const r2 = { ...row, type: ed.json?.type || row.type, status: null, gen: null, hidden: null, origin: "x" };
+    prev.appendChild(card(r2, ed.json, { preview: true, ed: hooks() }));
+  };
+  box.appendChild(prev);
+  box.appendChild(el("div", "note", "Click a slot to change it. Click a grid square to fill it."));
+
+  // type + extras
+  const ex = el("div"); box.appendChild(ex);
+  const drawExtras = () => {
+    ex.innerHTML = "";
+    ex.appendChild(el("label", "f", "Settings"));
+    const g = el("div", "extras");
+    const addRow = (k, input, rm) => { g.appendChild(el("span", "k", k)); g.appendChild(input); g.appendChild(rm || el("span")); };
+    const ti = el("input"); ti.value = ed.json.type || ""; ti.onchange = () => { ed.json.type = ti.value.trim(); changed(true); };
+    addRow("type", ti);
+    const d = describe(ed.json);
+    for (const { key, value } of d.extras) {
+      let input;
+      const opts = SELECTS[key];
+      if (opts) { input = el("select"); for (const o of opts) { const op = el("option", null, o); op.value = o; input.appendChild(op); } input.value = value; }
+      else if (typeof value === "boolean") { input = el("select"); for (const o of ["true", "false"]) input.appendChild(el("option", null, o)); input.value = String(value); }
+      else { input = el("input"); input.value = value; if (typeof value === "number") input.type = "number", input.step = "any"; }
+      input.onchange = () => {
+        let v = input.value;
+        if (typeof value === "number") v = v === "" ? 0 : Number(v); else if (typeof value === "boolean") v = v === "true";
+        ed.json[key] = v; changed(true);
+      };
+      const rm = el("button", "small danger", "×"); rm.title = "Remove this setting"; rm.onclick = () => { delete ed.json[key]; changed(true); };
+      addRow(key, input, rm);
+    }
+    ex.appendChild(g);
+    const add = el("div", "row"); add.style.marginTop = "4px";
+    const sel = el("select"); sel.appendChild(el("option", null, "+ add a setting..."));
+    for (const k of optionalFields(ed.json.type)) if (!(k in ed.json)) { const o = el("option", null, k); o.value = k; sel.appendChild(o); }
+    const o2 = el("option", null, "other..."); o2.value = "__other"; sel.appendChild(o2);
+    sel.onchange = () => {
+      let k = sel.value; if (k === "__other") { k = prompt("Setting name (as the mod's JSON names it):"); if (!k) return drawExtras(); }
+      ed.json[k] = DEFAULTS[k] ?? 0; changed(true);
+    };
+    add.appendChild(sel); ex.appendChild(add);
+
+    if (ed.json.type === "create:sequenced_assembly") ex.appendChild(seqEditor());
+  };
+  box.appendChild(err);
+
+  const btns = el("div", "btnrow");
+  const save = el("button", "primary", "Save"); save.onclick = doSave;
+  const rmv = el("button", "danger", row.status === "removed" ? "Removed" : "Remove"); rmv.title = "Switch this recipe off (writes the 78-byte neoforge:false file)";
+  rmv.disabled = ed.isNew; rmv.onclick = doRemove;
+  const rev = el("button", null, row.origin === "ours" ? "Delete file" : "Revert to mod's"); rev.title = "Delete our file for this id";
+  rev.disabled = ed.isNew || !(row.origin === "override" || row.origin === "ours"); rev.onclick = doRevert;
+  const dup = el("button", null, "Duplicate as new"); dup.onclick = () => { const nid = prompt("New recipe id:", S.ns + ":" + ed.id.split(":")[1].split("/").pop() + "_2"); if (!nid) return; const j = clone(ed.json); V.ed = { id: nid, row: { id: nid, type: j.type, origin: "ours", in: [], out: [] }, full: {}, json: j, dirty: true, isNew: true }; renderEditor(); };
+  const rst = el("button", null, "Discard changes"); rst.onclick = () => openRecipe(ed.id);
+  btns.append(save, rmv, rev, dup, rst);
+  if (ed.full && ed.full.mod && row.origin === "override") { const sm = el("button", null, "Show mod's"); sm.onclick = () => { ed.json = clone(ed.full.mod); changed(true); }; sm.title = "Load the mod's original recipe into the editor (save to keep it)"; btns.appendChild(sm); }
+  box.appendChild(btns);
+  const dirtyNote = el("div", "warn"); box.appendChild(dirtyNote);
+
+  box.appendChild(el("label", "f", "JSON"));
+  const ta = el("textarea"); box.appendChild(ta);
+  ta.oninput = () => {
+    try { const j = JSON.parse(ta.value); if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error("not an object"); ed.json = j; err.textContent = ""; changed(false); }
+    catch (e) { err.textContent = "JSON: " + e.message; }
+  };
+  const idRow = el("div", "row"); idRow.style.marginTop = "8px";
+  box.appendChild(el("label", "f", "Recipe id"));
+  const idIn = el("input"); idIn.value = ed.id; idIn.style.width = "100%";
+  idIn.onchange = () => { const v = idIn.value.trim(); if (v !== ed.id) { ed.id = v; ed.isNew = !S.rowById[v]; h.textContent = v; ed.dirty = true; dirtyNote.textContent = "Not saved. New id: saving writes a new file."; } };
+  box.appendChild(idIn);
+
+  function changed(updateText) {
+    ed.dirty = true; dirtyNote.textContent = "Not saved.";
+    draw(); drawExtras();
+    if (updateText) ta.value = JSON.stringify(ed.json, null, 2);
+    hidePop();
+  }
+  ed.changed = changed;
+  draw(); drawExtras(); ta.value = JSON.stringify(ed.json, null, 2);
+  if (ed.dirty) dirtyNote.textContent = "Not saved.";
+}
+function guessTemplate(kind) {
+  if (/sequenced/.test(kind)) return "create:sequenced_assembly";
+  if (/shapeless/.test(kind)) return "minecraft:crafting_shapeless";
+  if (/shaped/.test(kind)) return "minecraft:crafting_shaped";
+  const k = "create:" + kind.split(".").pop(); return TEMPLATES[k] ? k : "minecraft:crafting_shaped";
+}
+
+// ---- editing hooks used by drawRecipe
+function getAt(o, path) { for (const p of path) { if (o == null) return undefined; o = o[p]; } return o; }
+function setAt(o, path, v) { for (let i = 0; i < path.length - 1; i++) o = o[path[i]]; o[path[path.length - 1]] = v; }
+function delAt(o, path) { const parent = getAt(o, path.slice(0, -1)); const k = path[path.length - 1]; if (Array.isArray(parent)) parent.splice(k, 1); else delete parent[k]; }
+function hooks() {
+  const ed = V.ed;
+  return {
+    slot: (path, role) => (div) => openPop(div, { path, role }),
+    grid: (x, y) => (div) => openPop(div, { grid: [x, y], role: "in" }),
+    add: (key, role) => {
+      const arr = ed.json[key] || (ed.json[key] = []);
+      arr.push(arr.length ? clone(arr[arr.length - 1]) : (role === "out" ? { id: "minecraft:stone" } : { item: "minecraft:stone" }));
+      ed.changed(true);
+      setTimeout(() => { const s = [...document.querySelectorAll("#editor .preview .slot.editable")]; }, 0);
+    },
+    resize: (dx, dy, trim) => {
+      const j = ed.json; let pat = (j.pattern || []).slice();
+      const w = Math.max(3, ...pat.map(r => r.length));
+      if (trim) pat = trimPattern(pat);
+      else { pat = pat.map(r => r.padEnd(w + dx, " ")); for (let i = 0; i < dy; i++) pat.push(" ".repeat(w + dx)); if (!pat.length) pat = [" ".repeat(w + dx)]; }
+      j.pattern = pat; ed.changed(true);
+    },
+  };
+}
+function trimPattern(pat) {
+  while (pat.length && !pat[0].trim()) pat.shift();
+  while (pat.length && !pat[pat.length - 1].trim()) pat.pop();
+  if (!pat.length) return pat;
+  const w = Math.max(...pat.map(r => r.length)); pat = pat.map(r => r.padEnd(w, " "));
+  let l = 0, r = w; while (l < r && pat.every(p => p[l] === " ")) l++; while (r > l && pat.every(p => p[r - 1] === " ")) r--;
+  return pat.map(p => p.slice(l, r));
+}
+function setGridCell(x, y, ing) {
+  const j = V.ed.json; const key = j.key || (j.key = {});
+  const size = Math.max(3, ...(j.pattern || []).map(r => r.length));
+  let pat = (j.pattern || []).map(r => r.padEnd(Math.max(size, x + 1), " "));
+  while (pat.length <= y) pat.push(" ".repeat(Math.max(size, x + 1)));
+  let ch = " ";
+  if (ing) {
+    const s = JSON.stringify(ing);
+    ch = Object.keys(key).find(k => JSON.stringify(key[k]) === s);
+    if (!ch) {
+      const id = (ing.item || ing.tag || "x").split(":").pop().split("/").pop();
+      const pref = [id[0].toUpperCase(), ...("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""))];
+      ch = pref.find(c => /[A-Z]/.test(c) && !(c in key) && !pat.some(r => r.includes(c))) || "#";
+      key[ch] = ing;
+    }
+  }
+  pat[y] = pat[y].slice(0, x) + ch + pat[y].slice(x + 1);
+  // drop keys no longer used
+  for (const k of Object.keys(key)) if (!pat.some(r => r.includes(k))) delete key[k];
+  j.pattern = pat;
+}
+
+// ---- slot popover
+const pop = $("#pop");
+function hidePop() { pop.classList.remove("on"); }
+document.addEventListener("mousedown", e => { if (!pop.contains(e.target) && !$("#modal").contains(e.target)) hidePop(); });
+function nodeKind(node, role) {
+  const s = toStack(node, false);
+  if (!s) return role === "out" ? "item" : "item";
+  return s.kind === "special" ? "special" : s.kind;
+}
+function openPop(div, where) {
+  const ed = V.ed, j = ed.json;
+  let node;
+  if (where.grid) { const [x, y] = where.grid; const ch = ((j.pattern || [])[y] || "")[x] || " "; node = ch !== " " ? clone(j.key[ch]) : null; }
+  else node = clone(getAt(j, where.path));
+  const role = where.role;
+  let s = node != null ? toStack(node) : null;
+  let kind = s ? s.kind : "item";
+  let id = s ? (s.kind === "tag" || s.kind === "fluidtag" ? s.tagname : (s.ids || [])[0]) : "";
+  pop.innerHTML = "";
+  const cur = el("div", "cur"); const cs = slot(s); cur.appendChild(cs);
+  const nm = el("div", "name", s ? (s.kind === "tag" || s.kind === "fluidtag" ? "#" + id : s.kind === "fluid" ? fluidName(id) : s.kind === "special" ? s.text : itemName(id)) : "(empty)");
+  cur.appendChild(nm); pop.appendChild(cur);
+  if (s && s.alts) pop.appendChild(el("div", "note", "This slot accepts any of several ingredients; picking one replaces them all (edit the JSON to keep a list)."));
+  if (kind === "special") { pop.appendChild(el("div", "note", "This is a special ingredient (" + s.text + "); edit it in the JSON below.")); }
+
+  const g = el("div", "grid2");
+  const kindSel = el("select");
+  const kinds = role === "trans" ? ["item"] : role === "out" ? ["item", "fluid"] : ["item", "tag", "fluid", "fluidtag"];
+  for (const k of kinds) { const o = el("option", null, { item: "Item", tag: "Item tag", fluid: "Fluid", fluidtag: "Fluid tag" }[k]); o.value = k; kindSel.appendChild(o); }
+  kindSel.value = kinds.includes(kind) ? kind : "item";
+  const idIn = el("input"); idIn.value = id || ""; idIn.placeholder = "namespace:id";
+  const pickB = el("button", "small", "Pick...");
+  const idWrap = el("div", "row"); idWrap.append(idIn, pickB); idIn.style.flex = "1";
+  const numIn = el("input"); numIn.type = "number"; numIn.min = "1";
+  const chIn = el("input"); chIn.type = "number"; chIn.step = "any"; chIn.min = "0"; chIn.placeholder = "1 = always";
+  const numLabel = el("span", "k");
+  const isFl = () => kindSel.value === "fluid" || kindSel.value === "fluidtag";
+  const syncNum = () => { numLabel.textContent = isFl() ? "Amount (mB)" : "Count"; numIn.value = isFl() ? (s?.amount ?? 250) : (s?.count ?? 1); };
+  syncNum();
+  if (s && s.chance != null) chIn.value = s.chance;
+  kindSel.onchange = () => { syncNum(); idIn.value = ""; };
+  g.append(el("span", "k", "Kind"), kindSel, el("span", "k", "Id"), idWrap, numLabel, numIn);
+  const hasChance = role === "out" && !where.grid;
+  if (hasChance) g.append(el("span", "k", "Chance"), chIn);
+  pop.appendChild(g);
+  if (role === "in" && !where.grid && !isFl() && where.path && typeof where.path[where.path.length - 1] === "number") pop.appendChild(el("div", "note", "A count above 1 adds that many copies of the ingredient (machines read one item per entry)."));
+  if (where.grid) pop.appendChild(el("div", "note", "Grid squares hold one item each."));
+  if (where.grid) { numIn.disabled = true; }
+  pickB.onclick = () => openPicker(kindSel.value, v => { idIn.value = v; });
+
+  const btns = el("div", "btnrow");
+  const ok = el("button", "primary", "Apply");
+  ok.onclick = () => {
+    const nid = idIn.value.trim().replace(/^#/, "");
+    if (!RL.test(nid)) { alert("Pick an id first (namespace:path)."); return; }
+    const n = Math.max(1, parseInt(numIn.value || "1", 10) || 1);
+    const ch = chIn.value === "" ? null : Number(chIn.value);
+    if (where.grid) { setGridCell(where.grid[0], where.grid[1], buildIngredient(null, kindSel.value, nid, 1, role)); }
+    else if (role === "trans") { setTransitional(nid); }
+    else {
+      const built = buildIngredient(node, kindSel.value, nid, n, role, ch, where.path);
+      const parentArr = getAt(j, where.path.slice(0, -1));
+      if (role === "in" && Array.isArray(parentArr) && typeof where.path[where.path.length - 1] === "number" && !isFl() && n > 1 && !where.path.includes("sequence")) {
+        const idx = where.path[where.path.length - 1];
+        parentArr.splice(idx, 1, ...Array.from({ length: n }, () => clone(built)));
+      } else setAt(j, where.path, built);
+    }
+    ed.changed(true);
+  };
+  btns.appendChild(ok);
+  if (where.grid ? node != null : (where.path && typeof where.path[where.path.length - 1] === "number" && !(where.path[0] === "sequence"))) {
+    const del = el("button", "danger", where.grid ? "Clear" : "Delete");
+    del.onclick = () => { if (where.grid) setGridCell(where.grid[0], where.grid[1], null); else delAt(j, where.path); ed.changed(true); };
+    btns.appendChild(del);
+  }
+  const cancel = el("button", null, "Cancel"); cancel.onclick = hidePop; btns.appendChild(cancel);
+  pop.appendChild(btns);
+  const r = div.getBoundingClientRect();
+  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 345)) + "px";
+  pop.style.top = Math.min(r.bottom + 6, innerHeight - 260) + "px";
+  pop.classList.add("on");
+}
+
+// Write an ingredient / result back, keeping the shape the recipe already used where we can.
+function buildIngredient(old, kind, id, n, role, chance, path) {
+  const fluid = kind === "fluid" || kind === "fluidtag";
+  const type = (V.ed.json.type || "");
+  let out;
+  if (role === "out") {
+    if (old && typeof old === "object" && old.item && typeof old.item === "object") {   // Farmer's Delight wrapper
+      out = clone(old); out.item = { id, count: n }; if (chance != null && chance !== 1) out.chance = chance; else delete out.chance; return out;
+    }
+    if (typeof old === "string") return n > 1 || chance != null ? { id, count: n } : id;
+    out = {};
+    if (old && typeof old === "object") for (const [k, v] of Object.entries(old)) if (!["id", "item", "count", "amount", "chance", "fluid"].includes(k)) out[k] = v;   // keep components etc.
+    out.id = id;
+    if (fluid) out.amount = n; else if (n > 1) out.count = n;
+    if (chance != null && chance !== 1) out.chance = chance;
+    return out;
+  }
+  // inputs
+  const oldObj = old && typeof old === "object" && !Array.isArray(old) ? old : null;
+  if (fluid) {
+    const amount = n;
+    if (oldObj && (oldObj.fluid != null || (oldObj.tag != null && oldObj.amount != null)) && !String(oldObj.type || "").startsWith("neoforge:")) {
+      // foundry style: {"tag" or "fluid", "amount"}
+      return kind === "fluidtag" ? { tag: id, amount } : { fluid: id, amount };
+    }
+    if (type.startsWith("tieredfoundry:") || type.startsWith("createaddition:liquid")) return kind === "fluidtag" ? { tag: id, amount } : { fluid: id, amount };
+    return kind === "fluidtag" ? { type: "neoforge:tag", amount, tag: id } : { type: "neoforge:single", amount, fluid: id };
+  }
+  return kind === "tag" ? { tag: id } : { item: id };
+}
+function setTransitional(id) {
+  const j = V.ed.json; const old = j.transitional_item?.id;
+  j.transitional_item = { id };
+  for (const st of j.sequence || []) {
+    if (st.ingredients && st.ingredients[0] && (st.ingredients[0].item === old || !old)) st.ingredients[0] = { item: id };
+    if (st.results && st.results[0] && (st.results[0].id === old || !old)) st.results[0] = { id };
+  }
+}
+
+// ---- sequenced assembly steps
+const STEP_TYPES = { "create:deploying": "deploy an item", "create:pressing": "press", "create:filling": "fill with a fluid", "create:cutting": "cut (saw)", "create_new_age:energising": "energise (New Age)" };
+function seqEditor() {
+  const ed = V.ed, j = ed.json;
+  const box = el("div", "steps"); box.appendChild(el("label", "f", "Assembly steps (each loop runs them in order)"));
+  const tr = j.transitional_item?.id || "minecraft:air";
+  (j.sequence || []).forEach((st, i) => {
+    const r = el("div", "st");
+    r.appendChild(el("span", "k", (i + 1) + "."));
+    const sel = el("select"); for (const [t, n] of Object.entries(STEP_TYPES)) { const o = el("option", null, n); o.value = t; sel.appendChild(o); }
+    if (!STEP_TYPES[st.type]) { const o = el("option", null, st.type); o.value = st.type; sel.appendChild(o); }
+    sel.value = st.type;
+    sel.onchange = () => { j.sequence[i] = makeStep(sel.value, tr, st); ed.changed(true); };
+    r.appendChild(sel);
+    const up = el("button", "small", "↑"); up.disabled = i === 0; up.onclick = () => { [j.sequence[i - 1], j.sequence[i]] = [j.sequence[i], j.sequence[i - 1]]; ed.changed(true); };
+    const dn = el("button", "small", "↓"); dn.disabled = i === j.sequence.length - 1; dn.onclick = () => { [j.sequence[i + 1], j.sequence[i]] = [j.sequence[i], j.sequence[i + 1]]; ed.changed(true); };
+    const en = el("span");
+    if (st.type === "create_new_age:energising") { const e = el("input"); e.type = "number"; e.value = st.energy_needed ?? 1000; e.style.width = "80px"; e.title = "energy needed (FE)"; e.onchange = () => { st.energy_needed = Number(e.value); ed.changed(true); }; en.appendChild(e); }
+    const rm = el("button", "small danger", "×"); rm.onclick = () => { j.sequence.splice(i, 1); ed.changed(true); };
+    r.append(up, dn, en, rm);
+    box.appendChild(r);
+  });
+  const add = el("select"); add.appendChild(el("option", null, "+ add a step..."));
+  for (const [t, n] of Object.entries(STEP_TYPES)) { const o = el("option", null, n); o.value = t; add.appendChild(o); }
+  add.onchange = () => { (j.sequence ||= []).push(makeStep(add.value, tr)); ed.changed(true); };
+  box.appendChild(add);
+  box.appendChild(el("div", "note", "Results: chances above 1 are weights (Create picks one output by weight). Click the in-progress item to change it everywhere."));
+  return box;
+}
+function makeStep(type, tr, old) {
+  const keep = old && old.ingredients && old.ingredients[1];
+  const st = { type, ingredients: [{ item: tr }], results: [{ id: tr }] };
+  if (type === "create:deploying") st.ingredients.push(keep && !keep.amount ? keep : { item: "minecraft:stone" });
+  if (type === "create:filling") st.ingredients.push(keep && keep.amount ? keep : { type: "neoforge:single", amount: 250, fluid: "minecraft:water" });
+  if (type === "create_new_age:energising") st.energy_needed = old?.energy_needed ?? 1000;
+  return st;
+}
+
+// ---- settings each type commonly has
+const SELECTS = { heat_requirement: ["none", "heated", "superheated"], heatRequirement: ["none", "heated", "superheated"], block: ["table", "basin"], category: ["misc", "building", "redstone", "equipment", "food", "blocks"] };
+const DEFAULTS = { heat_requirement: "heated", processing_time: 100, cookingtime: 200, experience: 0.1, temperature: 1000, energy_needed: 10000, energy: 10000, max_charge_rate: 360, loops: 1, block: "table", consume_cast: false, keep_held_item: false };
+function optionalFields(type) {
+  if (/create:(mixing|compacting)/.test(type)) return ["heat_requirement", "processing_time"];
+  if (/^create:/.test(type)) return ["processing_time"];
+  if (/minecraft:(smelting|blasting|smoking|campfire)/.test(type)) return ["cookingtime", "experience"];
+  if (/tieredfoundry:(melting|alloying)/.test(type)) return ["temperature"];
+  if (/tieredfoundry:casting/.test(type)) return ["block", "consume_cast"];
+  if (/energising/.test(type)) return ["energy_needed"];
+  if (/charging/.test(type)) return ["energy", "max_charge_rate"];
+  if (/sequenced/.test(type)) return ["loops"];
+  return [];
+}
+
+// ---- templates for new recipes
+const TEMPLATES = {
+  "minecraft:crafting_shaped": { type: "minecraft:crafting_shaped", category: "misc", pattern: ["   ", "   ", "   "], key: {}, result: { id: "minecraft:stone", count: 1 } },
+  "minecraft:crafting_shapeless": { type: "minecraft:crafting_shapeless", category: "misc", ingredients: [{ item: "minecraft:stone" }], result: { id: "minecraft:stone", count: 1 } },
+  "create:mechanical_crafting": { type: "create:mechanical_crafting", category: "misc", accept_mirrored: false, pattern: ["   ", "   ", "   "], key: {}, result: { id: "minecraft:stone", count: 1 } },
+  "create:sequenced_assembly": { type: "create:sequenced_assembly", ingredient: { item: "minecraft:stone" }, loops: 1, results: [{ id: "minecraft:stone" }], sequence: [{ type: "create:deploying", ingredients: [{ item: "create:incomplete_precision_mechanism" }, { item: "minecraft:stone" }], results: [{ id: "create:incomplete_precision_mechanism" }] }], transitional_item: { id: "create:incomplete_precision_mechanism" } },
+  "create:mixing": { type: "create:mixing", heat_requirement: "heated", ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "create:compacting": { type: "create:compacting", ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "create:pressing": { type: "create:pressing", ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "create:crushing": { type: "create:crushing", ingredients: [{ item: "minecraft:stone" }], processing_time: 250, results: [{ id: "minecraft:stone" }] },
+  "create:milling": { type: "create:milling", ingredients: [{ item: "minecraft:stone" }], processing_time: 100, results: [{ id: "minecraft:stone" }] },
+  "create:cutting": { type: "create:cutting", ingredients: [{ item: "minecraft:stone" }], processing_time: 50, results: [{ id: "minecraft:stone" }] },
+  "create:deploying": { type: "create:deploying", ingredients: [{ item: "minecraft:stone" }, { item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "create:filling": { type: "create:filling", ingredients: [{ item: "minecraft:stone" }, { type: "neoforge:single", amount: 250, fluid: "minecraft:water" }], results: [{ id: "minecraft:stone" }] },
+  "create:emptying": { type: "create:emptying", ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }, { id: "minecraft:water", amount: 250 }] },
+  "create:splashing": { type: "create:splashing", ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "create:haunting": { type: "create:haunting", ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "create:item_application": { type: "create:item_application", ingredients: [{ item: "minecraft:stone" }, { item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "tieredfoundry:melting": { type: "tieredfoundry:melting", ingredient: { item: "minecraft:stone" }, result: { id: "tieredfoundry:molten_iron", amount: 90 }, temperature: 1000 },
+  "tieredfoundry:casting": { type: "tieredfoundry:casting", block: "table", cast: { item: "tieredfoundry:gold_cast" }, fluid: { tag: "c:molten_iron", amount: 90 }, result: { id: "minecraft:iron_ingot", count: 1 } },
+  "tieredfoundry:alloying": { type: "tieredfoundry:alloying", inputs: [{ tag: "c:molten_copper", amount: 270 }, { tag: "c:molten_zinc", amount: 90 }], result: { id: "tieredfoundry:molten_brass", amount: 360 }, temperature: 1000 },
+  "create_new_age:energising": { type: "create_new_age:energising", energy_needed: 10000, ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "createaddition:charging": { type: "createaddition:charging", energy: 10000, max_charge_rate: 360, ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "createaddition:rolling": { type: "createaddition:rolling", ingredients: [{ item: "minecraft:stone" }], results: [{ id: "minecraft:stone" }] },
+  "minecraft:smelting": { type: "minecraft:smelting", category: "misc", cookingtime: 200, experience: 0.1, ingredient: { item: "minecraft:stone" }, result: { id: "minecraft:stone" } },
+  "minecraft:blasting": { type: "minecraft:blasting", category: "misc", cookingtime: 100, experience: 0.1, ingredient: { item: "minecraft:stone" }, result: { id: "minecraft:stone" } },
+  "minecraft:stonecutting": { type: "minecraft:stonecutting", ingredient: { item: "minecraft:stone" }, result: { id: "minecraft:stone", count: 1 } },
+  "farmersdelight:cutting": { type: "farmersdelight:cutting", ingredients: [{ item: "minecraft:stone" }], tool: { tag: "c:tools/knife" }, result: [{ item: { id: "minecraft:stone", count: 1 } }] },
+  "farmersdelight:cooking": { type: "farmersdelight:cooking", cookingtime: 200, experience: 1.0, ingredients: [{ item: "minecraft:stone" }], result: { id: "minecraft:stone", count: 1 } },
+};
+
+// ---- save / remove / revert
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return r.json();
+}
+async function doSave() {
+  const ed = V.ed;
+  if (!RL.test(ed.id)) { status("Recipe id must be namespace:path, lowercase.", "bad"); return; }
+  if (ed.isNew && S.rowById[ed.id] === undefined && !ed.id.startsWith(S.ns + ":") && !confirm(`${ed.id} isn't in the ${S.ns} namespace. Save it anyway?`)) return;
+  const res = await post("/api/save", { id: ed.id, json: ed.json });
+  status(res.message, res.ok ? (res.warn && res.warn.length ? "" : "ok") : "bad");
+  if (res.ok) { delete FULL[ed.id]; await reloadRows(ed.id); }
+}
+async function doRemove() {
+  const ed = V.ed;
+  if (!confirm(`Switch off ${ed.id}? This writes the neoforge:false file over any override of ours (a backup is kept).`)) return;
+  const res = await post("/api/remove", { id: ed.id });
+  status(res.message, res.ok ? "ok" : "bad");
+  if (res.ok) { delete FULL[ed.id]; await reloadRows(ed.id); }
+}
+async function doRevert() {
+  const ed = V.ed;
+  if (!confirm(`Delete our file for ${ed.id}? ${ed.row.origin === "ours" ? "The recipe goes away." : "The mod's own recipe comes back."} (A backup is kept.)`)) return;
+  const res = await post("/api/revert", { id: ed.id });
+  status(res.message, res.ok ? "ok" : "bad");
+  if (res.ok) { delete FULL[ed.id]; await reloadRows(ed.id); if (!S.rowById[ed.id]) { V.ed = null; renderEditor(); } }
+}
+
+// ---------------------------------------------------------------- picker
+let PICK = { kind: "item", cb: null };
+function openPicker(kind, cb) {
+  PICK = { kind, cb };
+  document.querySelectorAll(".ptabs button").forEach(b => b.classList.toggle("on", b.dataset.k === kind));
+  $("#modal").classList.add("on"); $("#pSearch").value = ""; $("#pSearch").focus(); renderPicker();
+}
+function renderPicker() {
+  const q = $("#pSearch").value.trim().toLowerCase(), mod = $("#pMod").value, g = $("#pgrid"); g.innerHTML = "";
+  let entries;
+  if (PICK.kind === "item") entries = S.items.filter(i => (!mod || i.mod === mod) && (!q || i.name.toLowerCase().includes(q) || i.id.includes(q))).map(i => ({ id: i.id, name: i.name, icon: () => itemIcon(i.id) }));
+  else if (PICK.kind === "fluid") entries = S.fluidIds.filter(f => (!mod || f.startsWith(mod + ":")) && (!q || f.includes(q) || fluidName(f).toLowerCase().includes(q))).map(f => ({ id: f, name: fluidName(f), icon: () => fluidIcon(f) }));
+  else { const k = PICK.kind === "tag" ? "item" : "fluid"; entries = Object.keys(S.tags[k]).sort().filter(t => (!mod || t.startsWith(mod + ":")) && (!q || t.includes(q))).map(t => ({ id: t, name: "#" + t + "  (" + S.tags[k][t].length + ")", icon: () => { const m = S.tags[k][t][0]; return m ? (k === "item" ? itemIcon(m) : fluidIcon(m)) : el("div", "noico", "#"); } })); }
+  for (const e of entries.slice(0, 400)) {
+    const p = el("div", "pick"); p.appendChild(e.icon());
+    const t = el("div", "t"); t.appendChild(el("div", null, e.name)); t.appendChild(el("div", "id", e.id)); p.appendChild(t);
+    p.onclick = () => { $("#modal").classList.remove("on"); PICK.cb(e.id); };
+    g.appendChild(p);
+  }
+  if (entries.length > 400) g.appendChild(el("div", "note", `${entries.length - 400} more: type to narrow it down`));
+  if (!entries.length) g.appendChild(el("div", "note", "Nothing matches."));
+}
+document.querySelectorAll(".ptabs button").forEach(b => b.onclick = () => { PICK.kind = b.dataset.k; document.querySelectorAll(".ptabs button").forEach(x => x.classList.toggle("on", x === b)); renderPicker(); });
+$("#pSearch").oninput = renderPicker; $("#pMod").onchange = renderPicker;
+$("#pClose").onclick = () => $("#modal").classList.remove("on");
+
+// ---------------------------------------------------------------- new recipe dialog
+for (const t of Object.keys(TEMPLATES)) { const o = el("option", null, typeName(t) + "  (" + t + ")"); o.value = t; $("#nType").appendChild(o); }
+function openNew() { $("#newdlg").classList.add("on"); if (!$("#nId").value) $("#nId").value = S.ns + ":"; $("#nId").focus(); }
+$("#newBtn").onclick = () => { $("#nId").value = ""; openNew(); };
+$("#nCancel").onclick = () => $("#newdlg").classList.remove("on");
+$("#nOk").onclick = () => {
+  const id = $("#nId").value.trim();
+  if (!RL.test(id)) { alert("Recipe id must be namespace:path, lowercase."); return; }
+  $("#newdlg").classList.remove("on");
+  if (S.rowById[id] && !confirm(`${id} already exists. Start over from a blank template with that id (it replaces the recipe when saved)?`)) return;
+  newRecipe($("#nType").value, id);
+};
+
+// ---------------------------------------------------------------- wiring
+let t1; $("#itemSearch").oninput = () => { clearTimeout(t1); t1 = setTimeout(() => { V.indexMax = 600; renderIndex(); }, 150); };
+$("#itemMod").onchange = () => { V.indexMax = 600; renderIndex(); };
+let t2; $("#recSearch").oninput = () => { clearTimeout(t2); t2 = setTimeout(() => { V.page = 60; renderList(); }, 200); };
+$("#recType").onchange = () => { V.page = 60; renderList(); };
+$("#recState").onchange = () => { V.page = 60; renderList(); };
+$("#moreBtn").onclick = () => { V.page += 60; renderList(); };
+$("#backBtn").onclick = () => { const q = V.history.pop(); if (q) showQuery(q, true); };
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { hidePop(); $("#modal").classList.remove("on"); $("#newdlg").classList.remove("on"); }
+  if (e.key === "Backspace" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("#backBtn").click(); }
+});
+window.addEventListener("beforeunload", e => { if (V.ed && V.ed.dirty) { e.preventDefault(); e.returnValue = ""; } });
+load().catch(e => status("Couldn't load: " + e.message, "bad"));
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Large Water Wheel",
+  "description": "Research bigger water wheels.",
+  "icon": "create:large_water_wheel",
+  "x": 1,
+  "y": 3,
+  "parents": [
+    "emp_engines:andesite_age"
+  ],
+  "xp": 6,
+  "samples": [
+    {
+      "item": "create:water_wheel",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "createmechanisms:wooden_mechanism",
+      "count": 3,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_large_water_wheel"
+  ],
+  "locks": [
+    "emp_engines:lock_research_large_water_wheel"
+  ]
+}

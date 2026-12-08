@@ -1,0 +1,18 @@
+{
+  "restrictions": {
+    "preventCraft": true,
+    "hideInJei": true,
+    "preventPickup": false,
+    "dropFromInventory": false,
+    "preventTransfer": false
+  },
+  "items": [
+    "simulated:physics_assembler",
+    "simulated:steering_wheel",
+    "simulated:rope_winch",
+    "simulated:rope_connector",
+    "offroad:wheel_mount",
+    "offroad:tire",
+    "simulated:contraption_diagram"
+  ]
+}

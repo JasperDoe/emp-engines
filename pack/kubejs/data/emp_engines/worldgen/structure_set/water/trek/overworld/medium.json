@@ -1,0 +1,29 @@
+{
+  "structures": [
+    {
+      "structure": "trek:overworld/medium/offshore_platform_pillager",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/medium/ship_pillager",
+      "weight": 1
+    },
+    {
+      "structure": "trek:overworld/medium/underwater_sword",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 30,
+    "separation": 12,
+    "spread_type": "linear",
+    "salt": 176875754,
+    "frequency_reduction_method": "default",
+    "frequency": 0.35,
+    "exclusion_zone": {
+      "chunk_count": 6,
+      "other_set": "minecraft:villages"
+    }
+  }
+}

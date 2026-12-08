@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P",
+    "A",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "A": {
+      "item": "let_it_walk:articulation_unit"
+    }
+  },
+  "result": {
+    "id": "let_it_walk:leg_hinge",
+    "count": 2
+  }
+}

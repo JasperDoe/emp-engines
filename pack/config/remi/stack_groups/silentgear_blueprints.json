@@ -1,0 +1,10 @@
+{
+  "id": "emp_engines:silentgear_blueprints",
+  "name": "Silent Gear Blueprints",
+  "type": "remi:group",
+  "regexes": [
+    "silentgear:.*_blueprint",
+    "silentgear:blueprint"
+  ],
+  "priority": 20
+}

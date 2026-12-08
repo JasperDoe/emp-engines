@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:railways_caps",
+  "name": "Conductor Caps",
+  "type": "remi:group",
+  "regexes": [
+    "railways:.*conductor_cap.*"
+  ],
+  "priority": 8
+}

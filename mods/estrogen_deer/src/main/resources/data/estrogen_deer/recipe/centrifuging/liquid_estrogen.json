@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createestrogen"
+    }
+  ],
+  "type": "createestrogen:centrifuging",
+  "ingredients": [
+    {
+      "amount_per_tick": 1,
+      "fluid": "estrogen_deer:filtrated_deer_urine"
+    }
+  ],
+  "result": {
+    "amount_per_tick": 1,
+    "fluid": "estrogen:liquid_estrogen"
+  }
+}

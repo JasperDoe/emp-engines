@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:silver_blocks",
+  "name": "Silver Blocks",
+  "type": "remi:group",
+  "regexes": [
+    "thesilverage:(?!raw_silver$|silver_(ingot|nugget|sheet|dust|clump|crystal|shard|arrow)$|dirty_silver_dust$|moon_dial$|.*_ore$).*"
+  ],
+  "priority": 15
+}

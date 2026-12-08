@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/copper"
+    },
+    "C": {
+      "tag": "c:barrels/wooden"
+    },
+    "M": {
+      "tag": "emp_engines:airtight_mechanisms"
+    }
+  },
+  "pattern": [
+    " B",
+    "MC",
+    " B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:fluid_tank"
+  }
+}

@@ -1,0 +1,332 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "logistics_infrastructure"
+	group: "2EC4E44AF06DEB03"
+	icon: {
+		count: 1
+		id: "sophisticatedstorage:chest"
+	}
+	id: "1995063D8629AC2E"
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				count: 1
+				id: "create:track_station"
+			}
+			id: "47AA8AEC05A84C65"
+			rewards: [
+				{
+					id: "0F254AB05480405B"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "1A69099273DFDB29"
+					item: {
+						count: 1
+						id: "create:track_station"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			icon: {
+				count: 1
+				id: "create:chain_conveyor"
+			}
+			id: "0E4BAF59A945B91B"
+			rewards: [
+				{
+					id: "09B7424E472D2C17"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "27DCBF414CD7FC3D"
+					item: {
+						count: 1
+						id: "create:chain_conveyor"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"0E4BAF59A945B91B"
+			]
+			icon: {
+				count: 1
+				id: "create:packager"
+			}
+			id: "1ACFF630F708DB6F"
+			rewards: [
+				{
+					id: "084A295F54E066A0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "53411BC9361FC672"
+					item: {
+						count: 1
+						id: "create:packager"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 7.5d
+		}
+		{
+			dependencies: [
+				"1ACFF630F708DB6F"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:phantom_membrane"
+			}
+			id: "1C3BABD5ACEFA1C1"
+			rewards: [
+				{
+					id: "2921A2A5CA86EECB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "683AD971F100486A"
+					type: "checkmark"
+				}
+			]
+			x: 7.5d
+			y: 7.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "sophisticatedstorage:chest"
+			}
+			id: "4155B86101116D6A"
+			rewards: [
+				{
+					id: "0142BE65657CF21A"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "1F49A5315E759CBD"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:chest"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"4155B86101116D6A"
+			]
+			icon: {
+				count: 1
+				id: "sophisticatedstorage:iron_chest"
+			}
+			id: "61873E1B4BD281BB"
+			rewards: [
+				{
+					id: "7739A3D1590BF8D2"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "40DA90352E7F5CE6"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:iron_chest"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4155B86101116D6A"
+			]
+			icon: {
+				count: 1
+				id: "sophisticatedstorage:limited_barrel_1"
+			}
+			id: "7F00B421098D6808"
+			rewards: [
+				{
+					id: "2835B368F5F76C23"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "7049782DCB4D26AC"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:limited_barrel_1"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"61873E1B4BD281BB"
+			]
+			icon: {
+				count: 1
+				id: "sophisticatedstorage:gold_chest"
+			}
+			id: "4554DA4FFAC8DBA0"
+			rewards: [
+				{
+					id: "7C42C23D7FA538C0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "27367BC39481B4CE"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:gold_chest"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"4554DA4FFAC8DBA0"
+			]
+			icon: {
+				count: 1
+				id: "sophisticatedstorage:diamond_chest"
+			}
+			id: "61C4E7C26AF72A60"
+			rewards: [
+				{
+					id: "494F9CEB4F2544F2"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "10FD3EFAEDB3A8EB"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:diamond_chest"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"61C4E7C26AF72A60"
+			]
+			icon: {
+				count: 1
+				id: "sophisticatedstorage:netherite_chest"
+			}
+			id: "64514C58A68BD178"
+			rewards: [
+				{
+					id: "4EE0D953984B4D82"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "3D64D51D15086483"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:netherite_chest"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7F00B421098D6808"
+			]
+			icon: {
+				count: 1
+				id: "sophisticatedstorage:controller"
+			}
+			id: "788BB18F3C0ED54E"
+			rewards: [
+				{
+					id: "2C537C0D609244E0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "circle"
+			tasks: [
+				{
+					id: "44E9402AAC7E2C6F"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:controller"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.5d
+		}
+	]
+}

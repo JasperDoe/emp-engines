@@ -1,0 +1,9 @@
+{
+  "id": "emp_engines:ores_tin",
+  "name": "Tin Ores",
+  "type": "remi:group",
+  "regexes": [
+    ".*:(.*_)?tin_ore"
+  ],
+  "priority": 30
+}

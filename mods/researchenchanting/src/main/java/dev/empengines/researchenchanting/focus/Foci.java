@@ -52,7 +52,7 @@ public final class Foci {
                     .resultOrPartial(err -> ResearchEnchanting.LOGGER.error("Bad research focus {}: {}", e.getKey(), err))
                     .ifPresent(f -> out.put(e.getKey(), f)));
             server = Collections.unmodifiableMap(out);
-            ResearchEnchanting.LOGGER.info("Loaded {} research foci", out.size());
+            ResearchEnchanting.LOGGER.debug("Loaded {} research foci", out.size());
         }
     }
 

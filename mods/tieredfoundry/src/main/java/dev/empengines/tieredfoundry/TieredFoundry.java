@@ -16,8 +16,8 @@ import org.slf4j.Logger;
  *
  * <ul>
  * <li>Tier 1: vanilla bricks, solid fuel heaters in the floor. Melts basic metals, casts; 1.2x ore.</li>
- * <li>Tier 1.5: a Create encased fan blowing into an air duct in the floor. Adds heat by fan speed and allows
- * alloying; 1.4x ore.</li>
+ * <li>Tier 1.5: a Create encased fan blowing into an air duct in the floor. Adds heat by fan speed; 1.4x ore.</li>
+ * <li>Alloying: a Foundry Agitator column in the middle of the inside, turned by Create rotation from above.</li>
  * <li>Tier 2: every brick swapped for fire bricks (fire clay glazed with molten glass from a tier 1 foundry), lava
  * heaters fed by Create pipes; 1.6x ore.</li>
  * </ul>

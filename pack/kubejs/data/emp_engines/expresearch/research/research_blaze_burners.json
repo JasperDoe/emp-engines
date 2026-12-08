@@ -1,0 +1,30 @@
+{
+  "category": "emp_engines:research",
+  "title": "Blaze Burners",
+  "description": "Research heating boilers and mixers with blazes.",
+  "icon": "create:blaze_burner",
+  "x": 7,
+  "y": 6,
+  "parents": [
+    "emp_engines:steam_engines"
+  ],
+  "xp": 24,
+  "samples": [
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 1,
+      "keep": true
+    },
+    {
+      "item": "create:precision_mechanism",
+      "count": 16,
+      "keep": false
+    }
+  ],
+  "stages": [
+    "emp_engines:research_blaze_burners"
+  ],
+  "locks": [
+    "emp_engines:lock_research_blaze_burners"
+  ]
+}

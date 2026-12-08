@@ -18,6 +18,14 @@ import java.util.UUID;
 /** Which research each FTB team has unlocked. Stored with the world. */
 public final class TeamResearchData extends SavedData {
     private final Map<UUID, Set<ResourceLocation>> unlocked = new HashMap<>();
+    /** True after /expresearch unlock all: every recipe lock is lifted for everyone until /expresearch lock all. */
+    private boolean locksLifted;
+
+    public boolean locksLifted() { return locksLifted; }
+
+    public void setLocksLifted(boolean lifted) {
+        if (lifted != locksLifted) { locksLifted = lifted; setDirty(); }
+    }
 
     public static TeamResearchData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -47,6 +55,7 @@ public final class TeamResearchData extends SavedData {
 
     private static TeamResearchData load(CompoundTag tag, HolderLookup.Provider lookup) {
         TeamResearchData data = new TeamResearchData();
+        data.locksLifted = tag.getBoolean("locks_lifted");
         CompoundTag teams = tag.getCompound("teams");
         for (String key : teams.getAllKeys()) {
             Set<ResourceLocation> set = new HashSet<>();
@@ -69,6 +78,7 @@ public final class TeamResearchData extends SavedData {
             teams.put(team.toString(), list);
         });
         tag.put("teams", teams);
+        tag.putBoolean("locks_lifted", locksLifted);
         return tag;
     }
 }
