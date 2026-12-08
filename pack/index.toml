@@ -58,7 +58,7 @@ hash = "8c1aa6f020d8053cca94b7422605c00ae4f9d3af4143a11b81ecdeb8bf7862a1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1_age_of_andesite.snbt"
-hash = "8f3d43db6a8101bdaa93989b1ef5812513acc2aa6b7cc1715f8c5799cdb23d1b"
+hash = "13adc5de1977a12ec20c5fc5df58318f1d296357e279a80c533acbf53bab57bb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1a_tools_of_the_trade.snbt"
@@ -130,7 +130,7 @@ hash = "d8b5ee75ece05eb8865b020816fa8170ea9effaa08e5841b6eec58941678b163"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_end.snbt"
-hash = "899fb737282652183ff7b3be56da91c4e8e89c1c44ac58261603e7e72b81fde1"
+hash = "f004eedd80d85861a97a3d8e888c4dd5712558bd4b3bb8fb3242f3bbecfff73b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_etheral_skies.snbt"
@@ -138,7 +138,7 @@ hash = "d67de007e921bef6367a206d4e76f8e642bfde76d4f646458f431236d09b8146"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_nether.snbt"
-hash = "c608bb7180220e70041c98604f8a6e6b203ff39effca72cdf4d528c6ccbb96ec"
+hash = "a73b0c905293eccd3b8a10eb77557c852fb3dc0f100eb1bb5da7be50fa41c6dd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_overworld.snbt"
@@ -154,7 +154,7 @@ hash = "4cb9e0a02ee096dc5985f9809ee77054998044d28a1d1aead24736b7758d760b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "7b63aaa015bc8c8d2f50206a2e2302787387b9a76f916c79ba40709d6d36e85d"
+hash = "f2a939d7e18f7b7789ae7fea9f7899e95103b01bca17d3d655fcee58fc337454"
 
 [[files]]
 file = "config/iris.properties"
@@ -4996,7 +4996,7 @@ metafile = true
 
 [[files]]
 file = "mods/emp_engines-0.1.0.jar"
-hash = "c5d1186bbe04ee968be8582628dac27e28ed010ac282b27d7236de55c1315400"
+hash = "d0cf17ada9cc639e6657f164f2a101252d7f8760595fac1d0dcca1a465cd79d6"
 
 [[files]]
 file = "mods/entity-model-features.pw.toml"
