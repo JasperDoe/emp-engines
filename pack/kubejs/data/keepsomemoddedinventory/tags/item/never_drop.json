@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ftbquests:book",
+      "required": false
+    },
+    {
+      "id": "map_atlases:atlas",
+      "required": false
+    },
+    {
+      "id": "satchels:satchel",
+      "required": false
+    }
+  ]
+}

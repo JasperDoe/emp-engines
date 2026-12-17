@@ -102,13 +102,6 @@ public final class PlayerTier {
         return Component.literal(sb.toString());
     }
 
-    public static int levelCap(Player player) {
-        int t = player instanceof ServerPlayer sp ? tier(sp) : player.getPersistentData().getInt(KEY);
-        List<? extends Integer> caps = Config.CAPS.get();
-        if (caps.isEmpty()) return 10;
-        return caps.get(Math.min(t, caps.size() - 1));
-    }
-
     public static Component name(int tier) {
         return Component.literal(NAMES[tier]).withStyle(COLOURS[tier]);
     }
@@ -126,10 +119,9 @@ public final class PlayerTier {
         if (announce && old >= 0 && t > old) {
             p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
             p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("World Tier: ").append(name(t))));
-            p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("Gems are richer, night raids are harder, gear can level higher").withStyle(ChatFormatting.GRAY)));
+            p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("Gems are richer and night raids are harder").withStyle(ChatFormatting.GRAY)));
             p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
-            p.sendSystemMessage(Component.literal("Your world tier is now ").append(name(t))
-                    .append(Component.literal(". Gear can reach level " + levelCap(p) + ".").withStyle(ChatFormatting.GRAY)));
+            p.sendSystemMessage(Component.literal("Your world tier is now ").append(name(t)).append(Component.literal(".")));
         }
     }
 

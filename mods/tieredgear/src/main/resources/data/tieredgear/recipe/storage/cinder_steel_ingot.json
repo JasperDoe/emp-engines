@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "tieredgear:cinder_steel_nugget"
+    }
+  },
+  "result": {
+    "id": "tieredgear:cinder_steel_ingot"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "item": {
+    "tag": "c:ingots/bronze"
+  },
+  "color": "#C9853A",
+  "attributes": [
+    "tieredgear:sturdy",
+    "tieredgear:ringing"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_iron_tool",
+    "durability": 240,
+    "mining_speed": 6,
+    "damage": 2
+  },
+  "handle": {
+    "durability": 1.3
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 460,
+      "draw_power": 1.1,
+      "draw_time": 1.1
+    },
+    "string": {
+      "draw_speed": -0.05,
+      "arrow_speed": 0.05
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 2.4
+  },
+  "armour": {
+    "plates": {
+      "armour": 15,
+      "durability": 13,
+      "toughness": 1,
+      "worn": {
+        "texture": "minecraft:iron",
+        "tint": false,
+        "palette": {
+          "source": "createmechanisms:textures/item/bronze.png",
+          "trim": 1
+        }
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

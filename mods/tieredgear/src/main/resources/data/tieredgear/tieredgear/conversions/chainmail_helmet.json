@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:chainmail_helmet",
+  "gear": "helmet",
+  "head": "tieredgear:chain",
+  "handle": "tieredgear:chain",
+  "binding": "tieredgear:chain"
+}

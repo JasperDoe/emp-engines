@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:wooden_axe",
+  "gear": "axe",
+  "head": "tieredgear:wood",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

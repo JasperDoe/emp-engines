@@ -1,0 +1,49 @@
+{
+  "item": {
+    "tag": "c:ingots/gold"
+  },
+  "color": "#F9D849",
+  "attributes": [
+    "tieredgear:gilded"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_gold_tool",
+    "durability": 32,
+    "mining_speed": 12,
+    "damage": 0
+  },
+  "handle": {
+    "durability": 0.6,
+    "mining_speed": 0.15
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 150,
+      "draw_power": 0.95,
+      "draw_time": 0.7
+    },
+    "string": {
+      "draw_speed": 0.1,
+      "arrow_speed": -0.05
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 1.8
+  },
+  "armour": {
+    "plates": {
+      "armour": 12,
+      "durability": 7,
+      "worn": {
+        "texture": "minecraft:gold",
+        "tint": false
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

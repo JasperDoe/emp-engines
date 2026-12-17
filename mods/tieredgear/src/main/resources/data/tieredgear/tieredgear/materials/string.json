@@ -1,0 +1,17 @@
+{
+  "item": {
+    "item": "minecraft:string"
+  },
+  "color": "#F2F2F2",
+  "attributes": [
+    "tieredgear:quiet"
+  ],
+  "binding": true,
+  "basic": [
+    "binding",
+    "handle"
+  ],
+  "bow": {
+    "string": {}
+  }
+}

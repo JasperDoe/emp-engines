@@ -11,25 +11,18 @@
 	order_index: 0
 	quest_links: [
 		{
-			id: "58A7807C6E44E7C9"
+			id: "062C0C1E518EF2A5"
 			linked_quest: "617081294127E2E4"
 			shape: "circle"
 			x: 2.5d
 			y: 0.0d
-		}
-		{
-			id: "2298174A15D5434D"
-			linked_quest: "1A0EC283BED3BE91"
-			shape: "diamond"
-			size: 1.5d
-			x: 2.5d
-			y: 17.5d
 		}
 	]
 	quests: [
 		{
 			dependencies: [
 				"617081294127E2E4"
+				"52BE048A512E058C"
 			]
 			icon: {
 				count: 1
@@ -47,11 +40,15 @@
 			tasks: [
 				{
 					id: "43ACB9E2BF38295B"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "minecraft:wooden_pickaxe"
+					}
+					type: "item"
 				}
 			]
 			x: 2.5d
-			y: 2.5d
+			y: 3.5d
 		}
 		{
 			dependencies: [
@@ -59,167 +56,7 @@
 			]
 			icon: {
 				count: 1
-				id: "minecraft:red_bed"
-			}
-			id: "4C3C3AFCFBBE3874"
-			rewards: [
-				{
-					id: "17650BE318EF5F96"
-					type: "xp"
-					xp: 20
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "68AA4CABA93B0E69"
-					item: {
-						count: 1
-						id: "minecraft:red_bed"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 2.5d
-		}
-		{
-			dependencies: [
-				"68AD8C3D37BA15E0"
-			]
-			icon: {
-				count: 1
-				id: "minecraft:torch"
-			}
-			id: "0D91295385AB0271"
-			rewards: [
-				{
-					id: "595CB389BA7F6DDD"
-					type: "xp"
-					xp: 20
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "33FB6EA571B99264"
-					type: "checkmark"
-				}
-			]
-			x: 2.5d
-			y: 5.0d
-		}
-		{
-			dependencies: [
-				"68AD8C3D37BA15E0"
-			]
-			icon: {
-				count: 1
-				id: "naturescompass:naturescompass"
-			}
-			id: "5F45161C50B00B9D"
-			rewards: [
-				{
-					id: "3792EC2CA78285D1"
-					type: "xp"
-					xp: 20
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "4EB53E05447453B6"
-					item: {
-						count: 1
-						id: "naturescompass:naturescompass"
-					}
-					type: "item"
-				}
-			]
-			x: 5.0d
-			y: 2.5d
-		}
-		{
-			dependencies: [
-				"0D91295385AB0271"
-			]
-			icon: {
-				count: 1
-				id: "minecraft:andesite"
-			}
-			id: "458A004AAFEC1B4B"
-			rewards: [
-				{
-					id: "483B6B8ADA262AD5"
-					type: "xp"
-					xp: 20
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					count: 16L
-					id: "15F1E066C2A2518B"
-					item: {
-						count: 1
-						id: "minecraft:andesite"
-					}
-					type: "item"
-				}
-			]
-			x: 0.0d
-			y: 7.5d
-		}
-		{
-			dependencies: [
-				"0D91295385AB0271"
-			]
-			icon: {
-				count: 1
-				id: "minecraft:raw_iron"
-			}
-			id: "4C5E2ED0C2AA5D34"
-			rewards: [
-				{
-					id: "32F9D984E6A35714"
-					type: "xp"
-					xp: 20
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "59F7B66C9128A157"
-					item: {
-						count: 1
-						id: "minecraft:raw_iron"
-					}
-					type: "item"
-				}
-				{
-					id: "4842578A423C9371"
-					item: {
-						count: 1
-						id: "minecraft:raw_copper"
-					}
-					type: "item"
-				}
-				{
-					id: "3CBDE2BF219BB85D"
-					item: {
-						count: 1
-						id: "create:raw_zinc"
-					}
-					type: "item"
-				}
-			]
-			x: 5.0d
-			y: 7.5d
-		}
-		{
-			icon: {
-				count: 1
-				id: "silentgear:blueprint_paper"
+				id: "minecraft:paper"
 			}
 			id: "608E850B2C5027E4"
 			rewards: [
@@ -235,13 +72,13 @@
 					id: "50862A91A10907A6"
 					item: {
 						count: 1
-						id: "silentgear:blueprint_paper"
+						id: "minecraft:paper"
 					}
 					type: "item"
 				}
 			]
 			x: 2.5d
-			y: 7.5d
+			y: 6.0d
 		}
 		{
 			dependencies: [
@@ -260,7 +97,6 @@
 				}
 			]
 			shape: "star"
-			size: 1.5d
 			tasks: [
 				{
 					id: "4F42A7A5245CBD0E"
@@ -272,12 +108,10 @@
 				}
 			]
 			x: 2.5d
-			y: 10.0d
+			y: 8.5d
 		}
 		{
 			dependencies: [
-				"458A004AAFEC1B4B"
-				"4C5E2ED0C2AA5D34"
 				"306AF6786B773453"
 			]
 			icon: {
@@ -297,15 +131,296 @@
 			tasks: [
 				{
 					id: "272E58E9C4187EE6"
+					stage: "emp_engines:adcaned_tools"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 6.0d
+			y: 8.5d
+		}
+		{
+			dependencies: [
+				"68AD8C3D37BA15E0"
+			]
+			icon: {
+				count: 1
+				id: "minecraft:leather_chestplate"
+			}
+			id: "6EDC626762B22B81"
+			rewards: [
+				{
+					id: "23D517746C0186F6"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "3EA69705F2150609"
+					type: "checkmark"
+				}
+			]
+			x: 9.0d
+			y: 3.5d
+		}
+		{
+			icon: {
+				count: 1
+				id: "minecraft:grass_block"
+			}
+			id: "52BE048A512E058C"
+			rewards: [
+				{
+					id: "65D51FD774DCCA5A"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "diamond"
+			size: 1.5d
+			tasks: [
+				{
+					id: "57598351383577D5"
+					type: "checkmark"
+				}
+			]
+			x: 0.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"22FF3A9860B4762D"
+			]
+			icon: {
+				count: 1
+				id: "tieredgear:blank_pattern"
+			}
+			id: "0A4F77B2D4E3CF5C"
+			rewards: [
+				{
+					id: "457EAD4C9F689541"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "5048FCF9CB80CB0F"
 					item: {
 						count: 1
-						id: "expresearch:researched_blueprint"
+						id: "tieredgear:pickaxe_head_pattern"
 					}
 					type: "item"
 				}
 			]
-			x: 2.5d
-			y: 14.0d
+			x: 9.0d
+			y: 6.5d
+		}
+		{
+			dependencies: [
+				"0A4F77B2D4E3CF5C"
+			]
+			icon: {
+				count: 1
+				id: "tieredgear:tinkering_table"
+			}
+			id: "62B1836F970AA6F2"
+			rewards: [
+				{
+					id: "21FE97107099FD00"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "0D2E101AA58BCA37"
+					item: {
+						count: 1
+						id: "tieredgear:tinkering_table"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 6.5d
+		}
+		{
+			dependencies: [
+				"22FF3A9860B4762D"
+			]
+			icon: {
+				count: 1
+				id: "tieredfoundry:melter"
+			}
+			id: "210E0C02225B900C"
+			rewards: [
+				{
+					id: "26438BC526A89996"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "0FD4FC0A51D5BF37"
+					item: {
+						count: 1
+						id: "tieredfoundry:melter"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 11.0d
+		}
+		{
+			dependencies: [
+				"210E0C02225B900C"
+			]
+			icon: {
+				count: 1
+				id: "tieredfoundry:casting_table"
+			}
+			id: "166582469E86C640"
+			rewards: [
+				{
+					id: "76AE532C20EB6C60"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "0487613121728A9D"
+					item: {
+						count: 1
+						id: "tieredfoundry:foundry_tap"
+					}
+					type: "item"
+				}
+				{
+					id: "054DB1BCB6AD8911"
+					item: {
+						count: 1
+						id: "tieredfoundry:casting_table"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 11.0d
+		}
+		{
+			dependencies: [
+				"62B1836F970AA6F2"
+				"166582469E86C640"
+			]
+			icon: {
+				count: 1
+				id: "tieredfoundry:sand_cast"
+			}
+			id: "34C7F78D2E836C0E"
+			rewards: [
+				{
+					id: "5FBBD86016D5D1A9"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "46B1174051BDACE9"
+					type: "checkmark"
+				}
+			]
+			x: 15.5d
+			y: 8.5d
+		}
+		{
+			dependencies: [
+				"34C7F78D2E836C0E"
+				"6EDC626762B22B81"
+			]
+			icon: {
+				count: 1
+				id: "tieredgear:chestplate"
+			}
+			id: "0334BAAE6D8F096F"
+			rewards: [
+				{
+					id: "238D6493891690E5"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "06B579545A6AA1D4"
+					type: "checkmark"
+				}
+			]
+			x: 15.5d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"34C7F78D2E836C0E"
+			]
+			icon: {
+				count: 1
+				id: "tieredgear:pickaxe"
+			}
+			id: "01FB4010FFC75B0C"
+			rewards: [
+				{
+					id: "3E6F861A144DC609"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "0C86E1C0F56860B1"
+					item: {
+						count: 1
+						id: "tieredgear:pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 19.0d
+			y: 8.5d
+		}
+		{
+			dependencies: [
+				"01FB4010FFC75B0C"
+			]
+			icon: {
+				count: 1
+				id: "create:andesite_alloy"
+			}
+			id: "6615063EAEFD54C3"
+			rewards: [
+				{
+					id: "39BE1C9B46281B1E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5C000DCCD2148741"
+					stage: "emp_engines:andesite_age"
+					team_stage: false
+					type: "gamestage"
+				}
+			]
+			x: 21.5d
+			y: 10.5d
 		}
 	]
 }

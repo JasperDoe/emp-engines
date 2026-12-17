@@ -70,7 +70,7 @@ public class CastingRenderer implements BlockEntityRenderer<CastingBlockEntity> 
             // inside the mould: under the cast's surface, seen through its cut-out
             FluidDraw.top(ps.last(), vc, fluid, 1 / 16F, 1 / 16F, 15 / 16F, 15 / 16F, METAL_BOTTOM + (METAL_TOP - METAL_BOTTOM) * fill, lit, alpha, shade);
         } else {
-            // poured over a plain item (gold making a cast, Silent Gear coating): a layer over it
+            // poured over a plain item (gold making a cast): a layer over it
             FluidDraw.top(ps.last(), vc, fluid, 1 / 16F, 1 / 16F, 15 / 16F, 15 / 16F, (15.95F + 0.04F * fill) / 16F, lit, alpha, shade);
         }
     }

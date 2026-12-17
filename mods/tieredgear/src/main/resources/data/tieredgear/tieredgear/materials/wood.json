@@ -1,0 +1,37 @@
+{
+  "item": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "color": "#A0763F",
+  "attributes": [
+    "tieredgear:buoyant"
+  ],
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_wooden_tool",
+    "durability": 59,
+    "mining_speed": 2,
+    "damage": 0
+  },
+  "handle": {
+    "durability": 1.0
+  },
+  "basic": [
+    "handle"
+  ],
+  "bow": {
+    "limbs": {
+      "durability": 384,
+      "draw_power": 1.0,
+      "draw_time": 1.0
+    },
+    "grip": true
+  },
+  "arrow": {
+    "shaft": {}
+  }
+}

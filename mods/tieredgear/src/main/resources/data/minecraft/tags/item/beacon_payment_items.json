@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tieredgear:cinder_iron_ingot",
+    "tieredgear:cinder_steel_ingot",
+    "tieredgear:azure_electrum_ingot",
+    "tieredgear:eclipse_steel_ingot"
+  ]
+}

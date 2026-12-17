@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tieredgear:raw_cinder_iron",
+    "tieredgear:raw_cinder_iron_block",
+    "tieredgear:cinder_iron_ore",
+    "tieredgear:blackstone_cinder_iron_ore"
+  ]
+}

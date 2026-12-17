@@ -1,0 +1,51 @@
+{
+  "item": {
+    "tag": "c:ingots/lead"
+  },
+  "color": "#59556A",
+  "attributes": [
+    "tieredgear:heavy"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_iron_tool",
+    "durability": 280,
+    "mining_speed": 5,
+    "damage": 2
+  },
+  "handle": {
+    "durability": 1.3,
+    "attack_speed": -0.15
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 480,
+      "draw_power": 1.15,
+      "draw_time": 1.3
+    },
+    "string": {
+      "draw_speed": -0.2,
+      "arrow_speed": 0.1
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 2.6
+  },
+  "armour": {
+    "plates": {
+      "armour": 16,
+      "durability": 16,
+      "toughness": 1,
+      "knockback": 0.1,
+      "worn": {
+        "texture": "theleadage:lead",
+        "tint": false
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

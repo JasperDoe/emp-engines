@@ -39,6 +39,10 @@
     {
       "id": "supplementaries:wrench",
       "required": false
+    },
+    {
+      "id": "#emp_engines:retired_armour",
+      "required": false
     }
   ]
 }

@@ -17,7 +17,6 @@ import dev.empengines.tieredfoundry.recipe.AlloyRecipe;
 import dev.empengines.tieredfoundry.recipe.CastingRecipe;
 import dev.empengines.tieredfoundry.recipe.MeltingRecipe;
 import dev.empengines.tieredfoundry.recipe.PartCastingRecipe;
-import dev.empengines.tieredfoundry.compat.silentgear.SgHook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -80,10 +79,10 @@ public class FoundryEmiPlugin implements EmiPlugin {
                 }
                 if (!items.isEmpty()) out.accept(new MakeCast(p, gold, items));
             }
-            // Silent Gear parts, one page per part and metal
+            // parts other mods cast (Tiered Gear), one page per part and metal
             for (RecipeHolder<PartCastingRecipe> h : rm.getAllRecipesFor(Registry.PART_CASTING.get())) {
                 for (FluidStack f : unitFluids(rm)) {
-                    SgHook.Result r = SgHook.part(level, h.value(), f);
+                    dev.empengines.tieredfoundry.api.PartCastingHooks.Result r = dev.empengines.tieredfoundry.api.PartCastingHooks.cast(level, h.value(), f);
                     if (r == null) continue;
                     String fid = BuiltInRegistries.FLUID.getKey(f.getFluid()).getPath();
                     out.accept(new PartPage(TieredFoundry.id("/part/" + h.value().part().getPath() + "/" + fid), h.value().pattern(),
@@ -91,7 +90,6 @@ public class FoundryEmiPlugin implements EmiPlugin {
                 }
             }
         });
-        // coating Silent Gear gear on the table has its info page in Silent Apotheosis Raids
 
         List<EmiIngredient> sand = new ArrayList<>();
         for (String p : CastItem.PATTERNS) sand.add(EmiStack.of(CastItem.of(Registry.SAND_CAST.get(), p)));
@@ -240,7 +238,7 @@ public class FoundryEmiPlugin implements EmiPlugin {
         }
     }
 
-    /** A Silent Gear part cast from one metal. */
+    /** A gear part (Tiered Gear) cast from one metal. */
     static final class PartPage extends BasicEmiRecipe {
         private final int amount;
         PartPage(ResourceLocation id, String pattern, EmiStack fluid, int amount, EmiStack result) {

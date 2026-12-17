@@ -1,0 +1,9 @@
+{
+  "parent": "neoforge:item/default-tool",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "tieredgear:item/excavator/handle",
+    "layer1": "tieredgear:item/excavator/head",
+    "layer2": "tieredgear:item/excavator/binding"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tieredgear:cinder_iron_block",
+    "tieredgear:cinder_steel_block",
+    "tieredgear:azure_electrum_block",
+    "tieredgear:eclipse_steel_block"
+  ]
+}

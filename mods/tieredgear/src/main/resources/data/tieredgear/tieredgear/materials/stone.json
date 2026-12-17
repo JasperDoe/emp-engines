@@ -1,0 +1,20 @@
+{
+  "item": {
+    "tag": "minecraft:stone_tool_materials"
+  },
+  "color": "#8A8A8A",
+  "attributes": [
+    "tieredgear:crumbling"
+  ],
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_stone_tool",
+    "durability": 131,
+    "mining_speed": 4,
+    "damage": 1
+  },
+  "handle": {
+    "durability": 0.9,
+    "attack_speed": -0.1
+  },
+  "binding": true
+}

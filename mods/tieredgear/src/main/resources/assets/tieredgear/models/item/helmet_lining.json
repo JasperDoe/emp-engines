@@ -1,0 +1,12 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "tieredgear:item/helmet/lining_alone"
+  },
+  "lining_icons": {
+    "tieredgear:leather": "tieredgear:item/helmet_lining_leather",
+    "tieredgear:wool": "tieredgear:item/helmet_lining_wool",
+    "tieredgear:chain": "tieredgear:item/helmet_lining_chain"
+  }
+}

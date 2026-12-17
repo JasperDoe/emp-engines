@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:diamond_hoe",
+  "gear": "hoe",
+  "head": "tieredgear:diamond",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

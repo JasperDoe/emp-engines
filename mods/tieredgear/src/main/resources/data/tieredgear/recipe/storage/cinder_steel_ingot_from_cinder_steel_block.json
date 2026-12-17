@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tieredgear:cinder_steel_block"
+    }
+  ],
+  "result": {
+    "id": "tieredgear:cinder_steel_ingot",
+    "count": 9
+  }
+}

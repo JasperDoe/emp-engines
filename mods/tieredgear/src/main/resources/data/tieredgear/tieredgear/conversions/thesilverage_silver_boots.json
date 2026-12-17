@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thesilverage"
+    }
+  ],
+  "item": "thesilverage:silver_boots",
+  "gear": "boots",
+  "head": "tieredgear:silver",
+  "handle": "tieredgear:leather",
+  "binding": "tieredgear:silver"
+}

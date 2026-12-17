@@ -23,9 +23,7 @@
     "c:storage_blocks/{material}"
   ],
   "ignored_tags": [],
-  "ignored_items": [
-    "silentgear:.*"
-  ],
+  "ignored_items": [],
   "ignored_recipe_types": [
     "cucumber:shaped_tag"
   ],

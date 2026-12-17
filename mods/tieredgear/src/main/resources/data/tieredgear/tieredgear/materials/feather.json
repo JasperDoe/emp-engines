@@ -1,0 +1,15 @@
+{
+  "item": {
+    "item": "minecraft:feather"
+  },
+  "color": "#F5F5F5",
+  "attributes": [
+    "tieredgear:steady"
+  ],
+  "basic": [
+    "binding"
+  ],
+  "arrow": {
+    "fletching": true
+  }
+}

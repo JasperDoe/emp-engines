@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tieredgear"
+    }
+  ],
+  "type": "tieredfoundry:casting",
+  "block": "table",
+  "pattern": "ingot",
+  "fluid": {
+    "tag": "c:molten_eclipse_steel",
+    "amount": 90
+  },
+  "result": {
+    "id": "tieredgear:eclipse_steel_ingot",
+    "count": 1
+  }
+}

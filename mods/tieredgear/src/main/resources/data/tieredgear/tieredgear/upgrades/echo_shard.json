@@ -1,0 +1,7 @@
+{
+  "item": {
+    "item": "minecraft:echo_shard"
+  },
+  "attribute": "tieredgear:echoing",
+  "attack_speed": 0.05
+}

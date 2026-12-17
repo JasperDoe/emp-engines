@@ -8,7 +8,7 @@
 		id: "expresearch:research_table"
 	}
 	id: "4CDFADB861F0D0E3"
-	order_index: 23
+	order_index: 22
 	quest_links: [ ]
 	quests: [
 		{
@@ -61,7 +61,7 @@
 		{
 			icon: {
 				count: 1
-				id: "silentgear:hammer"
+				id: "tieredgear:hammer"
 			}
 			id: "1769D683F9724BA9"
 			invisible: true

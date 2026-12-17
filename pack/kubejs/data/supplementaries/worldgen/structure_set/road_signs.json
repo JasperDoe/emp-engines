@@ -14,7 +14,7 @@
       "chunk_count": 10,
       "other_set": "minecraft:villages"
     },
-    "frequency": 0.7,
+    "frequency": 0.35,
     "frequency_reduction_method": "default"
   }
 }

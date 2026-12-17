@@ -21,7 +21,7 @@ import java.util.List;
 
 /**
  * A casting table mould. The shape is the {@code tieredfoundry:pattern} component: "ingot", "nugget", "plate", "gem",
- * or "item:&lt;id&gt;" for a Silent Gear part. Gold casts are made by pouring molten gold over such an item on a
+ * or "item:&lt;id&gt;" for a gear part pattern. Gold casts are made by pouring molten gold over such an item on a
  * casting table and last forever; sand casts are made by clicking sand onto a table holding the item (the item is
  * given back) and break after one pour.
  */
@@ -29,7 +29,7 @@ public final class CastItem extends Item {
     public static final List<String> PATTERNS = List.of("ingot", "nugget", "plate", "gem", "ball");
     private static final List<TagKey<Item>> TAGS = List.of(tag("ingots"), tag("nuggets"), tag("plates"), tag("gems"),
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tieredfoundry", "balls")));
-    /** Silent Gear parts with a cast, in the order of the item model overrides (tools/foundry/gen.py, SG_PARTS). */
+    /** Part cast shapes, in the order of the item model overrides (tools/foundry/gen.py, SG_PARTS: the shapes were drawn after Silent Gear's parts). */
     public static final List<String> PARTS = List.of(
             "arrow_heads", "axe_head", "boot_plates", "bow_limbs", "bracelet_band", "chestplate_plates", "crossbow_limbs",
             "dagger_blade", "excavator_head", "fishing_reel_and_hook", "hammer_head", "helmet_plates", "hoe_head",
@@ -37,6 +37,13 @@ public final class CastItem extends Item {
             "pickaxe_head", "prospector_hammer_head", "ring_shank", "saw_blade", "shear_blades", "shield_plate",
             "shovel_head", "sickle_blade", "slingshot_limbs", "spear_tip", "sword_blade", "tip", "rod", "trident_prongs");
     public static final int GOLD_COST = 180;
+    /** Items whose shape a cast can take besides the above, listed in the creative tab and EMI (Tiered Gear's part
+     * patterns are in it, from Tiered Gear's own data). */
+    public static final TagKey<Item> CAST_PATTERNS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tieredfoundry", "cast_patterns"));
+    /** Tiered Gear parts whose cast uses a shape of another name. */
+    private static final java.util.Map<String, String> TIERED_GEAR_MODELS = java.util.Map.of(
+            "handle", "rod", "helmet_plating", "helmet_plates", "chestplate_plating", "chestplate_plates",
+            "leggings_plating", "legging_plates", "boots_plating", "boot_plates");
 
     public final boolean sand;
 
@@ -55,14 +62,14 @@ public final class CastItem extends Item {
         return s;
     }
 
-    public static String partPattern(String part) {
-        return "item:silentgear:" + part;
-    }
-
-    /** Every pattern a cast can have here, for the creative tab and EMI. */
+    /** Every pattern a cast can have here, for the creative tab and EMI: the base shapes, then
+     * whatever is in #tieredfoundry:cast_patterns. */
     public static List<String> creativePatterns() {
         List<String> out = new ArrayList<>(PATTERNS);
-        if (ModList.get().isLoaded("silentgear")) for (String p : PARTS) out.add(partPattern(p));
+        for (var h : BuiltInRegistries.ITEM.getTagOrEmpty(CAST_PATTERNS)) {
+            String p = "item:" + BuiltInRegistries.ITEM.getKey(h.value());
+            if (!out.contains(p)) out.add(p);
+        }
         return out;
     }
 
@@ -73,7 +80,7 @@ public final class CastItem extends Item {
         return null;
     }
 
-    /** As above, also knowing Silent Gear parts that have a part casting recipe. */
+    /** As above, also knowing parts that have a part casting recipe. */
     public static String patternFor(Level level, ItemStack stack) {
         String p = patternFor(stack);
         if (p != null || stack.isEmpty() || stack.getItem() instanceof CastItem || level == null) return p;
@@ -90,14 +97,18 @@ public final class CastItem extends Item {
         return stack.getOrDefault(Registry.PATTERN.get(), "ingot");
     }
 
-    /** 0, 1, 2 ... for the item model overrides: the base shapes, then the Silent Gear parts. */
+    /** 0, 1, 2 ... for the item model overrides: the base shapes, then the part shapes. */
     public static float modelIndex(ItemStack stack) {
         String p = stack.getOrDefault(Registry.PATTERN.get(), "ingot");
         int i = PATTERNS.indexOf(p);
         if (i >= 0) return i;
-        if (p.startsWith("item:silentgear:")) {
-            int j = PARTS.indexOf(p.substring("item:silentgear:".length()));
+        // Tiered Gear patterns ("item:tieredgear:pickaxe_head_pattern") reuse the matching part's cast model.
+        if (p.startsWith("item:tieredgear:") && p.endsWith("_pattern")) {
+            String part = p.substring("item:tieredgear:".length(), p.length() - "_pattern".length());
+            part = TIERED_GEAR_MODELS.getOrDefault(part, part);
+            int j = PARTS.indexOf(part);
             if (j >= 0) return PATTERNS.size() + j;
+            if (part.equals("binding") || part.equals("rivets")) return PATTERNS.indexOf("nugget");
         }
         return 0;
     }
@@ -106,6 +117,12 @@ public final class CastItem extends Item {
     public Component getName(ItemStack stack) {
         String p = stack.getOrDefault(Registry.PATTERN.get(), "ingot");
         if (p.startsWith("item:")) {
+            // a cast can have its own name, e.g. "item.tieredfoundry.gold_cast.of.tieredgear.axe_head_pattern" = "Gold Axe Head Cast"
+            ResourceLocation id = ResourceLocation.tryParse(p.substring(5));
+            if (id != null) {
+                String own = getDescriptionId() + ".of." + id.getNamespace() + "." + id.getPath();
+                if (net.minecraft.locale.Language.getInstance().has(own)) return Component.translatable(own);
+            }
             Item part = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(p.substring(5)));
             Component partName = part == Items.AIR ? Component.literal(p.substring(5)) : Component.translatable(part.getDescriptionId());
             return Component.translatable(getDescriptionId() + ".part", partName);

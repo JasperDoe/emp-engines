@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:storage_blocks/cinder_iron",
+    "#c:storage_blocks/cinder_steel",
+    "#c:storage_blocks/azure_electrum",
+    "#c:storage_blocks/eclipse_steel"
+  ]
+}

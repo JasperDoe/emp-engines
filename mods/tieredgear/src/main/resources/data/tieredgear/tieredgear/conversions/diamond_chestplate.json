@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:diamond_chestplate",
+  "gear": "chestplate",
+  "head": "tieredgear:diamond",
+  "handle": "tieredgear:leather",
+  "binding": "tieredgear:iron"
+}

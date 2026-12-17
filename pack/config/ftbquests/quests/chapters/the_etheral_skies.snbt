@@ -8,7 +8,7 @@
 		id: "emp_engines:vector_planar_computer"
 	}
 	id: "67B41437C7A7208E"
-	order_index: 17
+	order_index: 16
 	quest_links: [ ]
 	quests: [
 		{
@@ -43,7 +43,7 @@
 			]
 			icon: {
 				count: 1
-				id: "silentgear:raw_crimson_iron"
+				id: "tieredgear:raw_cinder_iron"
 			}
 			id: "6B7A803E1A78E564"
 			rewards: [
@@ -59,7 +59,7 @@
 					id: "1D0382219808C237"
 					item: {
 						count: 1
-						id: "silentgear:raw_crimson_iron"
+						id: "tieredgear:raw_cinder_iron"
 					}
 					type: "item"
 				}

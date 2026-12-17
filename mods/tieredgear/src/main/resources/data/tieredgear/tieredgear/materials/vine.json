@@ -1,0 +1,19 @@
+{
+  "item": {
+    "item": "minecraft:vine"
+  },
+  "color": "#4E7F2A",
+  "attributes": [
+    "tieredgear:overgrown"
+  ],
+  "binding": true,
+  "basic": [
+    "binding"
+  ],
+  "bow": {
+    "string": {
+      "draw_speed": 0.1,
+      "accuracy": -0.1
+    }
+  }
+}

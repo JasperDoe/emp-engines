@@ -1,0 +1,12 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "tieredgear:item/leggings/lining_alone"
+  },
+  "lining_icons": {
+    "tieredgear:leather": "tieredgear:item/leggings_lining_leather",
+    "tieredgear:wool": "tieredgear:item/leggings_lining_wool",
+    "tieredgear:chain": "tieredgear:item/leggings_lining_chain"
+  }
+}

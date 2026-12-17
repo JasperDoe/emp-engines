@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:netherite_axe",
+  "gear": "axe",
+  "head": "tieredgear:netherite",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

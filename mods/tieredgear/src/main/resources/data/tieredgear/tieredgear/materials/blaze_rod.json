@@ -1,0 +1,17 @@
+{
+  "item": {
+    "item": "minecraft:blaze_rod"
+  },
+  "color": "#FFC23D",
+  "attributes": [
+    "tieredgear:searing",
+    "tieredgear:kindling"
+  ],
+  "handle": {
+    "durability": 0.9,
+    "mining_speed": 0.1
+  },
+  "basic": [
+    "handle"
+  ]
+}

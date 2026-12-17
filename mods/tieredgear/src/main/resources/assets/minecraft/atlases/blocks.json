@@ -1,0 +1,256 @@
+{
+  "sources": [
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_copper",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "minecraft:item/copper_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_zinc",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "create:item/zinc_ingot",
+      "trim": 2
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_brass",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "create:item/brass_ingot",
+      "trim": 2
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_electrum",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "createaddition:item/electrum_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_bronze",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "createmechanisms:item/bronze",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_cinder_iron",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "tieredgear:item/cinder_iron_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_cinder_steel",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "tieredgear:item/cinder_steel_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_azure_electrum",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "tieredgear:item/azure_electrum_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/helmet/plates_eclipse_steel",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "tieredgear:item/eclipse_steel_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_copper",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "minecraft:item/copper_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_zinc",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "create:item/zinc_ingot",
+      "trim": 2
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_brass",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "create:item/brass_ingot",
+      "trim": 2
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_electrum",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "createaddition:item/electrum_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_bronze",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "createmechanisms:item/bronze",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_cinder_iron",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "tieredgear:item/cinder_iron_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_cinder_steel",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "tieredgear:item/cinder_steel_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_azure_electrum",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "tieredgear:item/azure_electrum_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/chestplate/plates_eclipse_steel",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "tieredgear:item/eclipse_steel_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_copper",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "minecraft:item/copper_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_zinc",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "create:item/zinc_ingot",
+      "trim": 2
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_brass",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "create:item/brass_ingot",
+      "trim": 2
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_electrum",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "createaddition:item/electrum_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_bronze",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "createmechanisms:item/bronze",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_cinder_iron",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "tieredgear:item/cinder_iron_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_cinder_steel",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "tieredgear:item/cinder_steel_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_azure_electrum",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "tieredgear:item/azure_electrum_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/leggings/plates_eclipse_steel",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "tieredgear:item/eclipse_steel_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_copper",
+      "base": "minecraft:item/iron_boots",
+      "palette": "minecraft:item/copper_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_zinc",
+      "base": "minecraft:item/iron_boots",
+      "palette": "create:item/zinc_ingot",
+      "trim": 2
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_brass",
+      "base": "minecraft:item/iron_boots",
+      "palette": "create:item/brass_ingot",
+      "trim": 2
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_electrum",
+      "base": "minecraft:item/iron_boots",
+      "palette": "createaddition:item/electrum_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_bronze",
+      "base": "minecraft:item/iron_boots",
+      "palette": "createmechanisms:item/bronze",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_cinder_iron",
+      "base": "minecraft:item/iron_boots",
+      "palette": "tieredgear:item/cinder_iron_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_cinder_steel",
+      "base": "minecraft:item/iron_boots",
+      "palette": "tieredgear:item/cinder_steel_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_azure_electrum",
+      "base": "minecraft:item/iron_boots",
+      "palette": "tieredgear:item/azure_electrum_ingot",
+      "trim": 1
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/boots/plates_eclipse_steel",
+      "base": "minecraft:item/iron_boots",
+      "palette": "tieredgear:item/eclipse_steel_ingot",
+      "trim": 1
+    }
+  ]
+}

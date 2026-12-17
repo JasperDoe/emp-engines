@@ -3,15 +3,10 @@
   "minVersion": "0.8",
   "package": "dev.empengines.silentraids.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "SalvagerMixin"
-  ],
+  "mixins": [],
   "client": [
     "client.LevelRendererMixin",
-    "client.ClientLevelMixin",
-    "client.GearArmorItemMixin",
-    "client.ItemRendererMixin",
-    "client.ItemColorsMixin"
+    "client.ClientLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 0

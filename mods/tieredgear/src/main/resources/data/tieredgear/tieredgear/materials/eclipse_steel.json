@@ -1,0 +1,53 @@
+{
+  "item": {
+    "tag": "c:ingots/eclipse_steel"
+  },
+  "color": "#5B3A7A",
+  "attributes": [
+    "tieredgear:eclipse",
+    "tieredgear:rending",
+    "tieredgear:static"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_netherite_tool",
+    "durability": 2400,
+    "mining_speed": 9.5,
+    "damage": 4.5
+  },
+  "handle": {
+    "durability": 1.6,
+    "attack_speed": -0.05
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 1800,
+      "draw_power": 1.4,
+      "draw_time": 1.2
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 3.6
+  },
+  "armour": {
+    "plates": {
+      "armour": 21,
+      "durability": 40,
+      "toughness": 12,
+      "knockback": 0.2,
+      "worn": {
+        "texture": "minecraft:iron",
+        "tint": false,
+        "palette": {
+          "source": "tieredgear:textures/item/eclipse_steel_ingot.png",
+          "trim": 1
+        }
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

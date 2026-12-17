@@ -1,0 +1,9 @@
+{
+  "item": {
+    "item": "minecraft:nether_star"
+  },
+  "attribute": "tieredgear:starborn",
+  "durability": 0.1,
+  "mining_speed": 0.1,
+  "damage": 0.1
+}

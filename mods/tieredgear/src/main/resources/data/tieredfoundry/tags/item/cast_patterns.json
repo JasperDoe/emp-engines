@@ -1,0 +1,96 @@
+{
+  "values": [
+    {
+      "id": "tieredgear:pickaxe_head_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:axe_head_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:shovel_head_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:hoe_head_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:sword_blade_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:handle_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:binding_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:hammer_head_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:excavator_head_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:saw_blade_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:helmet_plating_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:chestplate_plating_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:leggings_plating_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:boots_plating_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:rivets_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:knife_blade_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:bow_limbs_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:crossbow_limbs_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:bowstring_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:grip_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:arrow_head_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:arrow_shaft_pattern",
+      "required": false
+    },
+    {
+      "id": "tieredgear:fletching_pattern",
+      "required": false
+    }
+  ]
+}

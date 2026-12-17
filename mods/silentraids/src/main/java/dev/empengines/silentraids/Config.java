@@ -60,26 +60,6 @@ public final class Config {
             .comment("Hours of play at which a Pinnacle player's sieges are at their hardest.")
             .defineInRange("pinnacleMaxHours", 100.0, 0.0, 10000.0);
 
-    static { B.pop(); B.comment("Silent Gear levels: tools, weapons and armour (not curios) gain XP by being used.").push("gearLevels"); }
-
-    public static final ModConfigSpec.DoubleValue BONUS_PER_LEVEL = B
-            .comment("Bonus to every stat per level (0.05 = +5%): durability, mining speed, damage, armour, toughness...")
-            .defineInRange("statBonusPerLevel", 0.05, 0.0, 1.0);
-    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> CAPS = B
-            .comment("Highest level for each world tier: Haven, Frontier, Ascent, Summit, Pinnacle.")
-            .defineList("levelCaps", List.of(3, 5, 7, 9, 10), () -> 5, o -> o instanceof Integer i && i >= 0 && i <= 100);
-    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> SOCKET_LEVELS = B
-            .comment("Levels that give the item a new Apotheosis gem socket.")
-            .defineList("socketLevels", List.of(3, 6, 9), () -> 3, o -> o instanceof Integer i && i >= 1 && i <= 100);
-    public static final ModConfigSpec.DoubleValue XP_SCALE = B
-            .comment("XP needed per level = 100 x (level + 1)^1.5 x this. Higher = slower levelling.")
-            .defineInRange("xpScale", 1.0, 0.01, 100.0);
-    public static final ModConfigSpec.IntValue XP_BLOCK = B.comment("XP for mining a block with the right tool.").defineInRange("xpPerBlock", 1, 0, 1000);
-    public static final ModConfigSpec.IntValue XP_ORE = B.comment("XP for mining an ore (#c:ores).").defineInRange("xpPerOre", 4, 0, 1000);
-    public static final ModConfigSpec.DoubleValue XP_DAMAGE = B
-            .comment("XP per point of damage dealt to a monster (weapons) or taken from a mob (each armour piece worn).")
-            .defineInRange("xpPerDamage", 1.0, 0.0, 1000.0);
-
     public static final ModConfigSpec SPEC = B.pop().build();
 
     private Config() {}

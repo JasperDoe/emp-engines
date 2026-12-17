@@ -12,12 +12,12 @@
   "expresearch.msg.unlocked": "%s learned: %s",
   "expresearch.msg.already_known": "Your team already knows this",
   "expresearch.msg.needs_parents": "Research the earlier steps first",
-  "expresearch.msg.needs_blueprint": "Put blueprint paper in the left slot",
+  "expresearch.msg.needs_blueprint": "Put paper in the left slot",
   "expresearch.msg.output_full": "Take the finished blueprint out first",
   "expresearch.msg.needs_xp": "Not enough XP (needs %s points)",
   "expresearch.msg.needs_samples": "Missing sample items",
   "expresearch.msg.unknown": "This blueprint's research no longer exists",
-  "expresearch.screen.blueprint_slot": "Blueprint paper goes here: one is used per research",
+  "expresearch.screen.blueprint_slot": "Paper goes here: one sheet is used per research",
   "expresearch.msg.locks_lifted": "Research locks lifted: every item and recipe is available to everyone. /expresearch lock all puts them back.",
   "expresearch.msg.locks_restored": "Research locks restored: items unlock through research again."
 }

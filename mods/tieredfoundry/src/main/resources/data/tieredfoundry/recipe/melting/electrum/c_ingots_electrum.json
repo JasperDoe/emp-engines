@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ],
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "tag": "c:ingots/electrum"
+  },
+  "result": {
+    "id": "tieredfoundry:molten_electrum",
+    "amount": 90
+  },
+  "temperature": 1000
+}

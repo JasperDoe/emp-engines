@@ -1,0 +1,54 @@
+{
+  "item": {
+    "tag": "c:ingots/electrum"
+  },
+  "color": "#F2DE60",
+  "attributes": [
+    "tieredgear:precious",
+    "tieredgear:static"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_iron_tool",
+    "durability": 300,
+    "mining_speed": 9,
+    "damage": 2
+  },
+  "handle": {
+    "durability": 1.3
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 550,
+      "draw_power": 1.15,
+      "draw_time": 0.9
+    },
+    "string": {
+      "draw_speed": 0.1,
+      "arrow_speed": 0.1
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 2.5
+  },
+  "armour": {
+    "plates": {
+      "armour": 16,
+      "durability": 14,
+      "toughness": 1,
+      "worn": {
+        "texture": "minecraft:iron",
+        "tint": false,
+        "palette": {
+          "source": "createaddition:textures/item/electrum_ingot.png",
+          "trim": 1
+        }
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

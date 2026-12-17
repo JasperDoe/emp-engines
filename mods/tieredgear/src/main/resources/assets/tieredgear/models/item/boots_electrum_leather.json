@@ -1,0 +1,15 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "minecraft:item/leather_boots",
+    "layer1": "minecraft:item/leather_boots_overlay",
+    "layer2": "tieredgear:item/boots/plates_electrum",
+    "mask2": "tieredgear:item/boots/plating"
+  },
+  "tints": [
+    0,
+    -1,
+    -1
+  ]
+}

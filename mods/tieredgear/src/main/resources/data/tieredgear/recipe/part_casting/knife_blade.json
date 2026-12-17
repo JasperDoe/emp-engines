@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tieredfoundry"
+    }
+  ],
+  "type": "tieredfoundry:part_casting",
+  "part": "tieredgear:knife_blade_pattern",
+  "part_type": "tieredgear:knife_blade",
+  "gear_type": "tieredgear:knife",
+  "material_count": 1
+}

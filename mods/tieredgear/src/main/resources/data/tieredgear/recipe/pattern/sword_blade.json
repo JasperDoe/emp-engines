@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  #",
+    " # ",
+    "#  "
+  ],
+  "key": {
+    "#": {
+      "item": "tieredgear:blank_pattern"
+    }
+  },
+  "result": {
+    "id": "tieredgear:sword_blade_pattern"
+  }
+}

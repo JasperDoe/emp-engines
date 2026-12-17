@@ -1,3 +1,11 @@
+# GitHub holds the modpack (pack/) and the mods' source (mods/) only. Everything else at the top level
+# (tools, launchers, notes, _bridge) stays on this PC and is not committed.
+/*
+!/pack/
+!/mods/
+!/.gitignore
+!/.gitattributes
+
 # Build outputs and test servers
 build/
 tools/bin/

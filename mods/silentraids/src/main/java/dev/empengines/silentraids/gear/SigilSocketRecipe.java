@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 /**
  * Replaces Apotheosis' "add sockets" smithing recipe (data/apotheosis/recipe/sigil_add_sockets.json is overridden
  * by the pack to use this type): a Sigil of Socketing in the addition slot, the gear in the base slot, no template.
- * Adds one gem socket, once per item. The other sockets come from Silent Gear levels.
+ * Adds one gem socket, once per item. The other sockets come from Tiered Gear levels.
  */
 public final class SigilSocketRecipe implements SmithingRecipe {
     private final Ingredient input;
@@ -34,7 +34,7 @@ public final class SigilSocketRecipe implements SmithingRecipe {
         if (stack.isEmpty() || stack.getCount() != 1 || ApothBridge.socketsComponent() == null) return false;
         if (Boolean.TRUE.equals(stack.get(Registry.SIGIL_USED.get()))) return false;
         if (ApothBridge.sockets(stack) >= 16) return false;
-        return GearLevels.isLevelledGear(stack) || (stack.getMaxStackSize() == 1 && stack.isDamageableItem());
+        return stack.getMaxStackSize() == 1 && stack.isDamageableItem();
     }
 
     @Override

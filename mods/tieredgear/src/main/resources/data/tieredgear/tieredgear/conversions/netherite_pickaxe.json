@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:netherite_pickaxe",
+  "gear": "pickaxe",
+  "head": "tieredgear:netherite",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

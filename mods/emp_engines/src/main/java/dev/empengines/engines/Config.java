@@ -145,6 +145,27 @@ public final class Config {
             .comment("Seconds a dead mob's ragdoll lies before it despawns (Sable Ragdolls' own default is 5).")
             .defineInRange("corpseSeconds", 2.0, 0.5, 60.0);
 
+    public static final ModConfigSpec.BooleanValue RAGDOLL_WAIT_FOR_GROUND = B
+            .comment("A dead ragdoll that is still falling or tumbling when its time is up stays until it has settled.")
+            .define("waitUntilSettled", true);
+
+    public static final ModConfigSpec.DoubleValue RAGDOLL_SETTLED_SPEED = B
+            .comment("Speed (blocks per second) below which a dead ragdoll counts as settled.")
+            .defineInRange("settledSpeed", 0.5, 0.0, 20.0);
+
+    public static final ModConfigSpec.IntValue RAGDOLL_SETTLED_TICKS = B
+            .comment("Ticks a dead ragdoll must stay settled before it despawns (so the top of a bounce doesn't count).")
+            .defineInRange("settledTicks", 10, 1, 200);
+
+    public static final ModConfigSpec.DoubleValue RAGDOLL_MAX_WAIT_SECONDS = B
+            .comment("Longest a dead ragdoll waits to settle after its time is up, then it despawns anyway",
+                     "(for ragdolls lying on a moving ship, or falling into the void).")
+            .defineInRange("maxWaitSeconds", 30.0, 0.0, 600.0);
+
+    public static final ModConfigSpec.BooleanValue RAGDOLL_DESPAWN_SOUND = B
+            .comment("Play Sable Ragdolls' 'poof' sound when a ragdoll despawns. The smoke puff stays either way.")
+            .define("despawnSound", false);
+
     static { B.pop(); B.comment("Map Atlases: how many maps one item adds when crafted into an atlas.").push("atlas"); }
 
     public static final ModConfigSpec.IntValue ATLAS_EMPTY_MAP = B

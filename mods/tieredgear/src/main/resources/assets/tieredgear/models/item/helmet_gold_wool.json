@@ -1,0 +1,15 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "minecraft:item/leather_helmet",
+    "layer1": "minecraft:item/leather_helmet_overlay",
+    "layer2": "minecraft:item/golden_helmet",
+    "mask2": "tieredgear:item/helmet/plating"
+  },
+  "tints": [
+    0,
+    -1,
+    -1
+  ]
+}

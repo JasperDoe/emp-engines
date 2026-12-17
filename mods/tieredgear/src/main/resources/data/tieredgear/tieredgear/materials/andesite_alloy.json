@@ -1,0 +1,20 @@
+{
+  "item": {
+    "item": "create:andesite_alloy"
+  },
+  "color": "#A9AFA4",
+  "attributes": [
+    "tieredgear:steadfast"
+  ],
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_stone_tool",
+    "durability": 200,
+    "mining_speed": 5,
+    "damage": 1
+  },
+  "handle": {
+    "durability": 1.3,
+    "mining_speed": -0.05
+  },
+  "binding": true
+}

@@ -2,7 +2,7 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "silentgear"
+      "modid": "tieredgear"
     }
   ],
   "type": "tieredfoundry:casting",
@@ -13,7 +13,7 @@
     "amount": 90
   },
   "result": {
-    "id": "silentgear:azure_electrum_ingot",
+    "id": "tieredgear:azure_electrum_ingot",
     "count": 1
   }
 }

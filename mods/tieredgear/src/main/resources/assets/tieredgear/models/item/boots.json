@@ -1,0 +1,63 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "tieredgear:item/boots/lining",
+    "layer1": "tieredgear:item/boots/plating"
+  },
+  "variants": {
+    "tieredgear:iron|tieredgear:leather": "tieredgear:item/boots_iron_leather",
+    "tieredgear:iron|tieredgear:wool": "tieredgear:item/boots_iron_wool",
+    "tieredgear:iron|tieredgear:chain": "tieredgear:item/boots_iron_chain",
+    "tieredgear:gold|tieredgear:leather": "tieredgear:item/boots_gold_leather",
+    "tieredgear:gold|tieredgear:wool": "tieredgear:item/boots_gold_wool",
+    "tieredgear:gold|tieredgear:chain": "tieredgear:item/boots_gold_chain",
+    "tieredgear:diamond|tieredgear:leather": "tieredgear:item/boots_diamond_leather",
+    "tieredgear:diamond|tieredgear:wool": "tieredgear:item/boots_diamond_wool",
+    "tieredgear:diamond|tieredgear:chain": "tieredgear:item/boots_diamond_chain",
+    "tieredgear:netherite|tieredgear:leather": "tieredgear:item/boots_netherite_leather",
+    "tieredgear:netherite|tieredgear:wool": "tieredgear:item/boots_netherite_wool",
+    "tieredgear:netherite|tieredgear:chain": "tieredgear:item/boots_netherite_chain",
+    "tieredgear:silver|tieredgear:leather": "tieredgear:item/boots_silver_leather",
+    "tieredgear:silver|tieredgear:wool": "tieredgear:item/boots_silver_wool",
+    "tieredgear:silver|tieredgear:chain": "tieredgear:item/boots_silver_chain",
+    "tieredgear:lead|tieredgear:leather": "tieredgear:item/boots_lead_leather",
+    "tieredgear:lead|tieredgear:wool": "tieredgear:item/boots_lead_wool",
+    "tieredgear:lead|tieredgear:chain": "tieredgear:item/boots_lead_chain",
+    "tieredgear:copper|tieredgear:leather": "tieredgear:item/boots_copper_leather",
+    "tieredgear:copper|tieredgear:wool": "tieredgear:item/boots_copper_wool",
+    "tieredgear:copper|tieredgear:chain": "tieredgear:item/boots_copper_chain",
+    "tieredgear:zinc|tieredgear:leather": "tieredgear:item/boots_zinc_leather",
+    "tieredgear:zinc|tieredgear:wool": "tieredgear:item/boots_zinc_wool",
+    "tieredgear:zinc|tieredgear:chain": "tieredgear:item/boots_zinc_chain",
+    "tieredgear:brass|tieredgear:leather": "tieredgear:item/boots_brass_leather",
+    "tieredgear:brass|tieredgear:wool": "tieredgear:item/boots_brass_wool",
+    "tieredgear:brass|tieredgear:chain": "tieredgear:item/boots_brass_chain",
+    "tieredgear:electrum|tieredgear:leather": "tieredgear:item/boots_electrum_leather",
+    "tieredgear:electrum|tieredgear:wool": "tieredgear:item/boots_electrum_wool",
+    "tieredgear:electrum|tieredgear:chain": "tieredgear:item/boots_electrum_chain",
+    "tieredgear:bronze|tieredgear:leather": "tieredgear:item/boots_bronze_leather",
+    "tieredgear:bronze|tieredgear:wool": "tieredgear:item/boots_bronze_wool",
+    "tieredgear:bronze|tieredgear:chain": "tieredgear:item/boots_bronze_chain",
+    "tieredgear:cinder_iron|tieredgear:leather": "tieredgear:item/boots_cinder_iron_leather",
+    "tieredgear:cinder_iron|tieredgear:wool": "tieredgear:item/boots_cinder_iron_wool",
+    "tieredgear:cinder_iron|tieredgear:chain": "tieredgear:item/boots_cinder_iron_chain",
+    "tieredgear:cinder_steel|tieredgear:leather": "tieredgear:item/boots_cinder_steel_leather",
+    "tieredgear:cinder_steel|tieredgear:wool": "tieredgear:item/boots_cinder_steel_wool",
+    "tieredgear:cinder_steel|tieredgear:chain": "tieredgear:item/boots_cinder_steel_chain",
+    "tieredgear:azure_electrum|tieredgear:leather": "tieredgear:item/boots_azure_electrum_leather",
+    "tieredgear:azure_electrum|tieredgear:wool": "tieredgear:item/boots_azure_electrum_wool",
+    "tieredgear:azure_electrum|tieredgear:chain": "tieredgear:item/boots_azure_electrum_chain",
+    "tieredgear:eclipse_steel|tieredgear:leather": "tieredgear:item/boots_eclipse_steel_leather",
+    "tieredgear:eclipse_steel|tieredgear:wool": "tieredgear:item/boots_eclipse_steel_wool",
+    "tieredgear:eclipse_steel|tieredgear:chain": "tieredgear:item/boots_eclipse_steel_chain"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "tieredgear:lining": 1
+      },
+      "model": "tieredgear:item/boots_lining"
+    }
+  ]
+}

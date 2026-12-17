@@ -33,12 +33,11 @@ public final class Molten {
             new Def("brass", 0xFFE2B45A, 900),
             new Def("netherite", 0xFF5A4448, 1500),
             new Def("ancient_debris", 0xFF7A5040, 1500),
-            new Def("crimson_iron", 0xFFE0465A, 1100),
-            new Def("azure_silver", 0xFFC6A8FF, 1200),
-            new Def("blaze_gold", 0xFFFF9A1F, 1300),
-            new Def("crimson_steel", 0xFFB3243C, 1600),
+            new Def("cinder_iron", 0xFFE0465A, 1100),     // Tiered Gear's Nether and End metals
+            new Def("azure", 0xFF4FA3F0, 1200),
+            new Def("cinder_steel", 0xFFB3243C, 1600),
             new Def("azure_electrum", 0xFF6FA8FF, 1500),
-            new Def("tyrian_steel", 0xFF9A3FD0, 1800),
+            new Def("eclipse_steel", 0xFF8A3FB0, 1800),
             new Def("diamond", 0xFF6FE8E0, 1450),
             new Def("shulker", 0xFFA07AAA, 1200),
             new Def("blaze", 0xFFFFB02B, 1000),
@@ -50,7 +49,9 @@ public final class Molten {
             new Def("deer_glue", 0xFFB08440, 300),
             new Def("lead", 0xFF6B6F8A, 330),          // The Lead Age
             new Def("silver", 0xFFD8DEE8, 960),        // The Silver Age
-            new Def("noctite", 0xFF3B2A6B, 1600));     // Create Riftborne
+            new Def("noctite", 0xFF3B2A6B, 1600),      // Create Riftborne
+            new Def("electrum", 0xFFF2DE60, 1000),     // Create Crafts & Additions, alloyed from gold and silver
+            new Def("bronze", 0xFFC9853A, 950));       // Create: Mechanisms, alloyed from copper and lead
 
     public static final List<Molten> ALL = new ArrayList<>();
 

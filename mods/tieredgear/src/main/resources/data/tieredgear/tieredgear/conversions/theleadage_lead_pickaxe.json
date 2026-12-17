@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "theleadage"
+    }
+  ],
+  "item": "theleadage:lead_pickaxe",
+  "gear": "pickaxe",
+  "head": "tieredgear:lead",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

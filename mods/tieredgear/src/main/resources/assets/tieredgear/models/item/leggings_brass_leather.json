@@ -1,0 +1,15 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "minecraft:item/leather_leggings",
+    "layer1": "minecraft:item/leather_leggings_overlay",
+    "layer2": "tieredgear:item/leggings/plates_brass",
+    "mask2": "tieredgear:item/leggings/plating"
+  },
+  "tints": [
+    0,
+    -1,
+    -1
+  ]
+}

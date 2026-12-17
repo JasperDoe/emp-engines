@@ -1,0 +1,13 @@
+name = "Keep Some Modded Inventory"
+filename = "keepsomemoddedinventory-1.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/2b524hUn/versions/MmWqFDJv/keepsomemoddedinventory-1.6.jar"
+hash-format = "sha512"
+hash = "44741fcafd9cf764dbca46221a5fe8d720e3e63423c20e8f8cd0074a8b0bd1875540c22248fce8257940ee51acc5a0141dec58b003d4d493b1c89a3ac0b6af9a"
+
+[update]
+[update.modrinth]
+mod-id = "2b524hUn"
+version = "MmWqFDJv"

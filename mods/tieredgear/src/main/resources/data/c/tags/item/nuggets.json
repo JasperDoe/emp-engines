@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:nuggets/cinder_iron",
+    "#c:nuggets/cinder_steel",
+    "#c:nuggets/azure_electrum",
+    "#c:nuggets/eclipse_steel"
+  ]
+}

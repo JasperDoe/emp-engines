@@ -1,0 +1,13 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "minecraft:item/chainmail_chestplate",
+    "layer1": "tieredgear:item/chestplate/plates_electrum",
+    "mask1": "tieredgear:item/chestplate/plating"
+  },
+  "tints": [
+    0,
+    -1
+  ]
+}

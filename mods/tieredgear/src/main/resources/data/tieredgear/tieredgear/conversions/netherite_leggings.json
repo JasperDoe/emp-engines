@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:netherite_leggings",
+  "gear": "leggings",
+  "head": "tieredgear:netherite",
+  "handle": "tieredgear:leather",
+  "binding": "tieredgear:netherite"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "tieredgear:raw_cinder_iron"
+    }
+  },
+  "result": {
+    "id": "tieredgear:raw_cinder_iron_block"
+  }
+}

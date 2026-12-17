@@ -8,7 +8,7 @@
 		id: "minecraft:map"
 	}
 	id: "723D0D2905420B8D"
-	order_index: 13
+	order_index: 12
 	quest_links: [
 		{
 			id: "6EACD6C36DF43DDB"
@@ -216,7 +216,7 @@
 		{
 			icon: {
 				count: 1
-				id: "silentgear:hammer"
+				id: "tieredgear:hammer"
 			}
 			id: "4B80C8B15C89DA4E"
 			rewards: [
@@ -232,7 +232,7 @@
 					id: "5AFD7FBF3A4FB03D"
 					item: {
 						count: 1
-						id: "silentgear:hammer"
+						id: "tieredgear:hammer"
 					}
 					type: "item"
 				}

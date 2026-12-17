@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tieredfoundry"
+    }
+  ],
+  "type": "tieredfoundry:part_casting",
+  "part": "tieredgear:chestplate_plating_pattern",
+  "part_type": "tieredgear:chestplate_plating",
+  "gear_type": "tieredgear:chestplate",
+  "material_count": 8
+}

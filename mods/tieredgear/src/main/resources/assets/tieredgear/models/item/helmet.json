@@ -1,0 +1,63 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "tieredgear:item/helmet/lining",
+    "layer1": "tieredgear:item/helmet/plating"
+  },
+  "variants": {
+    "tieredgear:iron|tieredgear:leather": "tieredgear:item/helmet_iron_leather",
+    "tieredgear:iron|tieredgear:wool": "tieredgear:item/helmet_iron_wool",
+    "tieredgear:iron|tieredgear:chain": "tieredgear:item/helmet_iron_chain",
+    "tieredgear:gold|tieredgear:leather": "tieredgear:item/helmet_gold_leather",
+    "tieredgear:gold|tieredgear:wool": "tieredgear:item/helmet_gold_wool",
+    "tieredgear:gold|tieredgear:chain": "tieredgear:item/helmet_gold_chain",
+    "tieredgear:diamond|tieredgear:leather": "tieredgear:item/helmet_diamond_leather",
+    "tieredgear:diamond|tieredgear:wool": "tieredgear:item/helmet_diamond_wool",
+    "tieredgear:diamond|tieredgear:chain": "tieredgear:item/helmet_diamond_chain",
+    "tieredgear:netherite|tieredgear:leather": "tieredgear:item/helmet_netherite_leather",
+    "tieredgear:netherite|tieredgear:wool": "tieredgear:item/helmet_netherite_wool",
+    "tieredgear:netherite|tieredgear:chain": "tieredgear:item/helmet_netherite_chain",
+    "tieredgear:silver|tieredgear:leather": "tieredgear:item/helmet_silver_leather",
+    "tieredgear:silver|tieredgear:wool": "tieredgear:item/helmet_silver_wool",
+    "tieredgear:silver|tieredgear:chain": "tieredgear:item/helmet_silver_chain",
+    "tieredgear:lead|tieredgear:leather": "tieredgear:item/helmet_lead_leather",
+    "tieredgear:lead|tieredgear:wool": "tieredgear:item/helmet_lead_wool",
+    "tieredgear:lead|tieredgear:chain": "tieredgear:item/helmet_lead_chain",
+    "tieredgear:copper|tieredgear:leather": "tieredgear:item/helmet_copper_leather",
+    "tieredgear:copper|tieredgear:wool": "tieredgear:item/helmet_copper_wool",
+    "tieredgear:copper|tieredgear:chain": "tieredgear:item/helmet_copper_chain",
+    "tieredgear:zinc|tieredgear:leather": "tieredgear:item/helmet_zinc_leather",
+    "tieredgear:zinc|tieredgear:wool": "tieredgear:item/helmet_zinc_wool",
+    "tieredgear:zinc|tieredgear:chain": "tieredgear:item/helmet_zinc_chain",
+    "tieredgear:brass|tieredgear:leather": "tieredgear:item/helmet_brass_leather",
+    "tieredgear:brass|tieredgear:wool": "tieredgear:item/helmet_brass_wool",
+    "tieredgear:brass|tieredgear:chain": "tieredgear:item/helmet_brass_chain",
+    "tieredgear:electrum|tieredgear:leather": "tieredgear:item/helmet_electrum_leather",
+    "tieredgear:electrum|tieredgear:wool": "tieredgear:item/helmet_electrum_wool",
+    "tieredgear:electrum|tieredgear:chain": "tieredgear:item/helmet_electrum_chain",
+    "tieredgear:bronze|tieredgear:leather": "tieredgear:item/helmet_bronze_leather",
+    "tieredgear:bronze|tieredgear:wool": "tieredgear:item/helmet_bronze_wool",
+    "tieredgear:bronze|tieredgear:chain": "tieredgear:item/helmet_bronze_chain",
+    "tieredgear:cinder_iron|tieredgear:leather": "tieredgear:item/helmet_cinder_iron_leather",
+    "tieredgear:cinder_iron|tieredgear:wool": "tieredgear:item/helmet_cinder_iron_wool",
+    "tieredgear:cinder_iron|tieredgear:chain": "tieredgear:item/helmet_cinder_iron_chain",
+    "tieredgear:cinder_steel|tieredgear:leather": "tieredgear:item/helmet_cinder_steel_leather",
+    "tieredgear:cinder_steel|tieredgear:wool": "tieredgear:item/helmet_cinder_steel_wool",
+    "tieredgear:cinder_steel|tieredgear:chain": "tieredgear:item/helmet_cinder_steel_chain",
+    "tieredgear:azure_electrum|tieredgear:leather": "tieredgear:item/helmet_azure_electrum_leather",
+    "tieredgear:azure_electrum|tieredgear:wool": "tieredgear:item/helmet_azure_electrum_wool",
+    "tieredgear:azure_electrum|tieredgear:chain": "tieredgear:item/helmet_azure_electrum_chain",
+    "tieredgear:eclipse_steel|tieredgear:leather": "tieredgear:item/helmet_eclipse_steel_leather",
+    "tieredgear:eclipse_steel|tieredgear:wool": "tieredgear:item/helmet_eclipse_steel_wool",
+    "tieredgear:eclipse_steel|tieredgear:chain": "tieredgear:item/helmet_eclipse_steel_chain"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "tieredgear:lining": 1
+      },
+      "model": "tieredgear:item/helmet_lining"
+    }
+  ]
+}

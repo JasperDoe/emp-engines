@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "tieredgear:blank_pattern"
+    }
+  },
+  "result": {
+    "id": "tieredgear:helmet_plating_pattern"
+  }
+}

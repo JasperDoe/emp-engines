@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/cinder_iron",
+    "#c:ingots/cinder_steel",
+    "#c:ingots/azure_electrum",
+    "#c:ingots/eclipse_steel"
+  ]
+}

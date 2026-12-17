@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "tieredgear:azure_electrum_nugget"
+    }
+  },
+  "result": {
+    "id": "tieredgear:azure_electrum_ingot"
+  }
+}

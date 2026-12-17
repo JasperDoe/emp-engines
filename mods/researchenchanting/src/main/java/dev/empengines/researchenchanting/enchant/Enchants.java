@@ -24,7 +24,7 @@ public final class Enchants {
         return ResourceKey.create(Registries.ENCHANTMENT, ResearchEnchanting.id(path));
     }
 
-    /** Unbreaking and Mending are gone: Silent Gear's levels and repair kits cover durability. */
+    /** Unbreaking and Mending are gone: Tiered Gear's levels and Tinkering Table repairs cover durability. */
     public static boolean isRemoved(Holder<Enchantment> h) {
         return h.is(Enchantments.UNBREAKING) || h.is(Enchantments.MENDING);
     }

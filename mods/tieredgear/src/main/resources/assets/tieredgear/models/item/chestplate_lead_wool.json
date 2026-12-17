@@ -1,0 +1,15 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "minecraft:item/leather_chestplate",
+    "layer1": "minecraft:item/leather_chestplate_overlay",
+    "layer2": "theleadage:item/lead_chestplate",
+    "mask2": "tieredgear:item/chestplate/plating"
+  },
+  "tints": [
+    0,
+    -1,
+    -1
+  ]
+}

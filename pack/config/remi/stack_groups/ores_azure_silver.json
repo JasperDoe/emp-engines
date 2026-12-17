@@ -1,9 +1,0 @@
-{
-  "id": "emp_engines:ores_azure_silver",
-  "name": "Azure Silver Ores",
-  "type": "remi:group",
-  "regexes": [
-    ".*:(.*_)?azure_silver_ore"
-  ],
-  "priority": 35
-}

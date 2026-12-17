@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thesilverage"
+    }
+  ],
+  "item": "thesilverage:silver_pickaxe",
+  "gear": "pickaxe",
+  "head": "tieredgear:silver",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

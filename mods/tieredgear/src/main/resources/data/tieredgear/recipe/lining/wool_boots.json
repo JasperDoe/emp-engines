@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "id": "tieredgear:boots",
+    "components": {
+      "tieredgear:parts": {
+        "head": "tieredgear:wool",
+        "handle": "tieredgear:wool",
+        "binding": "tieredgear:wool"
+      }
+    }
+  }
+}

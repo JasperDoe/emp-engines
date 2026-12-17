@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tieredgear"
+    }
+  ],
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "tag": "c:nuggets/eclipse_steel"
+  },
+  "result": {
+    "id": "tieredfoundry:molten_eclipse_steel",
+    "amount": 10
+  },
+  "temperature": 2000
+}

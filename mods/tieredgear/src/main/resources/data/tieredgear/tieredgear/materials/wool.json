@@ -1,0 +1,32 @@
+{
+  "item": {
+    "tag": "minecraft:wool"
+  },
+  "color": "#EDEDED",
+  "attributes": [
+    "tieredgear:muffled",
+    "tieredgear:flame_resistant"
+  ],
+  "bow": {
+    "grip": true
+  },
+  "armour": {
+    "lining": {
+      "armour": 10,
+      "durability": 5,
+      "under_durability": 1.0,
+      "under": {
+        "texture": "tieredgear:mail_cloth",
+        "colour": "#FFFFFF",
+        "palette": {
+          "source": "minecraft:textures/block/white_wool.png"
+        }
+      },
+      "worn": {
+        "texture": "minecraft:leather",
+        "colour": "#FFFFFF"
+      },
+      "dyeable": true
+    }
+  }
+}

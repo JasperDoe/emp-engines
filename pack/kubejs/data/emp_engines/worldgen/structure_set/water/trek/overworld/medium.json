@@ -20,7 +20,7 @@
     "spread_type": "linear",
     "salt": 176875754,
     "frequency_reduction_method": "default",
-    "frequency": 0.35,
+    "frequency": 0.0875,
     "exclusion_zone": {
       "chunk_count": 6,
       "other_set": "minecraft:villages"

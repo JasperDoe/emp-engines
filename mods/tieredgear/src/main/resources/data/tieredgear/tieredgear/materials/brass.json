@@ -1,0 +1,55 @@
+{
+  "item": {
+    "tag": "c:ingots/brass"
+  },
+  "color": "#E5B94F",
+  "attributes": [
+    "tieredgear:non_sparking",
+    "tieredgear:machined"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_iron_tool",
+    "durability": 350,
+    "mining_speed": 7,
+    "damage": 2
+  },
+  "handle": {
+    "durability": 1.4
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 600,
+      "draw_power": 1.2,
+      "draw_time": 1.1
+    },
+    "string": {
+      "draw_speed": -0.1,
+      "accuracy": 0.1,
+      "arrow_speed": 0.1
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 2.6
+  },
+  "armour": {
+    "plates": {
+      "armour": 18,
+      "durability": 20,
+      "toughness": 2,
+      "worn": {
+        "texture": "minecraft:iron",
+        "tint": false,
+        "palette": {
+          "source": "create:textures/item/brass_ingot.png",
+          "trim": 2
+        }
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

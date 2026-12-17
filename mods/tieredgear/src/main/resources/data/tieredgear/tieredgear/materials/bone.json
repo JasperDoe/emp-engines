@@ -1,0 +1,23 @@
+{
+  "item": {
+    "item": "minecraft:bone"
+  },
+  "color": "#E8E2C9",
+  "attributes": [
+    "tieredgear:splintering"
+  ],
+  "handle": {
+    "durability": 0.8,
+    "attack_speed": 0.05
+  },
+  "basic": [
+    "handle"
+  ],
+  "arrow": {
+    "shaft": {
+      "arrow_speed": -0.05,
+      "accuracy": 0.1,
+      "recovery": -0.15
+    }
+  }
+}

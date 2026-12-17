@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:diamond_pickaxe",
+  "gear": "pickaxe",
+  "head": "tieredgear:diamond",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

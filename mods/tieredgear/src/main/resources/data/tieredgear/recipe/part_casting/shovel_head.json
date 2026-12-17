@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tieredfoundry"
+    }
+  ],
+  "type": "tieredfoundry:part_casting",
+  "part": "tieredgear:shovel_head_pattern",
+  "part_type": "tieredgear:shovel_head",
+  "gear_type": "tieredgear:shovel",
+  "material_count": 1
+}

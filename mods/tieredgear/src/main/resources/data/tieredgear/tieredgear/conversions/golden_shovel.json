@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:golden_shovel",
+  "gear": "shovel",
+  "head": "tieredgear:gold",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

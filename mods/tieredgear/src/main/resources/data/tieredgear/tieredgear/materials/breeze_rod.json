@@ -1,0 +1,22 @@
+{
+  "item": {
+    "item": "minecraft:breeze_rod"
+  },
+  "color": "#9BB7E6",
+  "attributes": [
+    "tieredgear:deflecting"
+  ],
+  "handle": {
+    "durability": 0.8,
+    "attack_speed": 0.15
+  },
+  "basic": [
+    "handle"
+  ],
+  "arrow": {
+    "shaft": {
+      "arrow_speed": 0.2,
+      "accuracy": -0.1
+    }
+  }
+}

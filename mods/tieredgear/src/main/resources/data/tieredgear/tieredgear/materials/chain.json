@@ -1,0 +1,29 @@
+{
+  "item": {
+    "item": "minecraft:chain"
+  },
+  "color": "#5C6470",
+  "attributes": [
+    "tieredgear:cut_proof",
+    "tieredgear:jingling"
+  ],
+  "armour": {
+    "lining": {
+      "armour": 12,
+      "durability": 15,
+      "under_durability": 1.25,
+      "knockback": 0.05,
+      "under": {
+        "texture": "tieredgear:mail_metal",
+        "tint": false,
+        "palette": {
+          "source": "minecraft:textures/models/armor/chainmail_layer_1.png"
+        }
+      },
+      "worn": {
+        "texture": "minecraft:chainmail",
+        "tint": false
+      }
+    }
+  }
+}

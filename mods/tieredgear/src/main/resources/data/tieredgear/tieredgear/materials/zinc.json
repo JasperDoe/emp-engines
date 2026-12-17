@@ -1,0 +1,53 @@
+{
+  "item": {
+    "tag": "c:ingots/zinc"
+  },
+  "color": "#A8C3B5",
+  "attributes": [
+    "tieredgear:sacrificial",
+    "tieredgear:galvanising"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_stone_tool",
+    "durability": 160,
+    "mining_speed": 5.5,
+    "damage": 1
+  },
+  "handle": {
+    "durability": 1.2
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 400,
+      "draw_power": 1.05,
+      "draw_time": 1.05
+    },
+    "string": {
+      "draw_speed": -0.05,
+      "arrow_speed": 0.05
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 2.2
+  },
+  "armour": {
+    "plates": {
+      "armour": 13,
+      "durability": 10,
+      "worn": {
+        "texture": "minecraft:iron",
+        "tint": false,
+        "palette": {
+          "source": "create:textures/item/zinc_ingot.png",
+          "trim": 2
+        }
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:chainmail_chestplate",
+  "gear": "chestplate",
+  "head": "tieredgear:chain",
+  "handle": "tieredgear:chain",
+  "binding": "tieredgear:chain"
+}

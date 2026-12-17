@@ -1,0 +1,51 @@
+{
+  "item": {
+    "tag": "c:ingots/iron"
+  },
+  "color": "#D8D8D8",
+  "attributes": [
+    "tieredgear:magnetic"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_iron_tool",
+    "durability": 250,
+    "mining_speed": 6,
+    "damage": 2
+  },
+  "handle": {
+    "durability": 1.5,
+    "attack_speed": -0.1
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 500,
+      "draw_power": 1.15,
+      "draw_time": 1.2
+    },
+    "string": {
+      "draw_speed": -0.15,
+      "accuracy": 0.05,
+      "arrow_speed": 0.15
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 2.5
+  },
+  "armour": {
+    "plates": {
+      "armour": 17,
+      "durability": 15,
+      "toughness": 1,
+      "worn": {
+        "texture": "minecraft:iron",
+        "tint": false
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

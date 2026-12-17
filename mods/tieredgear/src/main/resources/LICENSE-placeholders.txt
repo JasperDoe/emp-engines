@@ -1,0 +1,76 @@
+Placeholder art in Tiered Gear, to be replaced before release:
+
+textures/item/pickaxe/*, axe/*, sword/*; textures/item/part/pickaxe_head, axe_head, sword_blade, handle, binding:
+  Tinkers' Construct by SlimeKnights - MIT License - https://github.com/SlimeKnights/TinkersConstruct
+  (item/tool/pickaxe, hand_axe, sword and parts layers; copied unchanged by tools/tieredgear/tinkers_art.py)
+textures/item/hammer/*, textures/item/excavator/*
+  (item/tool/sledge_hammer, item/tool/excavator layers, combined)
+
+textures/item/shovel/*, hoe/*, saw/*;
+textures/item/part/shovel_head, hoe_head, hammer_head, excavator_head, saw_blade:
+  Silent Gear by SilentChaos512 - MIT License - https://github.com/SilentChaos512/Silent-Gear
+  (item/<tool>/main_generic_hc, rod_generic_lc, binding_generic; part icons copied unchanged by
+  tools/tieredgear/silentgear_art.py; shovel, hoe and saw layers remapped onto the shared grey ramp)
+
+textures/item/pattern/{binding, handle, grip, bowstring, fletching, rivets}.png:
+  Silent Gear by SilentChaos512 - MIT License - https://github.com/SilentChaos512/Silent-Gear
+  (blueprint_*.png overlays)
+textures/item/pattern/ head, blade, limbs, plating and arrow head overlays: white outlines of those parts' own icons
+  (credited under their part icons), drawn by tools/tieredgear/pattern_art.py
+textures/item/pattern/arrow_shaft.png: the pack's own, drawn from Silent Gear's blueprint_rod.png (MIT, as above)
+  (source: tools/tieredgear/art/arrow_shaft_pattern.png)
+
+textures/item/pattern/board.png (the pattern sheet under every pattern, and the Blank Pattern):
+  "Silent Updated" v1.0 by @harunobits - CC BY-NC-SA 4.0 - https://modrinth.com/resourcepack/silent-updated
+  (assets/silentgear/textures/item/template.png, the wooden template, copied unchanged by tools/tieredgear/pattern_art.py)
+  This one file is under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/), not MIT: credit the
+  author, no commercial use, and changes to it are shared under the same licence.
+
+textures/item/helmet/*, chestplate/*, leggings/*, boots/*;
+textures/item/part/helmet_plating, chestplate_plating, leggings_plating, boots_plating:
+  Tinkers' Construct by SlimeKnights - MIT License - https://github.com/SlimeKnights/TinkersConstruct
+  (item/tool/armor/plate/<piece>/plating.png and maille.png; copied unchanged by tools/tieredgear/armour_art.py)
+textures/models/armor/mail_cloth_layer_*, mail_metal_layer_*, mail_cloth_model, mail_metal_model:
+  Tinkers' Construct by SlimeKnights - MIT License - https://github.com/SlimeKnights/TinkersConstruct
+  (tinker_armor/plate/maille_*_cloth, maille_*_metal; trimmed where vanilla plates cover them, and for the mail model
+  continued and reshaped in the project's own Blockbench model, tools/tieredgear/art/iron_plate.bbmodel, by
+  tools/tieredgear/armour_art.py; textures/models/armor/rivets_layer_* are drawn by that script at the corners of
+  Tinkers' plating panels. Worn plates, leather and chainmail (and The Lead Age's and The Silver Age's own armour), and
+  the palettes (vanilla chainmail, white wool, copper ingot; Create's brass and zinc ingots, Create Crafts &
+  Additions' electrum ingot, Create: Mechanisms' bronze) are read from the game as it runs; none are copied here.)
+
+textures/item/<piece>/lining_alone; textures/item/part/rivets; textures/models/armor/lining_alone_layer_*:
+  Silent Gear by SilentChaos512 - MIT License - https://github.com/SilentChaos512/Silent-Gear
+  (item/<piece>/main_generic_lc.png; item/part/setting.png; models/armor/main_generic_lc_layer_*; copied unchanged by
+  tools/tieredgear/armour_art.py)
+
+textures/item/knife/*; textures/item/part/knife_blade; textures/item/pattern/* (bow, crossbow, arrow and knife parts):
+  Silent Gear by SilentChaos512 - MIT License - https://github.com/SilentChaos512/Silent-Gear
+  (item/knife/*, item/part/*, item/blueprint/*; copied by tools/tieredgear/ranged_art.py)
+
+textures/item/bow/*, crossbow/*, arrow/*; textures/item/part/{bow_limbs,crossbow_limbs,bowstring,grip,arrow_head,
+arrow_shaft,fletching}:
+  Tinkers' Construct by SlimeKnights - MIT License - https://github.com/SlimeKnights/TinkersConstruct
+  (tool/longbow/*, tool/crossbow/*, ammo/arrow/*, tool/parts/*; spliced with Silent Gear's crossbow grip by
+  tools/tieredgear/ranged_art.py)
+
+Armour icons: vanilla, The Lead Age's and The Silver Age's own armour icons, and vanilla's iron icons recoloured from
+ingot palettes (copper, zinc, brass, electrum, bronze), are read from the game as it runs; none are copied here.
+
+Metals and ores: textures/block/{cinder_iron_ore, blackstone_cinder_iron_ore, raw_cinder_iron_block, cinder_iron_block,
+cinder_steel_block, azure_electrum_block, eclipse_steel_block, azure_ore, azure_block} and textures/item/{raw_cinder_iron,
+cinder_iron_*, cinder_steel_*, azure_electrum_*, eclipse_steel_*, azure}:
+  Silent Gear by SilentChaos512 - MIT License - https://github.com/SilentChaos512/Silent-Gear
+  (crimson iron, crimson steel, azure electrum, tyrian steel, azure silver ore and bort textures; copied by
+  tools/tieredgear/metal_art.py, bort recoloured blue)
+
+textures/block/tinkering_table_*, models/block/tinkering_table.json:
+  Tinkers' Construct by SlimeKnights - MIT License - https://github.com/SlimeKnights/TinkersConstruct
+  (block/table/stencil_table_top.png, side.png, bottom.png; block/table/table.json)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice
+and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

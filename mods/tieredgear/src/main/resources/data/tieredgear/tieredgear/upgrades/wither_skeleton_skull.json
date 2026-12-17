@@ -1,0 +1,7 @@
+{
+  "item": {
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "attribute": "tieredgear:withering",
+  "damage": 0.05
+}

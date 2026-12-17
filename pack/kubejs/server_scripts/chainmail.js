@@ -1,5 +1,5 @@
-// Chainmail: the one vanilla armour that stays, as the hand-crafted metal armour before casting (every Silent Gear
-// metal armour is cast). Chains come out in bigger batches, and the four pieces craft from chains in vanilla shapes.
+// Chainmail: the one vanilla armour that stays, as the hand-crafted metal armour before casting (every Tiered Gear
+// metal plating is cast). Chains come out in bigger batches, and the four pieces craft from chains in vanilla shapes.
 // Inputs are tags, so any mod's chains, iron ingots and iron nuggets work.
 
 const CHAINS_PER_CRAFT = 3   // vanilla makes 1

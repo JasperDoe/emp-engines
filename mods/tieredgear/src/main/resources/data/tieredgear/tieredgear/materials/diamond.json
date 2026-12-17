@@ -1,0 +1,42 @@
+{
+  "item": {
+    "tag": "c:gems/diamond"
+  },
+  "color": "#5DECF5",
+  "attributes": [
+    "tieredgear:perfect",
+    "tieredgear:keen"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_diamond_tool",
+    "durability": 1561,
+    "mining_speed": 8,
+    "damage": 3
+  },
+  "handle": {
+    "durability": 1.6,
+    "attack_speed": -0.05
+  },
+  "bow": {
+    "limbs": {
+      "durability": 1200,
+      "draw_power": 1.25,
+      "draw_time": 1.2
+    }
+  },
+  "arrow": {
+    "head": 3.0
+  },
+  "armour": {
+    "plates": {
+      "armour": 20,
+      "durability": 33,
+      "toughness": 8,
+      "worn": {
+        "texture": "minecraft:diamond",
+        "tint": false
+      }
+    }
+  }
+}

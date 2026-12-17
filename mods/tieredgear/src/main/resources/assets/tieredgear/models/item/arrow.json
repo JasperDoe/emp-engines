@@ -1,0 +1,14 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "tieredgear:item/arrow/shaft",
+    "layer1": "tieredgear:item/arrow/fletching",
+    "layer2": "tieredgear:item/arrow/head"
+  },
+  "tints": [
+    0,
+    2,
+    1
+  ]
+}

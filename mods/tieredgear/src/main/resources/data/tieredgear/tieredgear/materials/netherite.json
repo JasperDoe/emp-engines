@@ -1,0 +1,52 @@
+{
+  "item": {
+    "tag": "c:ingots/netherite"
+  },
+  "color": "#5A5359",
+  "attributes": [
+    "tieredgear:fireproof",
+    "tieredgear:molten"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_netherite_tool",
+    "durability": 2031,
+    "mining_speed": 9,
+    "damage": 4
+  },
+  "handle": {
+    "durability": 1.8,
+    "attack_speed": -0.05
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 1600,
+      "draw_power": 1.35,
+      "draw_time": 1.25
+    },
+    "string": {
+      "draw_speed": -0.2,
+      "arrow_speed": 0.2
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 3.5
+  },
+  "armour": {
+    "plates": {
+      "armour": 20,
+      "durability": 37,
+      "toughness": 12,
+      "knockback": 0.4,
+      "worn": {
+        "texture": "minecraft:netherite",
+        "tint": false
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

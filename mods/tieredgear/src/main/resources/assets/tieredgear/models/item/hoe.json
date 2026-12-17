@@ -1,0 +1,9 @@
+{
+  "parent": "neoforge:item/default-tool",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "tieredgear:item/hoe/handle",
+    "layer1": "tieredgear:item/hoe/head",
+    "layer2": "tieredgear:item/hoe/binding"
+  }
+}

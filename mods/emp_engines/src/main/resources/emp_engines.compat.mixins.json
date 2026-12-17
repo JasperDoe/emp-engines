@@ -5,11 +5,12 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CloudWorksDebugDumpMixin",
-    "SgShapedGearMixedMaterialsMixin",
     "MapAtlasBulkMapsMixin",
     "RagdollCorpseTimeMixin",
     "PointBlankCraftLockMixin",
-    "ResearchLootOnlyMixin"
+    "ResearchLootOnlyMixin",
+    "RagdollSettleMixin",
+    "RagdollPuffSoundMixin"
   ],
   "injectors": {
     "defaultRequire": 0

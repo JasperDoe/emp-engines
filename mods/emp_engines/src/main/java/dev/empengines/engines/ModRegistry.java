@@ -140,10 +140,6 @@ public final class ModRegistry {
 
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AntennaLootModifier>> ANTENNA_LOOT =
             LOOT_MODIFIERS.register("antennas", () -> AntennaLootModifier.CODEC);
-    /** Tools, weapons and armour from loot become their Silent Gear counterparts (data: loot_modifiers/silent_gear_swap.json). */
-    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<dev.empengines.engines.loot.SilentGearSwapModifier>> SILENT_GEAR_SWAP =
-            LOOT_MODIFIERS.register("silent_gear_swap", () -> dev.empengines.engines.loot.SilentGearSwapModifier.CODEC);
-
     public static final DeferredRegister<net.minecraft.world.level.storage.loot.predicates.LootItemConditionType> LOOT_CONDITIONS =
             DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, EmpyreanEngines.MODID);
     /** "emp_engines:chest_loot": the loot is filling a container (any mod's chest), see ChestLootCondition. */

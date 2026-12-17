@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "tieredgear:block/blackstone_cinder_iron_ore"
+  }
+}

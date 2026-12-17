@@ -1,9 +1,9 @@
 package dev.empengines.tieredfoundry.block.entity;
 
 import dev.empengines.tieredfoundry.Registry;
+import dev.empengines.tieredfoundry.api.PartCastingHooks;
 import dev.empengines.tieredfoundry.block.CastingBlock;
 import dev.empengines.tieredfoundry.item.CastItem;
-import dev.empengines.tieredfoundry.compat.silentgear.SgHook;
 import dev.empengines.tieredfoundry.recipe.CastingRecipe;
 import dev.empengines.tieredfoundry.recipe.PartCastingRecipe;
 import net.minecraft.core.BlockPos;
@@ -36,8 +36,8 @@ import java.util.Optional;
 
 /**
  * Casting table, molten cauldron (or the retired casting basin). Molten fluid poured in (by a tap, a Create spout or pipe) is taken only if it makes
- * something: on a table the cast decides the shape (ingots, nuggets, plates, gems, Silent Gear parts), a plain item
- * under molten gold becomes a gold cast, Silent Gear gear gets coated. When full it
+ * something: on a table the cast decides the shape (ingots, nuggets, plates, gems, gear parts), a plain item
+ * under molten gold becomes a gold cast. When full it
  * cools for {@code 20 + amount / 6} ticks into the result. Sneak-click with a filled container to set a fluid filter,
  * sneak-click with an empty hand to clear it.
  */
@@ -88,8 +88,8 @@ public class CastingBlockEntity extends BlockEntity {
 
     /**
      * What pouring this fluid in would make. On a table, in this order: a recipe that uses the item on the table
-     * itself (Obsidian Key fragment), coating Silent Gear gear, molten gold over a plain ingot/nugget/plate/gem/part
-     * (a gold cast of its shape), then recipes for the cast's shape (Silent Gear parts last). In a basin: basin recipes.
+     * itself (Obsidian Key fragment), molten gold over a plain ingot/nugget/plate/gem/part
+     * (a gold cast of its shape), then recipes for the cast's shape (other mods' part casting last). In a basin: basin recipes.
      */
     private Plan plan(FluidStack in) {
         if (level == null || in.isEmpty()) return null;
@@ -107,8 +107,6 @@ public class CastingBlockEntity extends BlockEntity {
             for (RecipeHolder<CastingRecipe> h : recipes.getAllRecipesFor(Registry.CASTING.get())) {
                 if (h.value().acceptsItem(cast, in)) return new Plan(h.value().result().copy(), h.value().fluid().amount(), true);
             }
-            SgHook.Result coated = SgHook.coat(level, cast, in);
-            if (coated != null) return new Plan(coated.stack(), coated.amount(), true);
             String shape = CastItem.patternFor(level, cast);
             if (shape != null && in.is(MOLTEN_GOLD)) return new Plan(CastItem.of(Registry.GOLD_CAST.get(), shape), CastItem.GOLD_COST, true);
             return null;
@@ -120,8 +118,8 @@ public class CastingBlockEntity extends BlockEntity {
         if (pattern.startsWith("item:")) {
             for (RecipeHolder<PartCastingRecipe> h : recipes.getAllRecipesFor(Registry.PART_CASTING.get())) {
                 if (!h.value().pattern().equals(pattern)) continue;
-                SgHook.Result part = SgHook.part(level, h.value(), in);
-                if (part != null) return new Plan(part.stack(), part.amount(), sand);
+                PartCastingHooks.Result hooked = PartCastingHooks.cast(level, h.value(), in);
+                if (hooked != null) return new Plan(hooked.stack(), hooked.amount(), sand);
             }
         }
         return null;

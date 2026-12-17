@@ -18,7 +18,7 @@ hash = "09d45cd954f0daea986fc8613474effc5c1294405a44daa40de01b4f62b01ecb"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "41a0519daae10535d2159f88be1034e3a22bb9804e2c1b7364a8eba8f877fccb"
+hash = "39c066d95535470bd62358d06cbefced057725a1095be8f18f1be7de75149cf7"
 
 [[files]]
 file = "config/apotheosis/apotheosis.cfg"
@@ -54,99 +54,95 @@ hash = "d5e73ba9bf1e08444aa953d510b87bdbfc247bc5fc5e89295588fe763d821f65"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1_5_metal_works.snbt"
-hash = "8c1aa6f020d8053cca94b7422605c00ae4f9d3af4143a11b81ecdeb8bf7862a1"
+hash = "6406eb1cc9f33b3252fcfbe956024ec7180e27425538e9b0973c39194d2b55f2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1_age_of_andesite.snbt"
-hash = "13adc5de1977a12ec20c5fc5df58318f1d296357e279a80c533acbf53bab57bb"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/1a_tools_of_the_trade.snbt"
-hash = "1f46377b27fa7531a780a08dbaffeffc276f4fc916c200edc8ddb44698ead01f"
+hash = "d7eb329e0da2faca946b2e0ccc7c244c3d1a7bf2bc4af23a449c94f9485df821"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2a.snbt"
-hash = "2e815a37f7ef7c380f6125a5f55bc8704707037b8848c7a1f17f7a29b2017212"
+hash = "6465c7d4b90e17fe8d2382005344252747a03ef50920f99933186809f617fd35"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3a_age_of_extraction.snbt"
-hash = "b8d021a0509d8985bdbebf64b13d60be63c9171bb6eeff82e8444c0ecd776b4a"
+hash = "4c5227f88dbe2c75ac1803d94f0a690dc5ad3dc0dba65dc5d3575eec93aa6939"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3b_steam_power.snbt"
-hash = "9e63c65293e34298665fa4c7cdf15e3e67da0ae82154770c2479bad1c4e64a44"
+hash = "84c74f52f7241f49efb38f22e041274990aebe78ee5f489408b1264c9fd12d7a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5_the_exotic_age.snbt"
-hash = "e2f915302ade7d70a2c8e627636055c2179f0846af3ccfc2e7190fdc8c807ebe"
+hash = "08c9a8a022459df0b93eae55baf8d36db4d241c7d85eb286da92370c3b9d9b92"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/alloys_n_metals.snbt"
-hash = "18488df01a9a7b74069b5df481e9a02fb28a649f9aadc6d6b06559f7a2ffc615"
+hash = "ac34b625176d3fefb0ee8d2136d1dd593b9d089fb490d818c6a40f4a750ef113"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/atomic_age.snbt"
-hash = "ba8724526a65b482afbe3b4d6446001e9b5d798774a8575377293aa86920e8f9"
+hash = "612a0ee20196ccb81cd7c77c5a2fc9269dc890b8fc0761b2dad7c4a4990be8db"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/brass_age.snbt"
-hash = "4d83a058fed95ca528cb341343e84046e9198c7f90f0091e5a493c333b0b10aa"
+hash = "5bef21aa54df5c8c8730deaa7e7868ce45032784283929a5c3c9e4068a08c313"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/electricity_age.snbt"
-hash = "c22e32e4746384f21895ae2c3b00821f72fb0b54503462a5a8ffdc5728808333"
+hash = "ee17770adb30ceea1aa663301063ee3309c6d70a61d8ea84bc46f3fbd99da5ef"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/genesis.snbt"
-hash = "72292b3c4c6f86e37fc44ce66b8dd339da2f8dfbe147e8fb2107f054a634ac4c"
+hash = "a8c585759f7d57d5e8bc288aff34512025a3e8fe48bae71e65808b0934c82e7e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/logistics_infrastructure.snbt"
-hash = "669da14563bea89235faebc06f2b512967dd989d64a05f28c7032764dcc1ce81"
+hash = "3e31e91776103002df160ee6ad276f2ea8c216f6f439f09483b426c09dc370d9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/new_chapter.snbt"
-hash = "b2b481dfe11ccc2a8426ee840b6402ac073aaaea2973dcdde972438b8fcda541"
+hash = "a7f34de98d778e5a7c5199479efc39a610f585586637da80d621af8a2427cefd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/new_chapter_2.snbt"
-hash = "f1a8acd0224e0330fbe2d9da66d7e8b13dc656e3fc63b4eca7788c0cc2ab3c6f"
+hash = "48510bb63a003282b55e7c8a55346cd82edea3333d53d05f606de342c44f606c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/production_lines.snbt"
-hash = "89435f424f311cb191eff5dfd16ef67bf123123389aca6e29a6abc3e538ad994"
+hash = "d485731b07d39c9937cfb2bb588573ee35f81d5dab6008a4667ef545b3cf4c5d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prolog.snbt"
-hash = "811cab0bad102bb89029e1f9e6106f59a0ee386e34cc7762f71621572d6f3256"
+hash = "566ee54658636312692dc15b65ad405ee47fd426914bb753dd6608cdc5cb0aa8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quest.snbt"
-hash = "a1b4ff4b3d08b79a6d1b1474f16ddf28d331725f391dadb378cbab2150f50cb1"
+hash = "fbef604b5dde212a05bc561b4f52910c5a3d0ad3e5793a8b88e307f1ef72e6b1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/reserach_overiview.snbt"
-hash = "d8b5ee75ece05eb8865b020816fa8170ea9effaa08e5841b6eec58941678b163"
+hash = "447280460bf5720c069884fdc80fb53131e0499f1023c9e0d8382eb0f79d81cd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_end.snbt"
-hash = "f004eedd80d85861a97a3d8e888c4dd5712558bd4b3bb8fb3242f3bbecfff73b"
+hash = "5a75b752f39d090812c9b1086ac6bed3a82eb23f928e9a8dc64519522158a379"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_etheral_skies.snbt"
-hash = "d67de007e921bef6367a206d4e76f8e642bfde76d4f646458f431236d09b8146"
+hash = "36aadcdb3badae5adef5331411c44e88b04244942309cd28170d4dc00c1d7e6a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_nether.snbt"
-hash = "a73b0c905293eccd3b8a10eb77557c852fb3dc0f100eb1bb5da7be50fa41c6dd"
+hash = "c06978da0a0aae891d2c9b8e8a19adb35626bd458d5e1955fb0bd176ed40b969"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_overworld.snbt"
-hash = "6b83a73ec60c30d067df4e48b6ce77b8e5ec9343ab9c4b9503e008e47d425dd0"
+hash = "8131e51bc6599c26518624801fc7daa735d3aeabb5a3339365b30e4795d96360"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_ruins.snbt"
-hash = "f49c9e7884853b007ed9c9e064cd173449454eb3d2d698eeddffb89bf8751740"
+hash = "6d4f372582c0aaa6cc9b457e5d516eec1bb229fc7683dba56554e2228352f920"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -154,7 +150,7 @@ hash = "4cb9e0a02ee096dc5985f9809ee77054998044d28a1d1aead24736b7758d760b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "f2a939d7e18f7b7789ae7fea9f7899e95103b01bca17d3d655fcee58fc337454"
+hash = "7b41c200b0a9a77ff5843fe3d5f669b02e991b91902e266e3697b5bf2e37ae20"
 
 [[files]]
 file = "config/iris.properties"
@@ -401,10 +397,6 @@ file = "config/remi/stack_groups/auto_patchouli_book_x.json"
 hash = "ae2260094a50953bdbdaa723da24241134016ade15449ae994587adbfcac5651"
 
 [[files]]
-file = "config/remi/stack_groups/auto_silentgear_x_fluffy_block.json"
-hash = "e5e142c983c5362ece02fc7365cdb71b9b391248fbc8ff2383ef28d7e737b8cb"
-
-[[files]]
 file = "config/remi/stack_groups/auto_simulated_x_handle.json"
 hash = "cf67b494c724699711c31b23a198e7823b6f2fc5a5763a0da0ddea3411781da7"
 
@@ -533,24 +525,12 @@ file = "config/remi/stack_groups/music_discs.json"
 hash = "98b1c8e0e941062409c61dbbf8be66c26804f068d8a8e401ad7e548682bd4748"
 
 [[files]]
-file = "config/remi/stack_groups/ores_azure_silver.json"
-hash = "23e33091cc3c7cc0afb5417d63e88db8b078ebee190accfa213896edf4d405fa"
-
-[[files]]
-file = "config/remi/stack_groups/ores_bort.json"
-hash = "d0aaf4c6ff5eec0c347148b1cfcd4a3acfe22c40beae5aac326b77243754bd28"
-
-[[files]]
 file = "config/remi/stack_groups/ores_coal.json"
 hash = "11273c657ce56e73225242247413f78d7022247f0fe0300acb543ad76220c6fc"
 
 [[files]]
 file = "config/remi/stack_groups/ores_copper.json"
 hash = "6b7aa7c2b651ea58e611f7e794c3d85bb44a2747d1fdd79deb917324836adc67"
-
-[[files]]
-file = "config/remi/stack_groups/ores_crimson_iron.json"
-hash = "8e411e494ec752b3a9e5871fa69af43a16d898e15b79f562e0a29996abe1be16"
 
 [[files]]
 file = "config/remi/stack_groups/ores_diamond.json"
@@ -661,26 +641,6 @@ file = "config/remi/stack_groups/shulker_boxes.json"
 hash = "9b97a6342a10d8f0163523d345f37a94baf46a2cf55db6935e33ffd59b1b0a1a"
 
 [[files]]
-file = "config/remi/stack_groups/silentgear_blueprints.json"
-hash = "03ed0f91a4ed7529a8e8e49953390ffaeb33ad861cb7ad607e169ac98a647c62"
-
-[[files]]
-file = "config/remi/stack_groups/silentgear_gear.json"
-hash = "4fbc432116b9c91c1c3df9417243f3e825d8a63ba4e4bf5425c86ee3afad08a8"
-
-[[files]]
-file = "config/remi/stack_groups/silentgear_parts.json"
-hash = "b74d3b75215cb43a065b2d499382615561cea2fdd367434642d0c7396084b5f3"
-
-[[files]]
-file = "config/remi/stack_groups/silentgear_repair_kits.json"
-hash = "eb72685936e540b257d6faa52a638c46bf51734eb7295018fcbf5ed26861987e"
-
-[[files]]
-file = "config/remi/stack_groups/silentgear_templates.json"
-hash = "44bde7fceb7e76b5031cdad4306eb3f93ce97429bf20a8ba788948db84b79ad5"
-
-[[files]]
 file = "config/remi/stack_groups/silver_blocks.json"
 hash = "dbab86eb37992d7a49a46c4408ffdf4421f25ceb397396ff94f239cb109e74ca"
 
@@ -773,10 +733,6 @@ file = "config/remi/stack_groups/wool.json"
 hash = "60a68e60d36de43f221818ff8e7bdc8a3211bcae4dbb28b2e12119a5d75a4e94"
 
 [[files]]
-file = "config/silentgear-common.toml"
-hash = "e594a2328fe2c58cb14b8edb2eb60f910de9593bbaf9799a5cc65a0b1370129d"
-
-[[files]]
 file = "config/sophisticatedbackpacks-server.toml"
 hash = "ab19e1dd36af6ead88421f9a1e15da4a760d3abb726a610ce75353c26ed4c354"
 
@@ -817,10 +773,6 @@ file = "kubejs/assets/emp_engines/lang/en_us.json"
 hash = "7b5657dc11425ce56b5c9afb621594caef5e23e6cb6ae4e744697e91a7106f79"
 
 [[files]]
-file = "kubejs/assets/silentgear/lang/en_us.json"
-hash = "f7983a9a0b9f19048c005572fd858c81d114205b08b9e887b7a61ea9b8a1f95a"
-
-[[files]]
 file = "kubejs/assets/sophisticatedstorage/lang/en_us.json"
 hash = "18dce8aced1e80fea50fcc159baca536eed8fffd9fc5f7ab842488d6738e7de5"
 
@@ -846,7 +798,7 @@ hash = "706681e42fae747bf11af97b6c6c599fc9ae99a1c21d1c820d3a42420efa7785"
 
 [[files]]
 file = "kubejs/data/aeronauticsdiscovery/worldgen/structure_set/balloon_loot.json"
-hash = "ef28d2b1fe3bbf6bb72da85e4ff72f0a8a98350875e1ea1db987bbe1006e72d9"
+hash = "5d8351870b9c81296158b42de83d3efa053ea61f2ac788d308dd2fb22d9d7394"
 
 [[files]]
 file = "kubejs/data/apotheosis/loot_modifiers/affix_conversion.json"
@@ -910,7 +862,7 @@ hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
 file = "kubejs/data/apotheosis/worldgen/structure_set/towers.json"
-hash = "52323d63a755ba6b4d22a63ac17186b21055ba6ac95487b719a154eb9aebace7"
+hash = "ec89016e3ac2d395368e22476f1f9d0a9682be15d36f1f44fde47955ba86ed34"
 
 [[files]]
 file = "kubejs/data/betterdungeons/worldgen/structure_set/skeleton_dungeons.json"
@@ -942,7 +894,7 @@ hash = "d7bed7b953c095d970e3e172a704c66b698c6029f6050087fa5dc287fe604c25"
 
 [[files]]
 file = "kubejs/data/c/tags/item/hidden_from_recipe_viewers.json"
-hash = "ab553c3743f6b7dbc5f4aea28b4e74cf52e845f594fedc2f0ef02613703b6058"
+hash = "101f7b6b447653dbecc98ac751eb982add3abe219725470a43ca90f58c246a56"
 
 [[files]]
 file = "kubejs/data/c/tags/item/rubber.json"
@@ -950,11 +902,11 @@ hash = "fd5b3c89c12569ab42481550928b63c642626120a1259de0cf9b4b0031e2a300"
 
 [[files]]
 file = "kubejs/data/cr_aero_structures/worldgen/structure_set/boat_set.json"
-hash = "f20c726be29fbcb64ee63b011009b1ca3d289102f19a1d32844a0be26e86215a"
+hash = "b974c543757d1145eec123921ce8866954433598c3ba55cdbe8fa081e874467e"
 
 [[files]]
 file = "kubejs/data/cr_aero_structures/worldgen/structure_set/cr_aero_structures.json"
-hash = "68b7e721f88a201465a6d7f75034e6e986aec95ac0156cce88c11a5f218fcc89"
+hash = "844793fbb1c52ca9cf4b1b190b3d849508787a227b735427da6697786fc121df"
 
 [[files]]
 file = "kubejs/data/create/recipe/crafting/kinetics/cart_assembler.json"
@@ -1034,11 +986,11 @@ hash = "55fd7a3c3975a835c71d959ea2da7c37c0a46ea5471400709eaeac34991b9687"
 
 [[files]]
 file = "kubejs/data/create_sky_village/worldgen/structure_set/highwind_village.json"
-hash = "dfe4dacd105ba924282689318793e98b060e1960b122a2a345f3937203d0addb"
+hash = "0d627ef06945fe8af3d95f528bda6d8aa26240f472f995bfa2523b5bc26a0dc8"
 
 [[files]]
 file = "kubejs/data/create_sky_village/worldgen/structure_set/skyvillage.json"
-hash = "cf661b3c2e25f3f1e243488a305432d5342e2a3bd2d29870bfd84047211bcbf3"
+hash = "6aadd586c288d3b3e372e0fd4d05b8b2e3f4dc7c413489f286742b581ec84939"
 
 [[files]]
 file = "kubejs/data/createaddition/recipe/mixing/bioethanol.json"
@@ -1118,7 +1070,7 @@ hash = "382b944d0eec2d77793d60a234a955ec2677dc7fb51c815c271b20fa84749d2f"
 
 [[files]]
 file = "kubejs/data/emp_engines/chapters/stages/lock_adcaned_tools.json"
-hash = "323bebba398a0f50b05265fea8de4811c4a00b821586d80f75c8bdb2b628aaf7"
+hash = "ebf866d59610a37bbf06b802341352ad91a7acafd0c1779059ac95acb97b00d7"
 
 [[files]]
 file = "kubejs/data/emp_engines/chapters/stages/lock_age_of_copper.json"
@@ -1285,6 +1237,10 @@ file = "kubejs/data/emp_engines/chapters/stages/obsidian_key.json"
 hash = "d0cba54214615c86c410424067522f30fc883c649833efe91bf719d16c0a45c9"
 
 [[files]]
+file = "kubejs/data/emp_engines/curios/slots/satchel.json"
+hash = "3f32f43f79d5f755f885588f8872a3067a285b4290dc76ce47184ae2381e8ff9"
+
+[[files]]
 file = "kubejs/data/emp_engines/enchantment/soulbound.json"
 hash = "b2f268c36978ee5fda8a3dda97d339532b95290326234cb579f8a8da54a8f112"
 
@@ -1314,7 +1270,7 @@ hash = "01dfa28033385248ea8ee5cceb3d9a0aa1251febd8e807323ba5317dd3c4d507"
 
 [[files]]
 file = "kubejs/data/emp_engines/expresearch/research/adcaned_tools.json"
-hash = "c5910344d3787cb3d6de90cd144b7aae1c6bf5d320a88916872d6e3807da4e6e"
+hash = "f264c71f60cab833875283b5f20e969fb637ed33cae8e291679e963b41684b3a"
 
 [[files]]
 file = "kubejs/data/emp_engines/expresearch/research/age_of_copper.json"
@@ -1573,10 +1529,6 @@ file = "kubejs/data/emp_engines/loot_modifiers/gun_blueprints_snipers.json"
 hash = "8ca3448166a8f6e3112aac2d1889b5c792601d3c3a4628475bc111ac0d633d3f"
 
 [[files]]
-file = "kubejs/data/emp_engines/loot_modifiers/silent_gear_swap.json"
-hash = "064486cc5284c8ae2537b5ff17cab18166d2631357c1362fcc7432e5b6362cc2"
-
-[[files]]
 file = "kubejs/data/emp_engines/loot_table/blueprints/chest.json"
 hash = "9800693a1981cb68cec47be361f9a8294b167cf15007ce989cb605208c105c72"
 
@@ -1655,42 +1607,6 @@ hash = "74742f2fab03c1871146950d9a046ce6000dee7e32eb2152045f3e2e33fde2ce"
 [[files]]
 file = "kubejs/data/emp_engines/recipe/low_heat_mechanism.json"
 hash = "fcb0f95c2e333a4bc7dde1017dbeba349c8b531d590384ffcf348e72a9e96c3b"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/axe.json"
-hash = "b67837afc96a73c4a03e8c511a625e5f06840fd4813dc9703aef4792545b9a9c"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/boots.json"
-hash = "2b97b7de567d4b439137407e734e9abe0dee25243579d96f983cafc5ea75bc3d"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/chestplate.json"
-hash = "114a8ffdaa342a0206a88347da06c45884528b2534441701c7243e90e1f3ce12"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/helmet.json"
-hash = "27d4308bd2ed645aec1455df9c0f495796761cb22d4dc08ff76f06502c353577"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/hoe.json"
-hash = "be4e2f5c33f96bf077f1b253ef776321cd2c1b57266d38327f1b2ead1f13bb17"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/leggings.json"
-hash = "f741e17a95e6bea7710dde6d61b1e77e32e5094960f4e14104e2d4f3d2b81d35"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/pickaxe.json"
-hash = "83f9f13b2cf23948aab62d0d609d7d01d43eba8178684444aeb9aef9addfb8e5"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/shovel.json"
-hash = "54ba19e44af5bdd55b610f7521f3ed0b87646b20db863c4a5fa68e7909144f42"
-
-[[files]]
-file = "kubejs/data/emp_engines/recipe/sg_direct/sword.json"
-hash = "db263f90886e289ad09548d58a00f230d59699697c3264fca4e8526b7af1d580"
 
 [[files]]
 file = "kubejs/data/emp_engines/recipe/slime/slime_ball_from_dough.json"
@@ -1786,11 +1702,15 @@ hash = "09005dd2071d51db132856f6cbcdc827db5203d895f2aa82f8ed3d33f5d08130"
 
 [[files]]
 file = "kubejs/data/emp_engines/tags/item/removed_items.json"
-hash = "1e58d09cfacbe6809b796b8298eb537428b09bdd7254aa7ba729eef686d4ab18"
+hash = "72c86a2b08a811d0913c239072c7804416db7527627cab8c2b28ca54a311b9a1"
+
+[[files]]
+file = "kubejs/data/emp_engines/tags/item/retired_armour.json"
+hash = "b2556be92e11fc178710e7080163265512af3b8c6a13a822f81b45e990cac887"
 
 [[files]]
 file = "kubejs/data/emp_engines/tags/item/retired_tools.json"
-hash = "f238c3478b1732f6bae6a8a400875fc4a66aa0c6bcf4f6ba4175200c0c2eb94d"
+hash = "4100b5ac6c0eb5504636cc84358624382b76b7cc23e81fc341fff2035bd0987f"
 
 [[files]]
 file = "kubejs/data/emp_engines/tags/item/soulbound_items.json"
@@ -1805,20 +1725,24 @@ file = "kubejs/data/emp_engines/tags/worldgen/structure/wrecks.json"
 hash = "bb2a63e5fce4b162e6326b9d78033fb42ba0826b4002d53baca92733b37164ba"
 
 [[files]]
+file = "kubejs/data/emp_engines/worldgen/structure_set/elsewhere/trek/overworld/rare.json"
+hash = "f6df1882c4a8a6afccd879f87ef50052732549c09cdb3133514ccf309d09ffd4"
+
+[[files]]
 file = "kubejs/data/emp_engines/worldgen/structure_set/water/trek/overworld/medium.json"
-hash = "845e99edddc81c9fe3a68ed7f3b3e72171bc943c22e58628b2cfccaf64c11d7d"
+hash = "dcd015426531fc3b937cabd20857e0f40fcad3b58ab1a0f3b9ae19ea6845c9ef"
 
 [[files]]
 file = "kubejs/data/emp_engines/worldgen/structure_set/water/trek/overworld/rare.json"
-hash = "b1602eaaa199b9b9bf0e03f7375a0aeab2fd70b51ef836c245ae77d8e52ffc46"
+hash = "4c26c1e3874965f43d7a8871a54278f1444f027949c8b18864519e362c92ba4b"
 
 [[files]]
 file = "kubejs/data/emp_engines/worldgen/structure_set/water/trek/overworld/very_rare.json"
-hash = "baff56f030a7c58a12779a3d4fb38f046041b2c91ede0070bf550786f8a43690"
+hash = "b22af11474b127770dfae8551118d5174fbd9bac0885572dbe78c10efee96071"
 
 [[files]]
-file = "kubejs/data/expresearch/tags/item/research_blueprints.json"
-hash = "4341b69c39361b6571d142b07c6794de5a5b714581adaf549088427756626152"
+file = "kubejs/data/keepsomemoddedinventory/tags/item/never_drop.json"
+hash = "149a6809edd9d006e738c9d4ddcd022d60517cc2ac2bcb4008c0e40c17fefca3"
 
 [[files]]
 file = "kubejs/data/let_it_walk/recipe/crafting/jet_mount.json"
@@ -2005,22 +1929,6 @@ file = "kubejs/data/minecraft/recipe/iron_sword.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
-file = "kubejs/data/minecraft/recipe/leather_boots.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/leather_chestplate.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/leather_helmet.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/leather_leggings.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
 file = "kubejs/data/minecraft/recipe/netherite_axe_smithing.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
@@ -2058,46 +1966,6 @@ hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
 file = "kubejs/data/minecraft/recipe/netherite_sword_smithing.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/stone_axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/stone_hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/stone_pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/stone_shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/stone_sword.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/wooden_axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/wooden_hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/wooden_pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/wooden_shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/minecraft/recipe/wooden_sword.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
@@ -2154,7 +2022,7 @@ hash = "582169ee5c53ec1074526eb56e1dd37e9b2fab2997b189b685287f8fc361ca1c"
 
 [[files]]
 file = "kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json"
-hash = "ac3ec8b7662dc01618e96a061759b131ba158118c94999710f1f4c161eed3964"
+hash = "ef19a4289b3f8ae921c0ee1616d76344ba261461ae7acaa3d847b20eaa76db9b"
 
 [[files]]
 file = "kubejs/data/offroad/recipe/borehead_bearing.json"
@@ -2217,846 +2085,6 @@ file = "kubejs/data/pointblank/recipe/ammo9mm.json"
 hash = "f049665d7cc74e576ca66b0dcc55001010c297e1b8223a2b843a7fb8bc2d0209"
 
 [[files]]
-file = "kubejs/data/silentgear/recipe/alloy_forge.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/alloying/gem/custom_gem.dimerald.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/alloying/metal/azure_electrum_ingot.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/alloying/metal/blaze_gold_ingot.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/alloying/metal/crimson_steel_ingot.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/alloying/metal/custom_ingot.high_carbon_steel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/alloying/metal/tyrian_steel_ingot.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/azure_electrum_ingot.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/blaze_gold_ingot.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/coating_blueprint.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/coating_smithing_template.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/coating_smithing_template_duplication.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/coating_template.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/crimson_steel_ingot.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/arrow_head.json"
-hash = "88bee571aca0b8ca1bb07e7cc1709cc7e10f0b5f5a452249c53bc43c315971f2"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/arrow_quick.json"
-hash = "508de4cf13d2e516c7baf8e021acf66aa8210e0d2aae236f3bf3dde06accf90b"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/axe_head.json"
-hash = "3a4bc92f00dfa20242ec457baa7eec0270bf77742fdff5e73c796e189344bca4"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/axe_quick.json"
-hash = "545b601164580809814bcf66202bc1634e8cc91d7e595db939cab7c0d46d780d"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/boot_plates.json"
-hash = "48004eb79c51f4e7c351d6e4bdea58a9146be72a0655caa7a1659b4e41bd7ead"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/bow_main.json"
-hash = "76d683263ea1d1052d7598d3dc83a691ab234ae991186575e863b3f3fbe37832"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/bow_quick.json"
-hash = "844069e6d1964d210b99ffd6b4d794b39cc1bf2c7831d5e9208077f9643e665b"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/bracelet_main_only.json"
-hash = "f50bae5c01b5b29ee0645a4542af3e6851d913ecd8b7cc189dc33b6845564d15"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/bracelet_quick.json"
-hash = "43545e18235f911097cd9ffc0f7c2c5ba37ca05b27c67e1e2189cf64a31d0421"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/chestplate_plates.json"
-hash = "5c5df42ad4be7494873edf6c521c88c855e9b55c23055f80fd7a19cfa296e736"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_boots.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_chestplate.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_helmet.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_leggings.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/diamond_sword.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_boots.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_chestplate.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_helmet.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_leggings.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/golden_sword.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_boots.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_chestplate.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_helmet.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_leggings.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/iron_sword.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/leather_boots.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/leather_chestplate.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/leather_helmet.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/leather_leggings.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_boots.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_chestplate.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_helmet.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_leggings.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/netherite_sword.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/stone_axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/stone_hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/stone_pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/stone_shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/stone_sword.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/wooden_axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/wooden_hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/wooden_pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/wooden_shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/convert/wooden_sword.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/crossbow_main.json"
-hash = "116277e0ad4b4b8a82ec02f3ffe0dd5542ade5096fa278cf13de2f667bdb4a76"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/crossbow_quick.json"
-hash = "4c15b8171944d438dbd4cfed92ac3c0459297ab5980cccf509c7def1b77137b4"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/dagger_head.json"
-hash = "cb0fadd2d325fb4ebc5d9451aebc9c3be5e79fee6e191fa6f1f058579c08a605"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/dagger_quick.json"
-hash = "7ed781c359d3657142402717f49850fa8b998e40a93455ea98377efffd028b9e"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/elytra_wings.json"
-hash = "9242fab66f4538f0714268da4c9a8a45a3bcd7b46449bba9f99ade2942d65318"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/excavator_head.json"
-hash = "f9614d8203104d57012af980ca522a6909d38390dee61793a546759fe5e4de0a"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/excavator_quick.json"
-hash = "6f7d4943026862deea030b42caa875dbf3398358a7c4100364104a766b1b358c"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/fishing_rod_main.json"
-hash = "517c1e1839527a27479c9557c0206a3aa2245d89444b14cd575d128dca06c6a8"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/fishing_rod_quick.json"
-hash = "47bd414fe79b697b8befa711c3859517c4b9ca61760383a993985135bf9ac004"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/hammer_head.json"
-hash = "7ceadf5d2767e79261746f5d33d7969c2a57370fbeee4af85a9ee0703f661820"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/hammer_quick.json"
-hash = "de7e0bc494c7cedfc9aa2003a30e8b7f7db2f4a284fdeaf7f3c2786fc4fc1eb8"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/helmet_plates.json"
-hash = "e57cd45c3dfa3d96d50f07ec6e40f3dba396a1aac6973bf3ca02e22a58492fd9"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/hoe_head.json"
-hash = "b524d40a20db8a418890d328c44071429fb65a04df61d24052240b19e4e5d848"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/hoe_quick.json"
-hash = "e7a805a90eed22a816074e2e6cd989227a605bb30dbcc7ff6165ea49485c0e1d"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/katana_head.json"
-hash = "78fe528ad6bfa1ebdf24558314ac040ea2261353a93e11fd4fccaaf76194c2fb"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/katana_quick.json"
-hash = "635fa984cca8bac4f154f1b526317043566974541f83fd89ec0710422461e648"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/knife_head.json"
-hash = "9c5452218602c6253db5eb5b52b4ea46b6b2fbe0ec2d1b12a80b4d8797940c85"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/knife_quick.json"
-hash = "89d5f9f625a7f8c6f33c6f3a207a02f012a64d130b0176ecfa475769c54e0c16"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/legging_plates.json"
-hash = "9f7a442bca90206659cf376c719401664bde57dca2bffc086e4f5386f132d0ae"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/mace_core.json"
-hash = "316623a9d9a29ea6f0319ae3a832650937f2a94975fbc97ba56a9c78fc6e774d"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/mace_quick.json"
-hash = "897f93ef2fd5596118bd013397c64505385ad857b201cd67c0b9c474b25c81b1"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/machete_head.json"
-hash = "3cc976ca65582eab203b4c0f59f13ee2d564364998cd416a07a3c02e4d23997f"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/machete_quick.json"
-hash = "4a0879b8bd044d172c62d310ec3642f5f0e0d3ce191ca8a6cf708d19ea421f4e"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/mattock_head.json"
-hash = "c18ccad22584c3f9f17bf7062ae4e027b293910ba24663b201035b0819be6800"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/mattock_quick.json"
-hash = "33730f376387131e0d04c6f5c52317051e39af81088b99d0a3cccbed7d72f64a"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/necklace_main_only.json"
-hash = "d2191bffbf243a0397cdcecbd65dd8bc04bc8a0f240d1bf5aec9a8a1a078469f"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/necklace_quick.json"
-hash = "3c4b24b098744c8011b441258e4a5d3c338fc22fb411a0beb6f2da441d841f23"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/paxel_head.json"
-hash = "a0e9817025ded21c0c8df8382a37b46ab98d1d1e24978f38fd30a66f9377ffa7"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/paxel_quick.json"
-hash = "2b6f42859cce0aca3ed480527555824cffff6fa0598f99d5f06685c39a5f35cd"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/pickaxe_head.json"
-hash = "e8abd1e84cd1bc1a45d4661af0faaf1fd171e771de1098b8cc610942449626fe"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/pickaxe_quick.json"
-hash = "8ce017f12c79f017f60fe56053f57b6cea25cb4390bb723dfa6dc85f6eca4d16"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/prospector_hammer_head.json"
-hash = "8542bccc2eb627a964144e726d8a2553165e53abfea7b35f3412ab2109fd016a"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/prospector_hammer_quick.json"
-hash = "ba7e225e9a1d668d04716059587be8ce8ebe7a36cc7042ca5768af70cf90522d"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/ring_main_only.json"
-hash = "db0f8213d6a42b97736efd0312c8dc3d8c282b9038ca9468cfd333a7234f682b"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/ring_quick.json"
-hash = "cc6cf37d86f53d303149b0ef4e2184057cb3a2bde63163c8afc24a9e8c6b62f9"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/rough/axe.json"
-hash = "b49d7dfcf394ea3bc4ee83f3b737e97aa9c25bf5170d7490611b709d87cd9308"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/rough/dagger.json"
-hash = "4febf7e9de26c8dcd55cfec4b90f35193dd4a6659fee13918e2b0be9d1890e74"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/rough/knife.json"
-hash = "5b4f50ac3016b861abfeefc0ec7604a84e1321a5c6b0e1a2facdb6daa65876c4"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/rough/pickaxe.json"
-hash = "0220da961e2a6ca18d34c119180b45bdf6e3edd5ee0a302c1e908ba6503e6585"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/rough/shovel.json"
-hash = "df60bb3f220661c441ad9224dbd236dbf5d855391abe9dd5aa8cd205ab1a6620"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/rough/sword.json"
-hash = "03d74a804984b83dea43ebdb300282df36bfc97bec4a90588d864fb78e2208ce"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/saw_head.json"
-hash = "7e7dfd04d638956aa5d5a2c2d6adc9cbfee2fd50ceef410cbec91ef3c5e6e8d6"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/saw_quick.json"
-hash = "cbcf08fe944441024cf84a22eb79fd2f4b46054f1ca221da43f3e4eda5aaaa3d"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/shears_head.json"
-hash = "a259e9e90209a4aa70f93704482c3b69b3b9274cb66ad15a25323f48784ce75b"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/shears_quick.json"
-hash = "1312e2b36010a331ec6000881395de66e89a364f55fd8e9df5362700e19c6d49"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/shield_plate.json"
-hash = "878757227f33d2859044b162084f6d1f58673bd1e0e57d6915ed00d88b9a53e4"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/shield_quick.json"
-hash = "6fe231c6cb42a835ff12bc449572f96376cf282ed806443469a0ada09f59b438"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/shovel_head.json"
-hash = "d37160ef5824046d066d0cf1c9427f62abc96ff0e879c7bfd875cf3ab6e90487"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/shovel_quick.json"
-hash = "cb1ce710594fba0b1c4a0c0cdc7f2b69296ed08dbaf252c4a231779ee02057ba"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/sickle_head.json"
-hash = "2e4389d7a808c45d8e294e2a1c357caacaaa54a400800eebbce4c92b1e5750a9"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/sickle_quick.json"
-hash = "a3b1c95cb43bc8934d8d0dd00d94ed80d580e1d8009e97cb5c6ee2870ff4fcec"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/slingshot_main.json"
-hash = "bc3b7bc453b4ee07f0eae02c7082fe19e7182ed7a6607cdc4fa6f3d7cd1d16e0"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/slingshot_quick.json"
-hash = "d601fef227c290b4b4afe6eda2a255d813a0a6e02bb99c12568d6bbcb8efa6aa"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/spear_head.json"
-hash = "9153a24e1c8aef1fb9fd156e634e6f4a179e564eb493eeeec1f24802ac0e6557"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/spear_quick.json"
-hash = "242e619cfc4e37c0bdaf47d46759a43af6ab17e4287e7a074a9048c0e15de5ff"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/sword_head.json"
-hash = "b944d7c81228065de644361657b2572006aae94a53b7bb2e5b37a2c00039bd42"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/sword_quick.json"
-hash = "2e3cdeba4b99173d1cd42fc9a32dd3d417f9f91739dca78793afa0575f6ec620"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/trident_head.json"
-hash = "e4554d7661398df9b5432bd5919ac36a0a394990b1a7ae97d0e14921e1a6bc1e"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/gear/trident_quick.json"
-hash = "cb7a2f7822f7bc894f03fe332f396e58e137fcf5fa129df594f6f2e1e2e6650b"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/part/coating.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/part/rod.json"
-hash = "6db40ecd6034f12f30d37d66781d5b5e490e74ee0f28ed4b0a073d98b891021e"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/part/tip.json"
-hash = "826e052b2729df172f0702e0ef58497b36426034502ed6e1a5c3bb082c120067"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/recrystallizer.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/arrow.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/axe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/boots.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/bow.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/bracelet.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/chestplate.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/crossbow.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/dagger.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/excavator.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/fishing_rod.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/hammer.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/helmet.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/hoe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/katana.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/knife.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/leggings.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/mace.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/machete.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/mattock.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/necklace.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/paxel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/pickaxe.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/prospector_hammer.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/ring.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/saw.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/shears.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/shield.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/shovel.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/sickle.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/slingshot.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/spear.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/sword.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/recipe/smithing/coating/trident.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/aluminum.json"
-hash = "7ba2d6d421f1348847ce3b7c0c42665d5a5c05049fb034d67974ae965c07bc5e"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/aluminum_steel.json"
-hash = "cbfadc0b157fb1fa330dc4382df32bd13d8b07f93bb605ccf0667319f839b6a1"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/azure_electrum.json"
-hash = "83c850817afaa886ecde32b5c6b2f8a06527bc79f7f421d0b5c81cb445f98011"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/azure_silver.json"
-hash = "5a4e3fc0938b398450190bff441c5e3dee6b331a488e694b702fdb5ba0fa43f9"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/bismuth.json"
-hash = "da0cc7ecd1e6802ab6036b27d8909890fa2b66173b667db8cebb73576b035801"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/bismuth_brass.json"
-hash = "7eb8a79a4a5c13a12d061c0dca4f3ee16306485e7a7b672a661da96650e1fd7e"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/bismuth_steel.json"
-hash = "370675a385afd288a136422b4029145b723ccd7d6a86c610a3189eed45122de5"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/blaze_gold.json"
-hash = "e6b324a318b10783099dbe07f5177714afa007ddd2a7d752a786396f56220891"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/brass.json"
-hash = "f7eec254ba5381bf65f12118db6aa38a09cfc499094889b878b4b032a1a3fe72"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/bronze.json"
-hash = "71401db78ddf9a6a175385f49b13b65c9b8eee7c3f8e2b08b6caf4c91fa10daa"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/compressed_iron.json"
-hash = "a869f06628a2e81e7b368a9424d86dcc497f721bc2c5fd785d89e8dc3295c798"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/copper.json"
-hash = "7844bdbea225024ffe14a646a426940e862e9a463487c421b45d961aa179de8a"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/crimson_iron.json"
-hash = "565a332b8a25d3baccd11b367d9760da5fbd36c171adb6dd86cf956981875bf1"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/crimson_steel.json"
-hash = "0d1de719c0a0b816066d9fadf045d060cf4fbe3754f0b5aaaae0e8df1792b707"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/diamond.json"
-hash = "acfec80fd6bee23523c08e5cbeb92d0ea27d0f4bc455a7313e614cfb0cbfcb3b"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/dimerald.json"
-hash = "5dca649e7bbe0a81be698c8c00484ee6c8ab572b9ef92f9dcc606ace63e02cbb"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/electrum.json"
-hash = "2b6d7781a88aa88cb1bb043432086e96db52280d1516d123ae25cb9ac6dd217e"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/enderium.json"
-hash = "a465e54ae0a2c67ce2fbc550e152e299d2cd46c2dbb667cea23a142d45fba405"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/gold.json"
-hash = "ed765c9281f7dcc37a42872bfbb904e06eaeebd0afc02251fb2aae39b4f2cefd"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/high_carbon_steel.json"
-hash = "8a32234cf17d37416bdd1c0aea642770dc5d1a5a2060efdac852ae72399bb15c"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/invar.json"
-hash = "c278cc17f7fe4a278787964c53f5bb399f83bdfe63259a4bac0180fa0811093e"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/iron.json"
-hash = "4f402e7ab37ea8e251fddb214b63899c7d0472ef962303936f3cbe93bdc41f62"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/lead.json"
-hash = "8250d92150d48faa981a5aad7146409184104d74929d75010c177f97e2430e50"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/lumium.json"
-hash = "94be471c7c6e00dc78eaaca4b9b6476519a14e4c68038254ae6d2cb1af4b3e89"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/netherite.json"
-hash = "be20a2e49836b78867d73f04a81cd8c705b9208ccc221b77ec77bb380c6dfbef"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/nickel.json"
-hash = "9524e807aab64ba0630f4aef30b4bffe035d680193f7fab10bca2041137d12a2"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/osmium.json"
-hash = "ee23ff07d74a4e2f6ed270ace9851d71784f6720f9a6a6da61bf6ff8dddea8e1"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/platinum.json"
-hash = "cd042c39132305a05267af422d4cf16ae3178862dc0dc5334414ed978c657c1a"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/redstone_alloy.json"
-hash = "b0549dab80923b0a1a17ef092eed9f77070ddbbd8ba39ed7ec06a0ab0eb37572"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/refined_glowstone.json"
-hash = "d847c22f6747ac4b11e8f6a743bd04a8188da9ed44610bc207d94ccc2be617c7"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/refined_iron.json"
-hash = "bf568378b230bc127840bfb545035ed579dfbae642ba71f8fa56e2e47317e9b9"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/refined_obsidian.json"
-hash = "882a4fa5f9aad9009274d38af6b6f7439a95fd395477262a0bcdf7840c8dd233"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/signalum.json"
-hash = "72b9af95389ee91d262dd697547663715f0977a944fe4c87a4b9127dbba7f6e2"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/silver.json"
-hash = "6ea3d86f31152fbc2050983f64ed1a0b0d8add1be1340f8427ca5fe5bb0845f1"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/steel.json"
-hash = "6af1e9ab958739edf83268177a50161c12fb61acf72dec05160ff52b36fab37b"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/tin.json"
-hash = "c2eab5757f63ae40ef5f5d2cf7d96d638f98a4ea3a56f234f452cdf298e04495"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/titanium.json"
-hash = "786f0b69e1b4a86cbcbda72533b353649deb0b90143992d6c8ea11663391111b"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/tyrian_steel.json"
-hash = "d9f624498f66e81dd7d9c19a7191004f4f24926fd9f407392727605674dda5db"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/uranium.json"
-hash = "1d8c614b69aef39674b0876373cbfdadb4ffcbb6ffa3b0f336dc01662e4c15f7"
-
-[[files]]
-file = "kubejs/data/silentgear/silentgear_materials/zinc.json"
-hash = "b0eefa6f766a956f4ccb9e3b16a84db63fbfc6997688e722580a22c8d1ef56a4"
-
-[[files]]
 file = "kubejs/data/silentraids/apothic_elites/raids/ashen_knight.json"
 hash = "65a4a0cea54c838a5e3653670632c4ad02ef4b0d988104d441fb6b8f1b275824"
 
@@ -3087,294 +2115,6 @@ hash = "f3cc1bf332502e6cfb8a02c520ec35eb0c13720d4180717b3e409df3a615f609"
 [[files]]
 file = "kubejs/data/silentraids/apothic_elites/raids/volatile_creeper.json"
 hash = "20a7cbd3adf3fa326df1bd1bb06663ce91993ffe66b5afd9b11099738989e310"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_axe.json"
-hash = "23236f85dc59703f68e163a11ed5a1a3feb9d736c6dfa2b328e50eb21dbb4a9b"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_boots.json"
-hash = "ca3f30f5022c7a3822e670540fde3f9880bb0f97d2cb23f9ff13197297fbf5a4"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_chestplate.json"
-hash = "cf1ed43998d9c33b42c8205fa13574c360e1d7f4440ac2e78c6cd005074b5aef"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_helmet.json"
-hash = "ec04a947b0e439002f0179ed79a67ad62e19f4df195890c702273fd6fa741717"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_hoe.json"
-hash = "41c5e72197370d69b81cbf8af94d04f7b53f088d7fbf90f1466826c11fd7681b"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_leggings.json"
-hash = "68e9ae48e5f243e9904f6e59e4af223306c0608be5655833f4b23865e7e8300e"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_pickaxe.json"
-hash = "049ef388eab8b88aee97847fe853adaf04cfe728dc8822c8d26ef55742227565"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_shovel.json"
-hash = "cb8553439424eb4bfac2bf9c9a7bc2b776c28cba949312c3cf51f1801dee0979"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/diamond_sword.json"
-hash = "bd7a0996aa66fcf38588a51ac3b9c3bc8d7d6ff961ea2a9262f5731fdf42a5cd"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_axe.json"
-hash = "db54d6c4ae3fb849848b7397d253da192ba847739e5888eae55fbb3bb5fa363a"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_boots.json"
-hash = "ba563b7652ae1e9c22ae48753e1098be95fe6e84be638418a66234e6aed8039a"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_chestplate.json"
-hash = "681d742eb13cd20f0d2e7f4200d07d22184be87b01ba75b33e24b103e9896b53"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_helmet.json"
-hash = "1bd3e44a5df1ea18e82e9af69dcfddcc4369835115d0ffca78777810daf5a900"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_hoe.json"
-hash = "47c9fa8ee5aad1bdecf3eaf0b91b5471973e7f5745f323803eaaa8a5307e629a"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_leggings.json"
-hash = "db16fb3c70e9c27815f66a5572b2c7b7eb141277317bd11e13950754cc11a04d"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_pickaxe.json"
-hash = "e6c0e851bf5927f85401353ec76cc7e234399e76daf1df2bb7a23bd5314f4254"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_shovel.json"
-hash = "c54e3b796b2a08919dbb2a91db9f6e4c5a23f906a4a39bb42a19eb8adf201831"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/golden_sword.json"
-hash = "bfb000d6b5459c8c484271919518d505e74ccf654dcc0e725315ad471741e343"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_axe.json"
-hash = "5f0479451800d8fadd59f9d78ba757424c7b890984603b60dcf3a4868cbebbc5"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_boots.json"
-hash = "48a769dd90c226d126c7e13434dc6666d19b37a950a070f647b817e3985aa600"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_chestplate.json"
-hash = "0e78d5e3a264752e9fdfeed9bd95080364f6543b8dd9015d49635f366be1acb8"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_helmet.json"
-hash = "c711ccb8e24ddbb44f48f93ecc7012b806c32b8646f5b1fd9ea7c39c3c152fef"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_hoe.json"
-hash = "d4948bf383064d481b53bc60bbd40f3e3beb57554f7d214a073bee1c6cd984b2"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_leggings.json"
-hash = "b4733f55340c12cb25598a16ae5e061ca6b5f159bf6422185873682b8cb26362"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_pickaxe.json"
-hash = "cbf0bf0c14ec5de20b0b86c9c03f434375ec87d68b996dfe157e14b49ff3ddec"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_shovel.json"
-hash = "ce94bcf3fccf6a189cd180c8a93eaa28d2b83c0481e95c6102dfbc3daa6eece5"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/iron_sword.json"
-hash = "539f02066996d94913c5d5724aeafe18e537810d398911249c63c37ae7d78488"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_axe.json"
-hash = "254b4d0794da960597c2e0d132e791b333e349e80c6791924037f93cd2679365"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_boots.json"
-hash = "5e411fb1f296253f67bb417795070fb41380844c8d7f86dd5c30cb963d22c6ed"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_chestplate.json"
-hash = "863bb18666ee87af21836158e5b8b41e413b44a66bb558eeadefaecfb6158912"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_helmet.json"
-hash = "92abeac70df45a0f6b86696a6b7903efc40c8705ca89f3519ac1437dfeb98945"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_hoe.json"
-hash = "df8cd4d5976d01d76ff0d1d3b38993bbb1d365ff05e78081e4c82dc8770090eb"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_knife.json"
-hash = "b78af6da8ecfd5ad12e6fc2fb19a00b22bc1743367452d4c81f9424addad3758"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_leggings.json"
-hash = "5aa280a729c239920f93c591fe9b52fde5795b445c104ae58ee921d379e2ce7e"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_pickaxe.json"
-hash = "0800ed849ae7d8ddeecf7f729a3e2831fa486b7538b76e1ebb64ac8637aa656e"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_shovel.json"
-hash = "a89aa16174ec2bca4c5300845d07355b196174dc3feb5009fece7e88ee414b1d"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_spear.json"
-hash = "513fb78c8fba4e86d143a10152052bc6fdb8cb27adea0ec947531574c527dd3e"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/lead_sword.json"
-hash = "dfc90bfd156ef0aac7044050e6a079ed66f32ee16814af33e39e87481ace00ce"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/leather_boots.json"
-hash = "608995feded82a2d6c8c88ff6086db584260946ea4ee7d8ac6bd258461921b41"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/leather_chestplate.json"
-hash = "140ec58f84cfec57320937a55b4be7ce83af4cab1ba8931354f62577af3a7e9a"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/leather_helmet.json"
-hash = "96648a0d7e14ceddebb70baa5bc1327bec115f7dc7d5678606d3e45587a290ff"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/leather_leggings.json"
-hash = "dcb5949d7adff0101ada129ba1bb950b72f49fda0d4f585a82834cbe3593fcd4"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_axe.json"
-hash = "4b023381aa520047cf3118a893e44127b92ff4fb9846cd4dae3bdcd5576a393c"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_boots.json"
-hash = "17b1d99bff2c35d6aa61bcf726ff21873141ab33a64501e5c55a2cff8f4bf2b1"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_chestplate.json"
-hash = "0493b4af3851a33831066f401df051edbfe72b2b2fd6d0447a8bc1818831d145"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_helmet.json"
-hash = "b4f2f56c0ad3a4bc2032666968f63dcde048df837397fde7a7b65c8a2407b941"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_hoe.json"
-hash = "2bf8ad452e8ad3d98b00b4e77719de97804a5222c4f25423138a6950aae75ec0"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_leggings.json"
-hash = "2a58f1a67883ac7c1c9f1e1c5fd8b4bc2d5ea13a2ecf1760693c77e89e2fbd18"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_pickaxe.json"
-hash = "330e4e0f2049322e9a2c315864c0f9c5039557d914acb0ca71cc79efcdbb8209"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_shovel.json"
-hash = "70157ec13798bbcfa16d049af52973853573c499c1d9a0ef7893aa517f4e5f35"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/netherite_sword.json"
-hash = "fa979da85b4bec4cbfdb9ac655d7fd640b33653f1dfab0957d27ff69413ee8e3"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_axe.json"
-hash = "94bda3cc4a401fb1d1a023993b1f0566c64e7bd999cc2d0d8fdf2da0cabbdddb"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_boots.json"
-hash = "5c72068ab13ba41dd0e3fae6447dfbca8e8b048ca058dd626aadf1b4cc54b207"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_chestplate.json"
-hash = "3f45d613af18092c877c2a3de1467219eea49144899cc2e9fb8fba183bcc9fe6"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_helmet.json"
-hash = "f989b15f2a405fd70c3a0b65940326615ed34eb5d50755aed0210c57d14541ba"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_hoe.json"
-hash = "ee44b29848c72efff1a574f20f4a0ac88e12e505d39a75cab2f33d69e4cff5db"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_knife.json"
-hash = "5b2ecd8f8ffcc6d0b0bfbcd913b249593787ea1ea135751c8eb6e5367455c3da"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_leggings.json"
-hash = "c9ffa64d7b9b60ba3c0fa4d7b1e6c54656cd7b099b77f0b97354e7ceebd2dea4"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_pickaxe.json"
-hash = "f5b005736d77df48b6b09226115f06fe7f62c28ca1090e1da52a9f797629a3e7"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_shovel.json"
-hash = "ef7d1a1145c47eaf947011e7a826d15fe2ebff554b92cf16270198aa63090e97"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_spear.json"
-hash = "43ef38ebf32f86aae4fbbfdb45be1dd7b26d171b33ece71ee3523ae42e6e7546"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/silver_sword.json"
-hash = "a100413fce71eba00fb856be76363d711632728566e0721c306ad169dba2028d"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/stone_axe.json"
-hash = "b275af345331090e9c0df00405fa7e36941e0cbfb2a11070414ccb3eaedfcd3d"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/stone_hoe.json"
-hash = "75508f109544e710cf7c47a57d0ba058fc0d9b4791e82ad5632c12db80666dc0"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/stone_pickaxe.json"
-hash = "ed848411ae22430966be12002631f2567f5c6a51770bccad9b33d29539d421ef"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/stone_shovel.json"
-hash = "e43932a3e3d1f83c1f2e43064dea9ab00fc8f5a467bf1d46fada266a969c8385"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/stone_sword.json"
-hash = "5c2c341d906d2157ad08c7dcac109b378a9f3ef8ec30240bc7cf80af539a6dbe"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/wooden_axe.json"
-hash = "742c00a5fb3b3d886746793960529f71ee069f482cb0695e903cc26cb48e9e10"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/wooden_hoe.json"
-hash = "0bbc177d3cd94a6a9fb13e18eb1a4c585d1d7064d467fd4e23da97cc2a2b09e5"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/wooden_pickaxe.json"
-hash = "d1416a8ea37e72b75031af1bca9b7f5bb41d062c2f7653a7afc4d9aed0313cfd"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/wooden_shovel.json"
-hash = "3c22df116fe268e79dd009d0ae6b13e537e36aeffe880b69443488f810aa421f"
-
-[[files]]
-file = "kubejs/data/silentraids/gear_conversion/wooden_sword.json"
-hash = "0413a2242e252a52dc69bc99244b4e1dd3d4e3eefd360efa8815f7a1382ff3b4"
 
 [[files]]
 file = "kubejs/data/simulated/recipe/rope_winch.json"
@@ -3646,11 +2386,11 @@ hash = "6a051d49b1a407f41264d654e534f917620bb16b091912b65d8f5ab0e727d853"
 
 [[files]]
 file = "kubejs/data/supplementaries/worldgen/structure_set/galleons.json"
-hash = "0ea16684f0a375bd97788fd201ab152da19566ef4d58425c6655afa5ed5892ce"
+hash = "b59234165e2aa71102b0330b89c184d6ad02011ea389cc00019e74a48c42898c"
 
 [[files]]
 file = "kubejs/data/supplementaries/worldgen/structure_set/road_signs.json"
-hash = "57252d7178f0faee52500a9d35d7eeaf2d6982fd52568b1a83c6d849c4fefb2c"
+hash = "625d6f5e9bcb2f3bce5c6b31a53452b86964cd7877337ae623115e4caff48fb9"
 
 [[files]]
 file = "kubejs/data/tectonic/worldgen/density_function/cave/cheese.json"
@@ -3658,23 +2398,23 @@ hash = "826634eaa77c86f2128954c9ff5b70d376d6435369d89f384043ff1de9c46b5a"
 
 [[files]]
 file = "kubejs/data/terralith/worldgen/structure_set/mage.json"
-hash = "5c48140642852a51bc553d145cf167335dc02f07816b104481565908f67c6712"
+hash = "466260c0ed238659756645ec4c5f00259c10616a3831f3cc2497f7e58ef4cbe5"
 
 [[files]]
 file = "kubejs/data/terralith/worldgen/structure_set/rare_dungeon.json"
-hash = "6774816a309b8d3bc70a6438d88f797fecbf4ee46f4739ec0d3a60d38d8a6138"
+hash = "2a0810d4c42e0995f764e75933a2bff4c4de025a52632042107cbe8eacabe9b1"
 
 [[files]]
 file = "kubejs/data/terralith/worldgen/structure_set/rare_village.json"
-hash = "c08bc166d832c4dac193d0eb90914f925732910efb1a1f0ac421cac9ca50fea3"
+hash = "077af57986e5501c0b3835a8522f2688c691f6a23e171b9aa1891e0387cefe4c"
 
 [[files]]
 file = "kubejs/data/terralith/worldgen/structure_set/regular.json"
-hash = "2ef65e548668d861d8935524300ed315c64e1b66dcdcd9d461d90c289e413b8b"
+hash = "abc041cf5042c680c76ce81bf936248b7132f9743266ee959db9fd902666b784"
 
 [[files]]
 file = "kubejs/data/terralith/worldgen/structure_set/rubble.json"
-hash = "2bc2436a27bac53cdc224b96ec6efb74882069233b5bcd74ab245ddc4d04f423"
+hash = "4f20a8098b803f3c7fe99b70fad31b4f97294d5a32a2dba2e7b6527f2189100a"
 
 [[files]]
 file = "kubejs/data/terralith/worldgen/structure_set/underground.json"
@@ -4322,35 +3062,35 @@ hash = "5b7d17183abe520b3dbf4f29e69557d25d93ae006358fc01eb0cefc653f49701"
 
 [[files]]
 file = "kubejs/data/trek/worldgen/structure_set/overworld/common.json"
-hash = "a0e7ef2bec461048d57d540c795030d3a93fffff277a20ee3be439810753de93"
+hash = "a2ee48d74949617ac17a452b23dd2783580c875f4097894c7e13f9a0ac828ce5"
 
 [[files]]
 file = "kubejs/data/trek/worldgen/structure_set/overworld/medium.json"
-hash = "cf69b06f76f69a8abb4c72c6e383b02447b9548a8a5fdb92cac5616c542157d1"
+hash = "9d5d507d68e0baff91646ad3e76cd26ff5b795843799669aefad9e42e6d60d0f"
 
 [[files]]
 file = "kubejs/data/trek/worldgen/structure_set/overworld/rare.json"
-hash = "c6767a47932b7dc653574a673f5fa7049be721acf89daf46ecfa917ce0caaefc"
+hash = "fad3dd36ce4edc036b7769c9d19d98870cfc902fb07f5470c138bb3b5524e478"
 
 [[files]]
 file = "kubejs/data/trek/worldgen/structure_set/overworld/very_common.json"
-hash = "5f577fbade7f08dbff10a4a3701e2e25c1b0f21098dabcd499ef8f16e4ede074"
+hash = "6330ea981441e747954448f7a934cf899c2cf8d402a7129d88233b935c3f262b"
 
 [[files]]
 file = "kubejs/data/trek/worldgen/structure_set/overworld/very_rare.json"
-hash = "a5894715ac4192f62b9580adc06905ab5eef6cae7ea5ccf874ff61902f93134b"
+hash = "0af1f8a4f9880a5db66470fdc20ccfe71fa8f83284bbf50c6dcd66a47f9859be"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/abandoned_small_castle.json"
-hash = "7f571b4870c079497d9d304856533e5ce68b323dc1975753937077bd7513ceae"
+hash = "94c7f9141ca74ce141bfc88cd2c3e01be30a245237722609a54bac6f98876742"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/badlands_dwelling.json"
-hash = "d4feb4b371c5dcecc3ee5cbab9936bc4082218f797af7da5234ba1e14bfa3fe4"
+hash = "c6c26e51a63182ff021ab8c784535ba35c470ee78ddb166657129e483a3faac2"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/bamboo_firework_site.json"
-hash = "6be713323686df85f13b046d3b64536df2eb261e2e868c71dfe7d332e46c9244"
+hash = "c0f87e4b09d9c94327b548e9f36841036d61b31a5ffdc39d3f3ae4308fe88ad3"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/basalt_castle.json"
@@ -4366,27 +3106,27 @@ hash = "a46862e9231501831324eb7c0dc2383542a149eeb9809f64cd9787d79f3366c6"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/bee_farm_cherry.json"
-hash = "4afcfb72f5979a75830906415b9daf7926916400ead4b5172468b0b5fda32920"
+hash = "b0c8cfe5d69fc785443603827b0f3a18f472a1afd9cf99665f3a110ba8c28cf5"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/bee_farm_forest.json"
-hash = "37f4cdebb0be277d325f4630721a17920ebc0b5fa55c96710d1fda4dba8dbf35"
+hash = "207f516458b2d67be3cf143c020384d8908d827c23d05694142276bea1f187bc"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/beetroot_patch.json"
-hash = "07c06618412848090450c976e42cfbe5716f7934c97f21aadf7aa635f3c52fad"
+hash = "ddbbce39d9f4b07565614f4711c8538b840ee582ebfeebca52c97e22317c1a54"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/birch_mushroom_cave.json"
-hash = "1108cc17d059dfeee1a411c0a5e4e99964fac9da050d10a64a8c8c36ec94a2d3"
+hash = "da0b88da21453e22fee12a2fa0181a576f4dd7c2a5d58138264a7d4d75c5a185"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/candlemaker_house.json"
-hash = "86526344586d91297d0ec48d1bfd53b8b056d3385f07cb8994dec3eff40debb8"
+hash = "18cc4098a433e32a329c72516e20c2d5d3951445a7f71b5f30c265826357d874"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/carrot_patch.json"
-hash = "85d2ce2bb24cc0e93fd7497ada18728201b311708b3b34cb5b3b1ed3526b9a1b"
+hash = "995f132af843e9b2f62ec5c2eb42734474680e5916a9d1afd3d64ecaa65f70c9"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/chorus_orchard.json"
@@ -4394,35 +3134,35 @@ hash = "340b3a9b0528361f1840f0d8ee1bf59ab066d50a67c4541cdc2031eebf486911"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/concrete_mill_ruins_desert.json"
-hash = "7c9b9089da470ce417ed5fa7fa27a07f303e95e441796d211924cf31b1328fdd"
+hash = "d13cb56892bd864469e293d041c0daf2e520a4c2ba2df0f0332a7cc83a6a516d"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/concrete_mill_ruins_shore.json"
-hash = "8847d8c7795d83a222562505c733db910ac9943a7fedde0ecb5891c761d4ea09"
+hash = "db45b7094e1147f04f81514681f8ae3a123a3abfce848e2c2219159ac313c689"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/dark_witch_keep.json"
-hash = "8aad01b1ea076d6c6fc69775ebbe2b33b70f11789db04b7dc56034db0f8d918e"
+hash = "3bd97ae75c379a589673db7dc49167e09a95b176e30243eec33c58c7728dd7d8"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/effigy_patch_forest.json"
-hash = "708d3d1dbe312cfcddb2815bf17d26c1036015d8418ca50ccb3ac823d617fec1"
+hash = "e189226bf072cca90f329df4734bf51791e4ed1222a00e7e3a1807d087b976e0"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/effigy_patch_jungle.json"
-hash = "d9584ce6542a8a906f845c9fc8db277e6309107ff8f007883f582a8a65f3ff8a"
+hash = "aa67801b891306ee3a8440eb8cc23c2806d97425e598ed6ae8928646c9b8b387"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/effigy_patch_mushroom.json"
-hash = "5e0460a05eb63255e2592613ac5ed58395b3e77feda568a25a70d7ebeffd95e7"
+hash = "e65dbaa682226f60a177af99fe7edf17ffd55c1a70d8183a3fd678b7b0daa5d5"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/effigy_patch_savanna.json"
-hash = "60e1d63563b46e2427834ffbf97c53b043a965aeb024eff2fecae7ce5869cd33"
+hash = "163ae0f072f04c62c464149b4ec3db8263f35ff5d490d5edbf4b7e7957eb4b97"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/effigy_patch_swamp.json"
-hash = "c87859cde84589ea0dd83432dc0378825b563f88159f1c60544858ba33daad1f"
+hash = "738da802358519e749129362dd1608908fe58583bba5d2b6bfea2b625c90a4f1"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/ender_claw.json"
@@ -4430,7 +3170,7 @@ hash = "15b6f1c5969a7991acb5c98e520604114cb74dba53d1f171e16ecf39f45e59f6"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/firewatch_tower.json"
-hash = "df2e14c3596965eca9b211ec5442f9a29cce806d3fe6beaaac93325b769be1cb"
+hash = "83561d5c7271e7dc917c3158a58fcc45a3a70bada77755ee7282e0a759503761"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/forgotten_remnants.json"
@@ -4438,11 +3178,11 @@ hash = "631d660054bc3d3fa6d11034632ec1e2a328589f1e9a76f542027fa7fe48cfde"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/frost_reactor_plant.json"
-hash = "483697008cc2fdc226049290cf279a1b03624e4544abb674f5c289fc4b72226c"
+hash = "109be3001cb118725a57afa2c05447524486b722379d0695f1852a7560558842"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/gallows.json"
-hash = "a38dc7b17e27f6257cf975e4463ebd3176d37dfcd44c1790c54ec09447a00a01"
+hash = "5d0799d0942910b8558271bd691d0cdf1e778074ff622c3cea2429e12e75565b"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/hellish_orphanage.json"
@@ -4450,59 +3190,59 @@ hash = "6a038352696408f4e09312dfd6a0f07910b62d22c74f9ea8c916bc2fb5ce51e1"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/hide_tannery_cherry.json"
-hash = "bc0c3f8fbe3785e9cfc2cef4249b933e63973b89076ac2eb077a7f2026317b7c"
+hash = "5e2651bae3cbbc331036a5bc894d0646ef6036910ee5f3737c582be46d586713"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/hide_tannery_oak.json"
-hash = "3400f6b8cda0713e72275205626a3241e029b0dcf5465d2e3990cd6dc855b101"
+hash = "a97590400eb59192f072465de7471103e48d324ee197408524de869e008278be"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/howlers_garrison.json"
-hash = "aceac2cfb8fcd769880659d855370c53cd262d16da01af8aac786773ae207d54"
+hash = "e6b92721b461cd29ba654276fc951f590a5e3af74146cff96409edd11f42a216"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/ice_shanty.json"
-hash = "0e81b9cd5fd8233b301843e850a836670300fd9b002747db23b976dce8582ca2"
+hash = "a28e4fb0b74b93900bc40da405350f585d32af799d6b926fba9a625010a2d267"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/infested_castle_stony.json"
-hash = "762a3b891956675b1e4abc55ee15b0970aa79e3ec9ca2b48acd949db5d459d9a"
+hash = "c8187d8a37d186fa8ac24bd597cb744cb67b4f5440e13a6aac01d532a92f9f96"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/lighthouse.json"
-hash = "38921cfcfb348c1d49829773b44c303b727f0ddb70a7a4966ab37cf9c26a3181"
+hash = "b3a301f61220773d5cad72278c67c90424dde0326b9171229e7436153d34eca8"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/llama_sanctuary_hills.json"
-hash = "684d01fa5a5664bced52cb65cb7a6ec9cde07161aec3471aaf89a6cdaef8071c"
+hash = "812013c45792dfff7adfe53b08087c814aedd572d356edae6315000fced5933a"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/llama_sanctuary_plateau.json"
-hash = "f1fcdfbe4bf887d709832ba4a067ce5b2dc50a5336681c1c2c0ba721b6bdd3a6"
+hash = "2acb8dae65ede6144946a8fcab8e97642f477f743ce4fe6e2868a2a6d11bc3da"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/lost_foot.json"
-hash = "df8fb37126124c97acdb57c695f1745bc2c43ed6191c915c02840f0655a600df"
+hash = "eecc5dfaedd24469a05acc62754509c4bb11f38950dfd065b2b04a58a99647ee"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/lumpy_tower.json"
-hash = "4bebc36ad44ee3de3a7d9246817fec37f2beef029d1ca27582f38481b0a06649"
+hash = "18f0874be40adbf02c3ba79a094120bdab5410de48fc23a9a207525042048a11"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/marine_observation_hub.json"
-hash = "d9c3451edcef2ab76d78c5048ff5444f9e37f237f06ef6b3a31157c132396d9d"
+hash = "c5ca43e48b957232e267315dde74a06715361525e9513fc223702b743f142f95"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/melon_field.json"
-hash = "a04acac7d3a5bfc570a2694f486ca481e66f70734c3fe10a0790183297899525"
+hash = "5923921ca8f164da8add74260c17b8b645ba1623236ca21597085b1776748c64"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/melon_patch.json"
-hash = "1062d7f11d67b94bb7f48f4bcea47d15617719853fd6644497f65caede5b6630"
+hash = "b7554de96b35332ab91952f062a9612c1309f043d6ca047ebdd0a14b3c0e1e64"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/memorial_of_tonkis.json"
-hash = "7a9412b17ccd4b05baec7cb0901bcba732715fdcf5b18a940325309fcf81eb10"
+hash = "55e2ca3bdb5309e7a89b03a3166ff3f999da6c361417cdd68d11af03bf32d678"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/monster_egg.json"
@@ -4514,23 +3254,23 @@ hash = "4884d468c56111ffe3233e46878bd82a70c1e9a5c5e3791d4e384729b67ce8e7"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/moss_blob.json"
-hash = "0648a9092cc795f85e69523d52ce65b66d5aaf80ab9a45ae90cf42f53cbd877a"
+hash = "5ce465bb9cbfe1627f0fcace7616692b672eadc93ee829d0cb9d9f1e52923982"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/mossy_roof_house.json"
-hash = "e01c04a3284874e76e843b20a2ee78192ccd4a029f63cf6b5379a66a5e5cea4e"
+hash = "c87dfacb4d5dee385c2c93889664b248fa25eaa98497b72d989bb58ece64f84f"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/mossy_roof_shed.json"
-hash = "26fef7a6132c0190b2f1bc1b8b4b3e1c1c83c1ee4450f9b918d1b9d8087c841c"
+hash = "940a43b9bd2c05bb8c27ed5ccb298485a3f1047b5416fc7a142424a96e654fce"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/muddy_badlands_well.json"
-hash = "36380930710ace84965ea8baf72a9773a0d24ba72793120eef33ed13a6bb6e03"
+hash = "5b1a165306304c9eb695a88f781c41274ae2bba575559d782a88bc5e958f4b63"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/mushroom_house.json"
-hash = "e0d19d50096e1b29017c4d2aac087feb9bacc7451f6a6eafbbaea5c0fdc67ece"
+hash = "438c9d3c5bf9680d89fda34b2f0bff8a5b940c704c589ca5c0c4d093715a9034"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/obsidian_egg.json"
@@ -4538,59 +3278,59 @@ hash = "eba9fc1d4283dc83b13ad0e2140a5ae81d6f394a115e30fb384571b6bf10fa49"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/old_fort.json"
-hash = "b36e05e29bb24cfe7c8034e1f71c1235cec262135043ea3e05eeb8b2db1b7d66"
+hash = "dd07e881f9a7bcc04035bc3f1af64ee7c2b1cca097127b72a9c39e04ecdf4a0e"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/old_stable.json"
-hash = "4f08a839241214cdef293b914a35f904962f2c998a0af52d07ef4b2a8ff15c8b"
+hash = "1c198fb569b3af1ac0a25d370bdca80727a87bebba304ca76c3f97279a686d5a"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/old_tiny_house.json"
-hash = "56bf03ee5f887ea0c9cd352c0987d34e3b312a6504b311dd3bd1c2cae54b1edf"
+hash = "3a5120950c72b416a37020dcb45137c2d8709ee44171c78fc51e4ca30877a2c3"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/potato_patch.json"
-hash = "7a9b59cd340a519c275d5b6455e5bb403d8452d5bf7a2a7d69f60f7d2be76776"
+hash = "706903eee82f3e92c1b3379d9912c780ac9598998fedc1c0edd8d5960066cf38"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/pumpkin_field.json"
-hash = "7f79ad6c5829287ccd1e5ba1dc7bbdb90bd40ee871f76e7c12e3b5cfe47a31a1"
+hash = "c9cb7c9438beaea014f7f3b11f58134348a4487e5e066a50e11cd63494df8b6e"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/pumpkin_patch.json"
-hash = "7b5a34a50367c558f3cd3cc8804c5853e7ecc4c50432ded23451a65aee21f293"
+hash = "b7e808ae98b215f537968cddac68d9a20b32cff481fe8613c8cb0fc88e9c6c76"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/river_boat.json"
-hash = "a24028b2f28d41332d1629c8879b792d5131fa430a9ccbfd4df7f1bd89bae3ab"
+hash = "6b1f39ac4f82fc73de8785158d25be8ac7dab465c1ec5ec943c0e2245f0e9627"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/rot_tree.json"
-hash = "b5905387ccd248350e200357a6a231a3474931557a38dc2f5bed01a18f19c166"
+hash = "035945fa5aa224d2d7b6ad6600d9ca7ac2ec0e4c98c88f174a0417cdb07a8342"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/sand_ship.json"
-hash = "761ff5a06792b3f592b21204405f64873bb1c665e20dc84393821ef2623902e4"
+hash = "0df0d5c70745a42da91b7c8072425e06e43bd2f30bffe65d5c6ab858b57c3308"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/sphinx_hidey_hole_icy.json"
-hash = "50f018f0df9bdde94f07dfe32aa9fa7b78c762224c22b62d8f13b397829298e8"
+hash = "ad497d1c65b396bd2f561b3c3da7b58e56160577242ff717846c09054dcb2fd4"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/sphinx_hidey_hole_sandy.json"
-hash = "8cb375e12d6eacd7a2c551cb550259299a9e69fb639d336b827fdcd87d8207a4"
+hash = "a2deed2b180c777f21b710964b9266ca539199d6d233a9190791300c39f3b222"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/spider_cellar.json"
-hash = "d47a731b177ddbbcdd678bda716c1cc62d5736747d6eb1a96c623a993020e6a5"
+hash = "7c31fb3df658eb0c172eec68d73f684a271bff8773c67e9987e44cf63fc42b8c"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/spruce_berry_farm.json"
-hash = "a64275621d978a04f6a959e8f52d67275ee0f751afed30051e175f5d3abc1167"
+hash = "5fd9b70d537126c953a838b5fe7f01b97ffdc1fbf997812e7a47523f7047b68f"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/spruce_cabin.json"
-hash = "4f9d8e63ba73b43bb50d06c8b5f87514babd8fb9a6ad225d5aacfd8f91ef891e"
+hash = "507fe55b688d3f433d44c1a295baac2d84bcb980d46249e241fc4bf179cab867"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/strider_stable.json"
@@ -4598,35 +3338,35 @@ hash = "d9c43d2cbf6aec1e8d086a3b21afbf83d5d1bcaeff159895e3097538750f13fd"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/sunken_steamboat.json"
-hash = "a283142bdec62d7d23f37ee227d9cd294e3b5ccc5379e6130ca94216c8877a65"
+hash = "4a44ced594eac2a2c6860c5b11d857fb86c118fe2e2ccea0f5641b13f09bba50"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/tall_birch_house.json"
-hash = "86c3bfebf5eaff0ba1c8440905a6e1933014a2989b290bdd015ce0c21c3b8935"
+hash = "feb64f23cc387317d018725615a110b21f772a5535210fedf2f6d2224ac61fd2"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/totem_pole.json"
-hash = "a330b7c5464ca1e6dffb062cbb28ba592b6e2bc63d6f9724f636f9d753356e06"
+hash = "a3e4a502fb76349156d288207d86708033028def46adf494db86a803ea4c4019"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/tree_cage.json"
-hash = "927bb9800b44cb1607bcaf48d39f22b5938c73fabf7090294ce94b593753e957"
+hash = "f6f54ea584cabc81cb395656b6fa0ebebd9b776d65b9354c40f15bea61cd775c"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/turtle_soup_kitchen.json"
-hash = "80888b05df66ec685fd02198e67cd93a9d6e833faf36e813d8719592d0652825"
+hash = "8a0df4925be83c6524ed729c1c60b1c059a8a5bade7fbf3d7327c564f2b30d66"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/vigilante_fort.json"
-hash = "3f1ace4ace3d74ea2615b514786bb1a9d21ed616119dff3591d234df61272ba8"
+hash = "e446f2ca8e66a655f46baa356d06ad51dbfda1e305789e6df2e37e90839d8b4c"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/wandering_trader_cart_cold.json"
-hash = "b72a744083f8110317f59af1929d2beafea76a87117ce019c1fd6fd17e457be8"
+hash = "04e5097ee2f917fa8544fd0ceb1c875ba26605625db819cfc4daafbb28710dcd"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/wandering_trader_cart_temperate.json"
-hash = "e9f6f49f26920e84c9d11703262e065484c2631d568d71615a7f07a567ff1f7b"
+hash = "e37cb4f119a73e34ab339569fa18f52877f541afd1ba1ba29400479ff9a0d7ef"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/warped_ender_claw.json"
@@ -4634,39 +3374,39 @@ hash = "a0748b928977a404622ae719c25646525caa79890403ca3486f361ae6a42bb6a"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/water_tower_dark_oak.json"
-hash = "a6b1deb18e5e99f9587c1da8a455820c2cf16af50310322182fb45ae419e8eec"
+hash = "4aeba2960b2e9cbc5e9c60332ce01fd0087c1fdf0a68f1df5902e2e0da2a4e37"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/water_tower_forest.json"
-hash = "7b3d7633dfd3622295e4b9cba222a21deb6bb7f608aaf43ee87a318f26cceeb4"
+hash = "ce57de78bb0f1009e138b6c17432ce7b652f030b71420410b4387e61548198d2"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/water_tower_oak.json"
-hash = "35cf68b229a5899bec3a20908f46f354f658dfa5ffbfd3dbc226270f0f269d58"
+hash = "ae4bf8d78cccf4545833a978ac929011cbc288cef753e2ae6d7f3997b990bb28"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/water_tower_savanna.json"
-hash = "fe2b8fb713d9176f148a86f1fdb6ce06d45ba8c2ad22d25dafd889412a65fc76"
+hash = "6227b40802b4bb2d4e210379766a7c31ed321197b11437d0732cbe8c5b46839b"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/water_tower_spruce.json"
-hash = "fa5f577f6220db41bb7112363de337ddba61c6386cf773b5e3c95806040d5676"
+hash = "2274ddc11cef41b8609d46f8b944a2f0c79f0d3e7987babe96f93645701845b7"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/wheat_patch.json"
-hash = "672e1939671db1a96afa988b224f4945e3347a621f1f5a191b6beb37b39f45ba"
+hash = "0c06e8960d42b57c13b6f6109872062dcfa5dafcff8d4ebf494b7a09957a67f1"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/woody_camp.json"
-hash = "da6373f8c0a280ae1bcb47022041edfa23e70498843baea0a94fbe37f8919682"
+hash = "26691db76c2d4caee36f026bbd18dbc639bd7855e23eb3405c32f91c9b8267e9"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/xocolatl_farm.json"
-hash = "02bf187ae06bbda30aa2f631f0fe8abecafbd09c7178211cb4334e8ad4e3e34a"
+hash = "0dc32226b97e63127fc96bc9ed92af66ae0568e52558cd81bc4f28e32ca51dbb"
 
 [[files]]
 file = "kubejs/data/wabi_sabi_structures/worldgen/structure_set/zen_chair_museum.json"
-hash = "7d6131126334261bb87343db03650f5c25315cb8431d9324532988db4182e2bc"
+hash = "b171decbb437f24f77979f5fa3706f5e8c5d859a7e087fb4aa7fc4a19f1cd442"
 
 [[files]]
 file = "kubejs/data/weaversparadise/loot_table/patchouli_book_on_join.json"
@@ -4678,11 +3418,11 @@ hash = "ed7cee4b785ecf2c1c6806ec84ad4f69593eb8db74d09eb09925046b499fcd89"
 
 [[files]]
 file = "kubejs/server_scripts/chainmail.js"
-hash = "e5c95555d05ed640b172a2ab7885a565e7def0734de4452c57e61d1628bb6c15"
+hash = "712c310dbc6b99677aa2e5e1c1603eeaba6e3bee67914670419d96babc0d7352"
 
 [[files]]
 file = "kubejs/server_scripts/crude_mechanism.js"
-hash = "32831185d18df3fc9aca4bd34da7890e19db0b1639ef9d256e44deb63024f599"
+hash = "8dd1f3ac6f1a1eee6bbf8059876952f74a9f28a7c211f270c9db204b2bab7dcb"
 
 [[files]]
 file = "kubejs/server_scripts/dusts.js"
@@ -4690,7 +3430,7 @@ hash = "19ed58867d9a82512539bbe604cb0e2679f95220b1922c0cb7074dd7a7cc6896"
 
 [[files]]
 file = "kubejs/server_scripts/foundry_overrides.js"
-hash = "7755045d2e8f241947f883a99978c554159fb9a4635bcb881c2e8d68bac693b4"
+hash = "c8bb5085040943aad7495f02431d0eb595cbae90d7dc6c64a2220a2d3e660d80"
 
 [[files]]
 file = "kubejs/server_scripts/global_unlocks.js"
@@ -4702,7 +3442,7 @@ hash = "b02a5359e07073889153ed8fe4ac93d005217d1ac8a7fa78582f31c78c9c6147"
 
 [[files]]
 file = "kubejs/server_scripts/removed_items.js"
-hash = "5c3cfb96b56936c598143cfcea12e67766e2b4e2b9902c784aa92a507ba431cf"
+hash = "7562e9b746a790f5945a3f0bf51a498d0baedcb2939a5070563f15e84fe41743"
 
 [[files]]
 file = "kubejs/server_scripts/removed_items_loot.js"
@@ -4710,7 +3450,7 @@ hash = "d9d566e9b42771ea82d215a3284d4c5df07ad543d45aabfbb001cce18b24d487"
 
 [[files]]
 file = "kubejs/server_scripts/retired_tools.js"
-hash = "963b9e4bde5912b49833ec1094c58573cfa154cffac82e11d13efb690e45c239"
+hash = "7519eb8e0879cf4a8a5a4be12992f5840777b02a01d076dff6ceb7ec353a3482"
 
 [[files]]
 file = "kubejs/server_scripts/starter_kit.js"
@@ -4782,6 +3522,11 @@ metafile = true
 [[files]]
 file = "mods/better-advanced-tooltips.pw.toml"
 hash = "9009bd5cdcdbc6bc47a7fbb203844d9a551accdd796877bdba5233ac14bbd513"
+metafile = true
+
+[[files]]
+file = "mods/c2me-neoforge.pw.toml"
+hash = "97c1ad521ac48aaf6c07a54339dc94ba400df670ec5d98f3d81d14bd728586e4"
 metafile = true
 
 [[files]]
@@ -4996,11 +3741,11 @@ metafile = true
 
 [[files]]
 file = "mods/emp_engines-0.1.0.jar"
-hash = "d0cf17ada9cc639e6657f164f2a101252d7f8760595fac1d0dcca1a465cd79d6"
+hash = "2427168d99ff504cf91b6908d0e863e03b4792d2147cc4c662a2c8d30fd1b6fe"
 
 [[files]]
 file = "mods/entity-model-features.pw.toml"
-hash = "c875585a3269432ba23b379665cb287bd88517c7dbc1a22d0b5df9294f0a2ba4"
+hash = "a2102d055abf9d16de0aac321ff9aada39c76d91007c846552aca16f6c3d05c0"
 metafile = true
 
 [[files]]
@@ -5020,7 +3765,7 @@ metafile = true
 
 [[files]]
 file = "mods/estrogen.pw.toml"
-hash = "e46517fc2ddee220b180b7d628d6e0e3c757a3461d0329696fdb491ad8c98b23"
+hash = "77ff717a26667119935730227356d7b56a8b97c7129797a1f06f5354562103b8"
 metafile = true
 
 [[files]]
@@ -5029,7 +3774,7 @@ hash = "a52d0dbdf024ce18c92738994958d81bbd9a341f242be5a767ef9ba71784a5a1"
 
 [[files]]
 file = "mods/expresearch-0.1.0.jar"
-hash = "a004d41d80d740cf8632e722099aa34551aeae817cb6e36a55437ede45fcb1df"
+hash = "10a518a79df73c6495c2c71c33c692b23a579ca60bea6442298ed86432a1fe9c"
 
 [[files]]
 file = "mods/farmers-delight.pw.toml"
@@ -5099,6 +3844,11 @@ metafile = true
 [[files]]
 file = "mods/jade.pw.toml"
 hash = "4de3e4a1a49e332c1ad313283e0403c4273b628d634c17a9ff0c9da3d6b67f9a"
+metafile = true
+
+[[files]]
+file = "mods/keep-some-modded-inventory.pw.toml"
+hash = "98c560f4c02b08afc0f2eaf25f3be946ef2ee39de876d1140ef41d44b64dc8a8"
 metafile = true
 
 [[files]]
@@ -5208,7 +3958,7 @@ metafile = true
 
 [[files]]
 file = "mods/not-enough-animations.pw.toml"
-hash = "fd84fcf376910b659fdfbcc2401aa545400b0d7c65834eb2fe22bae3a3c921c2"
+hash = "bd9f244c4ae7f088bc66811cbacfeb8e9d75eeaf1b61e2b0f696a11d49936b85"
 metafile = true
 
 [[files]]
@@ -5286,18 +4036,8 @@ hash = "919deaa10fc414f61ffe85af18100cbd169e1535b6a822eddb18ed19b5cbacf2"
 metafile = true
 
 [[files]]
-file = "mods/silent-gear.pw.toml"
-hash = "755810e71ed93c8c9b992a6163b5c3fe8fe27c5b46d075123e892f2d69a8b46c"
-metafile = true
-
-[[files]]
-file = "mods/silent-lib.pw.toml"
-hash = "c69dcffbc7e5fd5a78a8292d696d589be53e9a6c3edbb8317d9fc441b54589f9"
-metafile = true
-
-[[files]]
 file = "mods/silentraids-0.1.0.jar"
-hash = "3f57b7a74cc037719bd614a3b06760a491511fcd2cecba5f24b3f2fa24ff2748"
+hash = "87995d8496c9027a74f31d449f68af46c7a82e7df086e9a20412fd16b689e17e"
 
 [[files]]
 file = "mods/simple-voice-chat.pw.toml"
@@ -5386,7 +4126,11 @@ metafile = true
 
 [[files]]
 file = "mods/tieredfoundry-0.1.0.jar"
-hash = "2f26eed4860f5e14ae750a538b18467006a7d6747b1ca13cfbe6c7c3731dee6b"
+hash = "7dca4ce2ca1cc4bee358c4c3c0e99f245592efdaf272bb87a72a6991ec2b1f09"
+
+[[files]]
+file = "mods/tieredgear-0.1.0.jar"
+hash = "59dd857131fe4a34c3fffaa085dbaeace23e29b34c75f9f34f3dd51457129a47"
 
 [[files]]
 file = "mods/tmrv.pw.toml"
@@ -5435,11 +4179,6 @@ metafile = true
 [[files]]
 file = "mods/yacl.pw.toml"
 hash = "539f362e9e192cf3b2813e0dfdfc51a5e6814129c6e82a9733842529beea6242"
-metafile = true
-
-[[files]]
-file = "mods/yagm.pw.toml"
-hash = "4e9ac463ab407f9282c8c43355d94af0f1768bff9b157acb7877bdf64805dca6"
 metafile = true
 
 [[files]]
@@ -5495,11 +4234,6 @@ metafile = true
 [[files]]
 file = "resourcepacks/recolourful-containers-gui.pw.toml"
 hash = "a7bb93f1051b25e4be582fa618f0c16571cb4892c10aafefc6bc1a23c20c694b"
-metafile = true
-
-[[files]]
-file = "resourcepacks/silent-updated.pw.toml"
-hash = "68aad318a14b20f199e6b36487f7b0e20f12118ac21a0c47af51adadea593a8a"
 metafile = true
 
 [[files]]

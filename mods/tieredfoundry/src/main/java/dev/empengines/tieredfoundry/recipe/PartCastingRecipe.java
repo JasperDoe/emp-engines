@@ -17,16 +17,16 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 /**
- * Silent Gear part casting: a cast shaped like {@code part} (made by pouring gold over any such part) on a casting
+ * Part casting: a cast shaped like {@code part} (made by pouring gold over any such part) on a casting
  * table, filled with {@code material_count} ingots' worth of a molten metal that is a valid {@code part_type} material
- * for {@code gear_type}, cools into that part made of that metal. Plain data, so it loads without Silent Gear; the
- * part itself is built by the Silent Gear compat code.
+ * for {@code gear_type}, cools into that part made of that metal. Plain data; the part itself is built by the mod
+ * that owns it, through PartCastingHooks (Tiered Gear).
  */
 public record PartCastingRecipe(ResourceLocation part, ResourceLocation partType, ResourceLocation gearType, int materialCount)
         implements Recipe<RecipeInput> {
     public static final MapCodec<PartCastingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             ResourceLocation.CODEC.fieldOf("part").forGetter(PartCastingRecipe::part),
-            ResourceLocation.CODEC.optionalFieldOf("part_type", ResourceLocation.fromNamespaceAndPath("silentgear", "main")).forGetter(PartCastingRecipe::partType),
+            ResourceLocation.CODEC.optionalFieldOf("part_type", ResourceLocation.fromNamespaceAndPath("tieredfoundry", "part")).forGetter(PartCastingRecipe::partType),
             ResourceLocation.CODEC.fieldOf("gear_type").forGetter(PartCastingRecipe::gearType),
             Codec.INT.fieldOf("material_count").forGetter(PartCastingRecipe::materialCount)
     ).apply(i, PartCastingRecipe::new));

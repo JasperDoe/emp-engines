@@ -1,0 +1,58 @@
+{
+  "item": {
+    "tag": "c:ingots/azure_electrum"
+  },
+  "color": "#5FA8E8",
+  "attributes": [
+    "tieredgear:resonant",
+    "tieredgear:static",
+    "tieredgear:lofting",
+    "tieredgear:drifting"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_diamond_tool",
+    "durability": 1500,
+    "mining_speed": 10,
+    "damage": 3.5
+  },
+  "handle": {
+    "durability": 1.5,
+    "attack_speed": 0.05
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 1400,
+      "draw_power": 1.3,
+      "draw_time": 0.9
+    },
+    "string": {
+      "draw_speed": 0.1,
+      "accuracy": 0.1,
+      "arrow_speed": 0.1
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 3.2
+  },
+  "armour": {
+    "plates": {
+      "armour": 20,
+      "durability": 33,
+      "toughness": 8,
+      "worn": {
+        "texture": "minecraft:iron",
+        "tint": false,
+        "palette": {
+          "source": "tieredgear:textures/item/azure_electrum_ingot.png",
+          "trim": 1
+        }
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:golden_chestplate",
+  "gear": "chestplate",
+  "head": "tieredgear:gold",
+  "handle": "tieredgear:leather",
+  "binding": "tieredgear:gold"
+}

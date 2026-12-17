@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tieredgear"
+    }
+  ],
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "tag": "c:ingots/cinder_iron"
+  },
+  "result": {
+    "id": "tieredfoundry:molten_cinder_iron",
+    "amount": 90
+  },
+  "temperature": 1600
+}

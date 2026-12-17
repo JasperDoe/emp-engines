@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:golden_sword",
+  "gear": "sword",
+  "head": "tieredgear:gold",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

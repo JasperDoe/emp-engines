@@ -11,7 +11,7 @@ ServerEvents.recipes(event => {
   event.remove({ output: CRUDE_MECHANISM_INCOMPLETE })
 
   // by hand, laid out like a repeater: alloy / gold sheet / saw over three wooden slabs. The saw is any item in
-  // #c:tools/saw (Silent Gear's saw) and takes 1 durability instead of being used up
+  // #c:tools/saw (Tiered Gear's saw) and takes 1 durability instead of being used up
   event.shaped(CRUDE_MECHANISM, ['AGW', 'SSS'], {
     A: 'create:andesite_alloy',
     G: 'create:golden_sheet',
@@ -35,8 +35,8 @@ ServerEvents.recipes(event => {
     transitional_item: { id: CRUDE_MECHANISM_INCOMPLETE }
   }).id('emp_engines:crude_mechanism_assembly')
 
-  // a gold sheet by hand: two gold ingots hammered flat with a Silent Gear hammer (costs it 1 durability)
-  event.shapeless('create:golden_sheet', ['#c:ingots/gold', '#c:ingots/gold', 'silentgear:hammer'])
-    .damageIngredient('silentgear:hammer', 1)
+  // a gold sheet by hand: two gold ingots hammered flat with a hammer (#c:tools/hammer, costs it 1 durability)
+  event.shapeless('create:golden_sheet', ['#c:ingots/gold', '#c:ingots/gold', '#c:tools/hammer'])
+    .damageIngredient('#c:tools/hammer', 1)
     .id('emp_engines:golden_sheet_by_hammer')
 })

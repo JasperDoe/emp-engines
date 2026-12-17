@@ -1,0 +1,37 @@
+{
+  "item": {
+    "item": "minecraft:leather"
+  },
+  "color": "#A0522D",
+  "attributes": [
+    "tieredgear:insulated"
+  ],
+  "binding": true,
+  "basic": [
+    "binding"
+  ],
+  "bow": {
+    "string": {
+      "draw_speed": -0.1,
+      "accuracy": 0.1
+    },
+    "grip": true
+  },
+  "armour": {
+    "lining": {
+      "armour": 10,
+      "durability": 5,
+      "under_durability": 1.1,
+      "under": {
+        "texture": "minecraft:leather",
+        "colour": "#A06540",
+        "shape": "tieredgear:leather_inset"
+      },
+      "worn": {
+        "texture": "minecraft:leather",
+        "colour": "#A06540"
+      },
+      "dyeable": true
+    }
+  }
+}

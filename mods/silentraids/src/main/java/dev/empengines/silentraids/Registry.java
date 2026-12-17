@@ -14,7 +14,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class Registry {
-    /** A Silent Gear item's level and the XP it has towards the next one. */
+    /** A Silent Gear item's level and the XP it has towards the next one. No longer set (Silent Gear is gone);
+     *  still registered so saves holding items with it load cleanly. */
     public record GearLevel(int level, int xp) {
         public static final GearLevel NONE = new GearLevel(0, 0);
         public static final Codec<GearLevel> CODEC = RecordCodecBuilder.create(i -> i.group(

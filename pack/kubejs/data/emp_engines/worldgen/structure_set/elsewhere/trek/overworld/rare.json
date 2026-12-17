@@ -1,0 +1,21 @@
+{
+  "structures": [
+    {
+      "structure": "trek:overworld/rare/sunken_city",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 24,
+    "spread_type": "linear",
+    "salt": 1729488027,
+    "frequency_reduction_method": "default",
+    "frequency": 0.7,
+    "exclusion_zone": {
+      "chunk_count": 6,
+      "other_set": "minecraft:villages"
+    }
+  }
+}

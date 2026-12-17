@@ -8,7 +8,7 @@
 		id: "create_new_age:thorium_ore"
 	}
 	id: "5B74FFE334493105"
-	order_index: 11
+	order_index: 10
 	quest_links: [ ]
 	quests: [
 		{

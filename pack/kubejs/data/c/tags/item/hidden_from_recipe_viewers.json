@@ -2,22 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "silentgear:alloy_forge",
-      "required": false
-    },
-    {
-      "id": "silentgear:recrystallizer",
-      "required": false
-    },
-    {
-      "id": "silentgear:custom_ingot",
-      "required": false
-    },
-    {
-      "id": "silentgear:custom_gem",
-      "required": false
-    },
-    {
       "id": "apotheosis:reforging_table",
       "required": false
     },
@@ -27,46 +11,6 @@
     },
     {
       "id": "apotheosis:augmenting_table",
-      "required": false
-    },
-    {
-      "id": "minecraft:wooden_axe",
-      "required": false
-    },
-    {
-      "id": "minecraft:wooden_hoe",
-      "required": false
-    },
-    {
-      "id": "minecraft:wooden_pickaxe",
-      "required": false
-    },
-    {
-      "id": "minecraft:wooden_shovel",
-      "required": false
-    },
-    {
-      "id": "minecraft:wooden_sword",
-      "required": false
-    },
-    {
-      "id": "minecraft:stone_axe",
-      "required": false
-    },
-    {
-      "id": "minecraft:stone_hoe",
-      "required": false
-    },
-    {
-      "id": "minecraft:stone_pickaxe",
-      "required": false
-    },
-    {
-      "id": "minecraft:stone_shovel",
-      "required": false
-    },
-    {
-      "id": "minecraft:stone_sword",
       "required": false
     },
     {
@@ -150,22 +94,6 @@
       "required": false
     },
     {
-      "id": "minecraft:leather_helmet",
-      "required": false
-    },
-    {
-      "id": "minecraft:leather_chestplate",
-      "required": false
-    },
-    {
-      "id": "minecraft:leather_leggings",
-      "required": false
-    },
-    {
-      "id": "minecraft:leather_boots",
-      "required": false
-    },
-    {
       "id": "minecraft:iron_helmet",
       "required": false
     },
@@ -227,22 +155,6 @@
     },
     {
       "id": "minecraft:netherite_boots",
-      "required": false
-    },
-    {
-      "id": "silentgear:coating",
-      "required": false
-    },
-    {
-      "id": "silentgear:coating_blueprint",
-      "required": false
-    },
-    {
-      "id": "silentgear:coating_template",
-      "required": false
-    },
-    {
-      "id": "silentgear:coating_smithing_template",
       "required": false
     },
     {

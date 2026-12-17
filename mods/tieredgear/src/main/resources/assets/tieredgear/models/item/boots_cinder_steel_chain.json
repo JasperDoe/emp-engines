@@ -1,0 +1,13 @@
+{
+  "parent": "neoforge:item/default",
+  "loader": "tieredgear:gear_layers",
+  "textures": {
+    "layer0": "minecraft:item/chainmail_boots",
+    "layer1": "tieredgear:item/boots/plates_cinder_steel",
+    "mask1": "tieredgear:item/boots/plating"
+  },
+  "tints": [
+    0,
+    -1
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:iron_boots",
+  "gear": "boots",
+  "head": "tieredgear:iron",
+  "handle": "tieredgear:leather",
+  "binding": "tieredgear:iron"
+}

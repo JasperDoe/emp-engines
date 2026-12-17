@@ -1,13 +1,13 @@
 name = "Estrogen"
-filename = "estrogen-6.0.12+1.21.1-neoforge.jar"
+filename = "estrogen-6.0.13+1.21.1-neoforge.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/HhIJW8n1/versions/KOQ45V1T/estrogen-6.0.12%2B1.21.1-neoforge.jar"
+url = "https://cdn.modrinth.com/data/HhIJW8n1/versions/29hQEQho/estrogen-6.0.13%2B1.21.1-neoforge.jar"
 hash-format = "sha512"
-hash = "b71a1f296d995a01ff6193111295f1d41cb3a3751d839e628dfa29f4db0a6cd0f80bc46c4263c25c08cc8ffa10507bc2f10ca773ff407c28ec709a2a4539f785"
+hash = "6a919dc43058d1f008831dd9c035c8e902e4ad1e70eb59244e7fef87fd91d0ae47d42efa979708e37872e76cf31910724632bbd652d5ec41260bf1895085e68f"
 
 [update]
 [update.modrinth]
 mod-id = "HhIJW8n1"
-version = "KOQ45V1T"
+version = "29hQEQho"

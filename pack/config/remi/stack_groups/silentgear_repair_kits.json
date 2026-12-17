@@ -1,9 +1,0 @@
-{
-  "id": "emp_engines:silentgear_repair_kits",
-  "name": "Repair Kits",
-  "type": "remi:group",
-  "regexes": [
-    "silentgear:.*repair_kit"
-  ],
-  "priority": 20
-}

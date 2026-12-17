@@ -1,8 +1,6 @@
 package dev.empengines.silentraids;
 
 import com.mojang.logging.LogUtils;
-import dev.empengines.silentraids.gear.GearLevels;
-import dev.empengines.silentraids.gear.VanillaToSilent;
 import dev.empengines.silentraids.loot.LootRules;
 import dev.empengines.silentraids.net.BloodMoonSync;
 import dev.empengines.silentraids.siege.BloodMoon;
@@ -18,8 +16,8 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 /**
- * Silent Apotheosis Raids: blood moon sieges, an automatic Apotheosis world tier per player, and levels (with
- * gem sockets) for Silent Gear tools, weapons and armour.
+ * Silent Apotheosis Raids: blood moon sieges and an automatic Apotheosis world tier per player. (Gear levels and
+ * sockets moved to Tiered Gear when Silent Gear was removed.)
  */
 @Mod(SilentRaids.MODID)
 public final class SilentRaids {
@@ -31,10 +29,8 @@ public final class SilentRaids {
         Registry.register(modBus);
         NeoForge.EVENT_BUS.register(BloodMoon.class);
         NeoForge.EVENT_BUS.register(PlayerTier.Events.class);
-        NeoForge.EVENT_BUS.register(GearLevels.Events.class);
         NeoForge.EVENT_BUS.register(LootRules.class);
         NeoForge.EVENT_BUS.register(Commands.class);
-        NeoForge.EVENT_BUS.register(VanillaToSilent.class);
         BloodMoonSync.register(modBus);
         NeoForge.EVENT_BUS.register(BloodMoonSync.class);
         if (FMLEnvironment.dist.isClient()) ClientHooks.init();

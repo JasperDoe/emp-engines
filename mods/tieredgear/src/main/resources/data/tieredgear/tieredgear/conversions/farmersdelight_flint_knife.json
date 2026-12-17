@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "item": "farmersdelight:flint_knife",
+  "gear": "knife",
+  "head": "tieredgear:stone",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

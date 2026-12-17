@@ -10,7 +10,7 @@
     "spacing": 15,
     "separation": 9,
     "salt": 59097140,
-    "frequency": 0.7,
+    "frequency": 0.35,
     "frequency_reduction_method": "default"
   }
 }

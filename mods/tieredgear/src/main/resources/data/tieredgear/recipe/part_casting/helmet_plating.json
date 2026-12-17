@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tieredfoundry"
+    }
+  ],
+  "type": "tieredfoundry:part_casting",
+  "part": "tieredgear:helmet_plating_pattern",
+  "part_type": "tieredgear:helmet_plating",
+  "gear_type": "tieredgear:helmet",
+  "material_count": 5
+}

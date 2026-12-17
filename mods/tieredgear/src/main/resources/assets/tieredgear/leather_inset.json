@@ -1,0 +1,65 @@
+{
+  "texture_size": [
+    64,
+    32
+  ],
+  "boxes": [
+    {
+      "part": "body",
+      "from": [
+        -4,
+        1,
+        -2
+      ],
+      "size": [
+        8,
+        12,
+        4
+      ],
+      "inflate": 0.55,
+      "uv": [
+        16,
+        16
+      ],
+      "mirror": false
+    },
+    {
+      "part": "right_arm",
+      "from": [
+        -3,
+        -2,
+        -2
+      ],
+      "size": [
+        4,
+        12,
+        4
+      ],
+      "inflate": 0.55,
+      "uv": [
+        40,
+        16
+      ],
+      "mirror": false
+    },
+    {
+      "part": "left_arm",
+      "from": [
+        -1,
+        -2,
+        -2
+      ],
+      "size": [
+        4,
+        12,
+        4
+      ],
+      "inflate": 0.55,
+      "uv": [
+        40,
+        16
+      ],
+      "mirror": true
+    }
+  ]
+}

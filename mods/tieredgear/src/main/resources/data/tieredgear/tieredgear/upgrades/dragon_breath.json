@@ -1,0 +1,7 @@
+{
+  "item": {
+    "item": "minecraft:dragon_breath"
+  },
+  "attribute": "tieredgear:lingering",
+  "damage": 0.05
+}

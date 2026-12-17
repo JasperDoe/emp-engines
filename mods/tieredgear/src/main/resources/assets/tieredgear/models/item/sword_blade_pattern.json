@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tieredgear:item/pattern/board",
+    "layer1": "tieredgear:item/pattern/sword_blade"
+  }
+}

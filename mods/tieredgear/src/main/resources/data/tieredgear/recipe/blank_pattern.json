@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LL",
+    "PP"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:stripped_logs"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "tieredgear:blank_pattern",
+    "count": 2
+  }
+}

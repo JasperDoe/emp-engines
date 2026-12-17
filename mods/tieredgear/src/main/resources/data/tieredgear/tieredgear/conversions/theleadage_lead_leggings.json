@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "theleadage"
+    }
+  ],
+  "item": "theleadage:lead_leggings",
+  "gear": "leggings",
+  "head": "tieredgear:lead",
+  "handle": "tieredgear:leather",
+  "binding": "tieredgear:lead"
+}

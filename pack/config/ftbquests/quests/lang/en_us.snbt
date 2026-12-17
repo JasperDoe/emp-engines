@@ -1,7 +1,6 @@
 {
 	chapter.00889DDDFB19D178.title: "The End?"
 	chapter.04E450661F9BFA0B.title: "The Overworld"
-	chapter.0BB94CBE9E4DCDEA.title: "1A · Tools of the Trade"
 	chapter.1995063D8629AC2E.title: "Logistics and Storage"
 	chapter.1DE6F912538C2B8D.title: "The Ruins"
 	chapter.2A2EA75CDDAE7FD0.chapter_subtitle: [
@@ -50,10 +49,14 @@
 		"Run wire between connectors to carry power."
 	]
 	quest.0176064826AAEB2C.title: "Power Transport"
-	quest.03978146AE91F635.quest_desc: [
-		"Repair kits fix tools without losing their levels."
+	quest.01FB4010FFC75B0C.quest_desc: [
+		"Cast an iron pickaxe head and put your first metal pickaxe together at the Tinkering Table."
 	]
-	quest.03978146AE91F635.title: "Repairs"
+	quest.01FB4010FFC75B0C.title: "Ain't It an Iron Pick"
+	quest.0334BAAE6D8F096F.quest_desc: [
+		"Cast armour plates at the foundry and add them to your armour at the Tinkering Table for extra protection."
+	]
+	quest.0334BAAE6D8F096F.title: "Plated Armour"
 	quest.058839B75F56393C.quest_desc: [
 		"Heavy and dense. Used to seal Waterproof Mechanisms."
 	]
@@ -91,6 +94,10 @@
 		"Dungeons are dangerous, but their chests are worth it."
 	]
 	quest.0A2782BBE01CF4BF.title: "Dungeons"
+	quest.0A4F77B2D4E3CF5C.quest_desc: [
+		"To craft more advanced parts, you'll first need patterns. Lay Blank Patterns out in a crafting grid to make a pattern for one part. Three in a row make a Pickaxe Head Pattern, and EMI shows the shapes for the rest."
+	]
+	quest.0A4F77B2D4E3CF5C.title: "Patterns"
 	quest.0B081FDB76790D78.quest_desc: [
 		"Alloy brass in the foundry."
 	]
@@ -105,10 +112,6 @@
 		"&7Unlocks: Empty Blaze Burner, Blaze Burner&r"
 	]
 	quest.0C7840842BB786B2.title: "Blaze Burners"
-	quest.0D91295385AB0271.quest_desc: [
-		"Cave generation has been revamped with bigger, more interconnected caves. Have fun!"
-	]
-	quest.0D91295385AB0271.title: "Spelunking"
 	quest.0E4BAF59A945B91B.quest_desc: [
 		"Carry items along chains between machines."
 	]
@@ -164,10 +167,6 @@
 		"Research Vessels, then assemble blocks into something that moves as one."
 	]
 	quest.13BF8A3B3E2EADB7.title: "Moving Around"
-	quest.13D1F8472AA662C8.quest_desc: [
-		"Swords and other weapons are built the same way as tools."
-	]
-	quest.13D1F8472AA662C8.title: "Offensive Tools"
 	quest.14A45BBBA8330BF3.quest_desc: [
 		"A bigger, hotter foundry."
 	]
@@ -186,6 +185,10 @@
 		"&7Unlocks: Waterproof Mechanism, Waterproof Casing, Fluid Pipe, Mechanical Pump, Fluid Tank, Fluid Valve, Spout, Item Drain, Low Heat Mechanism&r"
 	]
 	quest.162BB17DC4A36E53.title: "Fluid Handling"
+	quest.166582469E86C640.quest_desc: [
+		"As well as the Melter, you'll need a Foundry Tap and either a cauldron or a Casting Table to cast items."
+	]
+	quest.166582469E86C640.title: "Casting"
 	quest.175B00C2E961FB56.quest_desc: [
 		"Charge materials with electricity for late-game parts."
 	]
@@ -193,7 +196,7 @@
 	quest.1769D683F9724BA9.quest_desc: [
 		"Research how research works, proper tools for hand-crafting parts, and a melter for casting your first metal tools."
 		""
-		"&7Unlocks: Hammer, Saw, Knife, Melter, Solid Fuel Heater, Foundry Tap, Casting Table, casts&r"
+		"&7Unlocks: Tinkering Table, Hammer, Saw, Knife, Melter, Solid Fuel Heater, Foundry Tap, Casting Table, casts&r"
 	]
 	quest.1769D683F9724BA9.title: "Proper Tools"
 	quest.19F0A7762C0D0B57.quest_desc: [
@@ -218,10 +221,6 @@
 		"Coming in a later update."
 	]
 	quest.1C3BABD5ACEFA1C1.title: "Drones"
-	quest.1CBAF5AE1B5FD676.quest_desc: [
-		"Flattens ingots into sheets and grinds them into dust."
-	]
-	quest.1CBAF5AE1B5FD676.title: "Hammers"
 	quest.1D408503336B6F94.quest_desc: [
 		"Set an exact speed."
 	]
@@ -251,7 +250,7 @@
 	quest.1EC990F0B236E3A2.title: "Hotter Is Better"
 	quest.1EE62545C7AC3716.quest_desc: [
 		"Make a hammer."
-		"Hammers, saws and knives are used to hand-craft early parts, and are better at harvesting their own resources. Check 1A for more info."
+		"Hammers, saws and knives are used to hand-craft early parts, and are better at harvesting their own resources."
 	]
 	quest.1EE62545C7AC3716.title: "Hammertime"
 	quest.1F1BECC5ED897CED.quest_desc: [
@@ -265,6 +264,12 @@
 	]
 	quest.2013A11A9D7C490D.quest_subtitle: "To be designed"
 	quest.2013A11A9D7C490D.title: "Exotic Age (WIP)"
+	quest.210E0C02225B900C.quest_desc: [
+		"The Melter is an upgrade to the furnace. Instead of smelting ores into ingots, it melts them into molten metal, giving a 50% bonus, and lets you cast metal straight into parts. Place it on a Solid Fuel Heater."
+		""
+		"Hold W to ponder for more info."
+	]
+	quest.210E0C02225B900C.title: "Melter"
 	quest.221F579A4CAEE21B.quest_desc: [
 		"Feed burners with liquid fuel through a pipe."
 	]
@@ -274,7 +279,7 @@
 	]
 	quest.2251A18945B19799.title: "Brass Casing"
 	quest.22FF3A9860B4762D.quest_desc: [
-		"Research Proper Tools."
+		"Research Proper Tools. It unlocks patterns, the Tinkering Table and the Melter."
 	]
 	quest.22FF3A9860B4762D.title: "The First of Many"
 	quest.23719768D73F558A.quest_desc: [
@@ -327,10 +332,6 @@
 		"pour gold on it to repair "
 	]
 	quest.293881800C2C2DC8.title: "Broken Key "
-	quest.29A19E3D00574916.quest_desc: [
-		"Cuts food and plants."
-	]
-	quest.29A19E3D00574916.title: "Knives"
 	quest.2B356581CCFBDEF7.quest_desc: [
 		"Old ruins and dungeons are scattered across the world."
 	]
@@ -343,10 +344,6 @@
 		"Washes, smelts and smokes whole stacks of items."
 	]
 	quest.2BB83334E0238CD3.title: "Fans"
-	quest.2BE101F60B4D6FB7.quest_desc: [
-		"Three hand tools used in crafting, which also work as better harvesting tools."
-	]
-	quest.2BE101F60B4D6FB7.title: "Utility Tools"
 	quest.2BE747F907269C6D.quest_desc: [
 		"Research setting gems into gear and improving them."
 		""
@@ -372,7 +369,7 @@
 	]
 	quest.2FC10E6C1EBC1D5E.title: "Infinite Resources?"
 	quest.306AF6786B773453.quest_desc: [
-		"The Research Table is key to this modpack's progression. It consumes items, XP and Blueprint Paper to learn new crafting recipes."
+		"The Research Table is key to this modpack's progression. Craft one from paper and planks. It uses items, XP and paper to learn new crafting recipes."
 	]
 	quest.306AF6786B773453.title: "Research Table"
 	quest.3173CC340AB0D87C.quest_desc: [
@@ -397,6 +394,10 @@
 		"&7Unlocks: Tier 3 Foundry (not built yet)&r"
 	]
 	quest.349471D186200FFB.title: "Tier 3 Foundry (WIP)"
+	quest.34C7F78D2E836C0E.quest_desc: [
+		"Put a part pattern on a Casting Table, then click it with sand to make a sand cast. It breaks after one pour. To make a reusable gold cast, cast gold over the pattern instead."
+	]
+	quest.34C7F78D2E836C0E.title: "Part Casts"
 	quest.34E6C7034631907D.quest_desc: [
 		"Research better feet for walkers."
 		""
@@ -556,10 +557,6 @@
 		"Brass plates add more space again."
 	]
 	quest.4554DA4FFAC8DBA0.title: "Brass Tier"
-	quest.458A004AAFEC1B4B.quest_desc: [
-		"Andesite is the base of your first machines. Collect plenty."
-	]
-	quest.458A004AAFEC1B4B.title: "Rock and Andesite"
 	quest.47AA8AEC05A84C65.quest_desc: [
 		"Move bulk goods between bases by rail."
 	]
@@ -594,18 +591,6 @@
 		"&7Unlocks: machine-made gems&r"
 	]
 	quest.4B939448DD719B85.title: "Industrialised Magic"
-	quest.4C3C3AFCFBBE3874.quest_desc: [
-		"Raiders sometimes attack in organised groups. Build a base and set your spawn with a bed."
-	]
-	quest.4C3C3AFCFBBE3874.title: "Finding Shelter"
-	quest.4C5E2ED0C2AA5D34.quest_desc: [
-		"Iron, copper and zinc are basic ores you will need for most of the game."
-	]
-	quest.4C5E2ED0C2AA5D34.title: "Common Ores"
-	quest.4C6493CDBC54B693.quest_desc: [
-		"To craft metal tools and armour, you'll need to cast molten metal. In the first age, you'll need a Melter to do that."
-	]
-	quest.4C6493CDBC54B693.title: "Basic Metallurgy"
 	quest.4E1A480D6D93D9C8.quest_desc: [
 		"Fill envelopes with hot air to lift your ship."
 	]
@@ -630,6 +615,10 @@
 		"Turns rotation into electricity."
 	]
 	quest.514E69678633A3D7.title: "Alternator"
+	quest.52BE048A512E058C.quest_desc: [
+		"The beginning of your journey."
+	]
+	quest.52BE048A512E058C.title: "Genesis"
 	quest.53CBAFDC42CDC6ED.quest_desc: [
 		"Research propellers that aim and balance themselves."
 		""
@@ -687,7 +676,6 @@
 		"&7Unlocks: Lava Heater&r"
 	]
 	quest.5EBD213FB8A31B12.title: "Lava Heater"
-	quest.5F45161C50B00B9D.title: "Navigation"
 	quest.5F9C9E4C15415B45.quest_desc: [
 		"Research moving items between machines."
 		""
@@ -695,9 +683,9 @@
 	]
 	quest.5F9C9E4C15415B45.title: "Mechanical Arm"
 	quest.608E850B2C5027E4.quest_desc: [
-		"Research is written onto Blueprint Paper. Each research uses one sheet."
+		"Many tricky items have alternative recipes. For example, you can make paper from the bark you get by stripping logs."
 	]
-	quest.608E850B2C5027E4.title: "Blueprints"
+	quest.608E850B2C5027E4.title: "Alternative Recipes"
 	quest.60A80210A10F2F77.quest_desc: [
 		"Needed for electric machines and research."
 	]
@@ -732,6 +720,10 @@
 		"Mixed with copper to make brass."
 	]
 	quest.62843A1AE3E16CDB.title: "Zinc"
+	quest.62B1836F970AA6F2.quest_desc: [
+		"Put a pattern in the centre slot and material in the slots around it to make a part. Put a tool in the centre to repair it or swap its parts."
+	]
+	quest.62B1836F970AA6F2.title: "Tinkering Table"
 	quest.62C3E3177AAB48D1.quest_desc: [
 		"Research rotation and your first automation."
 		""
@@ -784,6 +776,10 @@
 		"&7Unlocks: Steam Engine&r"
 	]
 	quest.65D53B3B03BA4D86.title: "Steam Power"
+	quest.6615063EAEFD54C3.quest_desc: [
+		"Research the Andesite Age to unlock rotation and your first machines."
+	]
+	quest.6615063EAEFD54C3.title: "The Andesite Age"
 	quest.662206E1EF945115.quest_desc: [
 		"Hotter than solid fuel, and never needs restocking."
 	]
@@ -796,18 +792,14 @@
 		"Drills a vein forever, as long as it has power and a drill head."
 	]
 	quest.6685A062C307608A.title: "Drilling Machine"
-	quest.6865CE04CFAF151F.quest_desc: [
-		"Cuts wood for the Andesite Mechanism."
-	]
-	quest.6865CE04CFAF151F.title: "Saws"
 	quest.689562B73BFAEDE9.quest_desc: [
 		"Research Basic Propulsion. A propeller bearing turns rotation into thrust."
 	]
 	quest.689562B73BFAEDE9.title: "Propellers"
 	quest.68AD8C3D37BA15E0.quest_desc: [
-		"There's an incentive to keep your beginner tools in this pack! Every tool levels up, improving its base stats, and has interchangeable parts."
+		"Wooden and stone tools are crafted as normal. Later, the Tinkering Table builds tools from parts. Those tools level up as you use them, and you can repair them or swap their parts."
 	]
-	quest.68AD8C3D37BA15E0.title: "Tools and You"
+	quest.68AD8C3D37BA15E0.title: "Basic Tools"
 	quest.69A0405431F3BFBD.quest_desc: [
 		"Research drilling a vein for good."
 		""
@@ -819,9 +811,9 @@
 	]
 	quest.6A23DED757A97E73.title: "Mysticism"
 	quest.6B7A803E1A78E564.quest_desc: [
-		"Crimson iron, a tough metal for better tools."
+		"Cinder iron, a tough Nether metal for better tools. Wear a wool lining before you pick it up."
 	]
-	quest.6B7A803E1A78E564.title: "Not Quite Iron, Not Quite Crimson"
+	quest.6B7A803E1A78E564.title: "Hot to the Touch"
 	quest.6BAD394034393EDD.quest_desc: [
 		"Unlock the gate and step through."
 	]
@@ -835,6 +827,10 @@
 		"Gems drop from tougher enemies once your world tier rises."
 	]
 	quest.6D50C4A883AA39C9.title: "Gems"
+	quest.6EDC626762B22B81.quest_desc: [
+		"At first you can only craft basic armour: chainmail, leather and wool."
+	]
+	quest.6EDC626762B22B81.title: "Basic Armour"
 	quest.702C66D4DE84BF23.quest_desc: [
 		"A hand that uses"
 	]
@@ -853,10 +849,6 @@
 		"Research Fluid Handling to move liquids around."
 	]
 	quest.720221F9FDCCF75C.title: "Fluid Handling"
-	quest.722DA59605CE936D.quest_desc: [
-		"Tools are built from a head, a rod and other parts. Better materials make better tools."
-	]
-	quest.722DA59605CE936D.title: "Advanced Tools"
 	quest.724FA840C63F74A9.quest_desc: [
 		"There is more than one way to play."
 		""
@@ -865,10 +857,6 @@
 		"Rather stay put? Build railways, pipelines and logistics that bring resources to you."
 	]
 	quest.724FA840C63F74A9.title: "Play It Your Way"
-	quest.74DA593F38F448C5.quest_desc: [
-		"A full melting setup needs a Melter, a Solid Fuel Heater, a Foundry Tap and a Casting Table."
-	]
-	quest.74DA593F38F448C5.title: "Melter"
 	quest.758ECC98A01B013B.quest_desc: [
 		"Needed to research the Age of Metallurgy."
 	]

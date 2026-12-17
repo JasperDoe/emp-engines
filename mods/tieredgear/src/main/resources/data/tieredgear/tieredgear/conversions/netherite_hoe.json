@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:netherite_hoe",
+  "gear": "hoe",
+  "head": "tieredgear:netherite",
+  "handle": "tieredgear:wood",
+  "binding": "tieredgear:string"
+}

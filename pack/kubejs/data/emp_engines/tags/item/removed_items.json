@@ -373,35 +373,7 @@
       "required": false
     },
     {
-      "id": "silentgear:crude_mixer",
-      "required": false
-    },
-    {
-      "id": "silentgear:elytra",
-      "required": false
-    },
-    {
-      "id": "silentgear:elytra_blueprint",
-      "required": false
-    },
-    {
-      "id": "silentgear:elytra_template",
-      "required": false
-    },
-    {
-      "id": "silentgear:elytra_wings",
-      "required": false
-    },
-    {
-      "id": "silentgear:metal_press",
-      "required": false
-    },
-    {
-      "id": "silentgear:sheet_metal",
-      "required": false
-    },
-    {
-      "id": "silentgear:super_mixer",
+      "id": "minecraft:netherite_upgrade_smithing_template",
       "required": false
     }
   ]

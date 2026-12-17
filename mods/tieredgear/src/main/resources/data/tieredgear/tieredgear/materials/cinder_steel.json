@@ -1,0 +1,50 @@
+{
+  "item": {
+    "tag": "c:ingots/cinder_steel"
+  },
+  "color": "#8E2F2A",
+  "attributes": [
+    "tieredgear:rending",
+    "tieredgear:crushing"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_diamond_tool",
+    "durability": 900,
+    "mining_speed": 7.5,
+    "damage": 3
+  },
+  "handle": {
+    "durability": 1.4
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 1000,
+      "draw_power": 1.25,
+      "draw_time": 1.2
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 3.0
+  },
+  "armour": {
+    "plates": {
+      "armour": 20,
+      "durability": 28,
+      "toughness": 5,
+      "worn": {
+        "texture": "minecraft:iron",
+        "tint": false,
+        "palette": {
+          "source": "tieredgear:textures/item/cinder_steel_ingot.png",
+          "trim": 1
+        }
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

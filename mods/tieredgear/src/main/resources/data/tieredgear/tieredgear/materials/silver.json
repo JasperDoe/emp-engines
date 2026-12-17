@@ -1,0 +1,48 @@
+{
+  "item": {
+    "tag": "c:ingots/silver"
+  },
+  "color": "#B7DFDD",
+  "attributes": [
+    "tieredgear:precious"
+  ],
+  "castable": true,
+  "head": {
+    "incorrect_for": "minecraft:incorrect_for_iron_tool",
+    "durability": 200,
+    "mining_speed": 7,
+    "damage": 2
+  },
+  "handle": {
+    "durability": 1.2
+  },
+  "binding": true,
+  "bow": {
+    "limbs": {
+      "durability": 450,
+      "draw_power": 1.1,
+      "draw_time": 1.0
+    },
+    "string": {
+      "draw_speed": 0.05,
+      "accuracy": 0.05
+    },
+    "grip": true
+  },
+  "arrow": {
+    "head": 2.4
+  },
+  "armour": {
+    "plates": {
+      "armour": 15,
+      "durability": 12,
+      "worn": {
+        "texture": "thesilverage:silver",
+        "tint": false
+      }
+    },
+    "rivets": {
+      "durability": 1.1
+    }
+  }
+}

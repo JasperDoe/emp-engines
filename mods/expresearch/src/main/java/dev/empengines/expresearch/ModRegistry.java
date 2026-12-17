@@ -40,7 +40,7 @@ public final class ModRegistry {
     public static final DeferredItem<BlockItem> RESEARCH_TABLE_ITEM = ITEMS.registerSimpleBlockItem(RESEARCH_TABLE);
 
     /** What goes in the Research Table's input slot (one is used per research): item tag expresearch:research_blueprints,
-     *  filled by the pack (Silent Gear's Blueprint Paper). */
+     *  which holds plain paper by default (the table's recipe uses it too); packs can add more. */
     public static final TagKey<Item> RESEARCH_BLUEPRINTS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(ExpResearch.MODID, "research_blueprints"));
     public static final DeferredItem<ResearchedBlueprintItem> RESEARCHED_BLUEPRINT = ITEMS.register("researched_blueprint",

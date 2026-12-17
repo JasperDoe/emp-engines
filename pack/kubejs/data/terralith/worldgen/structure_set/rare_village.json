@@ -18,7 +18,7 @@
     },
     "spacing": 46,
     "separation": 18,
-    "frequency": 0.7,
+    "frequency": 0.35,
     "frequency_reduction_method": "default"
   }
 }

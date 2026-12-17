@@ -1,12 +1,12 @@
 name = "Empyrean Engines"
 author = "Jasper"
-version = "0.0.2"
+version = "0.2.5"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "50180feda0892292ee20afaa6f0930d281f1d636b794fcdccadfa3ac74aa7455"
+hash = "dce9a10cba645ea31d3ce61b401c7ee33bbb4cc88ba19c868eadfede8f4fbd06"
 
 [versions]
 minecraft = "1.21.1"

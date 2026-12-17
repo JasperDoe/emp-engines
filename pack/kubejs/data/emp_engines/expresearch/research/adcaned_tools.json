@@ -2,7 +2,7 @@
   "category": "emp_engines:research",
   "title": "Proper Tools",
   "description": "Research how research works, proper tools for hand-crafting parts, and a melter for casting your first metal tools.",
-  "icon": "silentgear:hammer",
+  "icon": "tieredgear:hammer",
   "x": 0,
   "y": 4,
   "parents": [],

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "tieredgear:eclipse_steel_nugget"
+    }
+  },
+  "result": {
+    "id": "tieredgear:eclipse_steel_ingot"
+  }
+}

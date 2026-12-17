@@ -1,0 +1,13 @@
+{
+  "item": {
+    "item": "minecraft:flint"
+  },
+  "color": "#4A4A4F",
+  "attributes": [
+    "tieredgear:jagged",
+    "tieredgear:striking"
+  ],
+  "arrow": {
+    "head": 2.0
+  }
+}

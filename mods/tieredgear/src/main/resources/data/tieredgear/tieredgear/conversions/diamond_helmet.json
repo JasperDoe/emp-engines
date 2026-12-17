@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:diamond_helmet",
+  "gear": "helmet",
+  "head": "tieredgear:diamond",
+  "handle": "tieredgear:leather",
+  "binding": "tieredgear:iron"
+}

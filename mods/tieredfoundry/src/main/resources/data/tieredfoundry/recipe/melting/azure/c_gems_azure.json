@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tieredgear"
+    }
+  ],
+  "type": "tieredfoundry:melting",
+  "ingredient": {
+    "tag": "c:gems/azure"
+  },
+  "result": {
+    "id": "tieredfoundry:molten_azure",
+    "amount": 100
+  },
+  "temperature": 1600
+}

@@ -1,0 +1,7 @@
+{
+  "item": "minecraft:netherite_chestplate",
+  "gear": "chestplate",
+  "head": "tieredgear:netherite",
+  "handle": "tieredgear:leather",
+  "binding": "tieredgear:netherite"
+}

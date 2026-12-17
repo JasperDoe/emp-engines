@@ -374,7 +374,7 @@ public final class BloodMoon {
         double threat = PlayerTier.threat(p);
         return Component.literal(moon + "\n").withStyle(ChatFormatting.RED)
                 .append(Component.literal("World tier: ").withStyle(ChatFormatting.GRAY)).append(PlayerTier.name(tier))
-                .append(Component.literal(String.format("  (threat %.2f, %d waves, gear up to level %d, %.1f h played)\n", threat, RaidMobs.wavesFor(threat), PlayerTier.levelCap(p), PlayerTier.hours(p))).withStyle(ChatFormatting.GRAY))
+                .append(Component.literal(String.format("  (threat %.2f, %d waves, %.1f h played)\n", threat, RaidMobs.wavesFor(threat), PlayerTier.hours(p))).withStyle(ChatFormatting.GRAY))
                 .append(PlayerTier.nextGoal(p).copy().withStyle(ChatFormatting.DARK_GRAY));
     }
 

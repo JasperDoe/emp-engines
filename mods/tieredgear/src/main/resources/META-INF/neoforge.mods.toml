@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved (placeholder textures from Silent Gear and Tinkers' Construct, MIT, see LICENSE-placeholders.txt)"
+
+[[mods]]
+modId="tieredgear"
+version="0.1.0"
+displayName="Tiered Gear"
+credits="Placeholder part, tool and pattern textures from Silent Gear by SilentChaos512 (MIT). Placeholder table textures and model from Tinkers' Construct by SlimeKnights (MIT)."
+description='''Three-part tools that look and play like vanilla: a head, a handle and a binding, each giving its material's attribute. Patterns for non-metal parts, foundry casting for metals, a Tinkering Table to assemble, swap, repair and upgrade, gear levels, and a Smithing Journal your team fills in by recording materials.'''
+
+[[dependencies.tieredgear]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tieredgear]]
+modId="tieredfoundry"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.tieredgear]]
+modId="ftbteams"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.tieredgear]]
+modId="create"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
