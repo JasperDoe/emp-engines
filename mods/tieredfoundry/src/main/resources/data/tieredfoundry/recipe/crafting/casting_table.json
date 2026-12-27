@@ -3,15 +3,15 @@
   "category": "misc",
   "pattern": [
     "PPP",
-    "G G",
-    "G G"
+    "I I",
+    "I I"
   ],
   "key": {
     "P": {
       "tag": "c:plates/iron"
     },
-    "G": {
-      "item": "create:metal_girder"
+    "I": {
+      "tag": "c:ingots/iron"
     }
   },
   "result": {

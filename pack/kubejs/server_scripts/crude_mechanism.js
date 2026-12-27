@@ -39,4 +39,12 @@ ServerEvents.recipes(event => {
   event.shapeless('create:golden_sheet', ['#c:ingots/gold', '#c:ingots/gold', '#c:tools/hammer'])
     .damageIngredient('#c:tools/hammer', 1)
     .id('emp_engines:golden_sheet_by_hammer')
+
+  // iron and brass sheets the same way: two ingots of the metal, by tag, and any hammer
+  const SHEETS = { iron: 'create:iron_sheet', brass: 'create:brass_sheet' }
+  Object.keys(SHEETS).forEach(metal => {
+    event.shapeless(SHEETS[metal], ['#c:ingots/' + metal, '#c:ingots/' + metal, '#c:tools/hammer'])
+      .damageIngredient('#c:tools/hammer', 1)
+      .id('emp_engines:' + metal + '_sheet_by_hammer')
+  })
 })

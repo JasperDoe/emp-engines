@@ -55,7 +55,6 @@
 		{
 			dependencies: [
 				"28EFE6167F48C828"
-				"4FDCCE646309041B"
 			]
 			hide_until_deps_visible: true
 			icon: {
@@ -92,45 +91,6 @@
 			]
 			x: 5.0d
 			y: 2.5d
-		}
-		{
-			dependencies: [
-				"23A9DE9294E67789"
-			]
-			hide_until_deps_visible: true
-			icon: {
-				count: 1
-				id: "tieredfoundry:casting_table"
-			}
-			id: "4FDCCE646309041B"
-			rewards: [
-				{
-					id: "0399EC05985E6A4C"
-					type: "xp"
-					xp: 20
-				}
-			]
-			shape: "circle"
-			tasks: [
-				{
-					id: "6778458AE7EF0659"
-					item: {
-						count: 1
-						id: "tieredfoundry:casting_table"
-					}
-					type: "item"
-				}
-				{
-					id: "176D8F5CA17473D7"
-					item: {
-						count: 1
-						id: "tieredfoundry:foundry_tap"
-					}
-					type: "item"
-				}
-			]
-			x: 5.0d
-			y: 0.0d
 		}
 		{
 			dependencies: [

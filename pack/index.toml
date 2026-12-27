@@ -54,11 +54,11 @@ hash = "d5e73ba9bf1e08444aa953d510b87bdbfc247bc5fc5e89295588fe763d821f65"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1_5_metal_works.snbt"
-hash = "6406eb1cc9f33b3252fcfbe956024ec7180e27425538e9b0973c39194d2b55f2"
+hash = "2eeaa93b89048d6ff413f2498b9be03d4510ef9a7f866347cd22f5714eb7f032"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1_age_of_andesite.snbt"
-hash = "d7eb329e0da2faca946b2e0ccc7c244c3d1a7bf2bc4af23a449c94f9485df821"
+hash = "ac0615c1a15df939211a3db72e499bdf4622d17dc9eb45a18f1bc824421d1f92"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2a.snbt"
@@ -150,7 +150,7 @@ hash = "4cb9e0a02ee096dc5985f9809ee77054998044d28a1d1aead24736b7758d760b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "7b41c200b0a9a77ff5843fe3d5f669b02e991b91902e266e3697b5bf2e37ae20"
+hash = "44cfa3dc8d9969a430ed5f2088e6294bfe955fcd816ba71274116e2977a15354"
 
 [[files]]
 file = "config/iris.properties"
@@ -3422,7 +3422,7 @@ hash = "712c310dbc6b99677aa2e5e1c1603eeaba6e3bee67914670419d96babc0d7352"
 
 [[files]]
 file = "kubejs/server_scripts/crude_mechanism.js"
-hash = "8dd1f3ac6f1a1eee6bbf8059876952f74a9f28a7c211f270c9db204b2bab7dcb"
+hash = "0e1d8978a4d282f7cc8e593111d26b5d22f0c5cb1614cffa0194ddc2b3b7afe9"
 
 [[files]]
 file = "kubejs/server_scripts/dusts.js"
@@ -3481,7 +3481,7 @@ metafile = true
 
 [[files]]
 file = "mods/almostunified.pw.toml"
-hash = "3805fe2877cffdae5e7bf74d85069a2535daa39a0f3ed766755be49294a07680"
+hash = "46e19e170a2d2f107f22bd939df9f90d25f5a4e1716b4e14f8fe65d518f0d0c8"
 metafile = true
 
 [[files]]
@@ -4126,7 +4126,7 @@ metafile = true
 
 [[files]]
 file = "mods/tieredfoundry-0.1.0.jar"
-hash = "7dca4ce2ca1cc4bee358c4c3c0e99f245592efdaf272bb87a72a6991ec2b1f09"
+hash = "cea65e5b72aee91c999d1273026a9045fa8edd57471a0e6557cb80bc65369290"
 
 [[files]]
 file = "mods/tieredgear-0.1.0.jar"

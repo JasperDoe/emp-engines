@@ -377,7 +377,7 @@
 	]
 	quest.3173CC340AB0D87C.title: "Netherite Magnets"
 	quest.3325865A61DD22DF.quest_desc: [
-		"Flattens ingots into sheets."
+		"How de-pressing"
 	]
 	quest.3325865A61DD22DF.title: "Press"
 	quest.33DE5BCDF529F157.quest_desc: [
@@ -395,7 +395,7 @@
 	]
 	quest.349471D186200FFB.title: "Tier 3 Foundry (WIP)"
 	quest.34C7F78D2E836C0E.quest_desc: [
-		"Put a part pattern on a Casting Table, then click it with sand to make a sand cast. It breaks after one pour. To make a reusable gold cast, cast gold over the pattern instead."
+		"Put a tool part on a Casting Table, then click it with sand to make a sand cast. It breaks after one pour. To make a reusable gold cast, cast gold over the pattern instead, although this will destrot the part."
 	]
 	quest.34C7F78D2E836C0E.title: "Part Casts"
 	quest.34E6C7034631907D.quest_desc: [
@@ -599,12 +599,6 @@
 		"Rods hold the fuel inside the reactor."
 	]
 	quest.4E999A425ABCC30B.title: "Reactor Rods"
-	quest.4FDCCE646309041B.quest_desc: [
-		"To make casts, put a item with the same shape on the casting table and either pour gold or right click with sand to make a mold. "
-		""
-		"Pour molten metal into casts to make ingots, plates and more."
-	]
-	quest.4FDCCE646309041B.title: "Casting Equipment"
 	quest.50C3BE6F38A1B6FF.quest_desc: [
 		"Research the enchanting table."
 		""
@@ -616,9 +610,15 @@
 	]
 	quest.514E69678633A3D7.title: "Alternator"
 	quest.52BE048A512E058C.quest_desc: [
-		"The beginning of your journey."
+		"ough."
 	]
 	quest.52BE048A512E058C.title: "Genesis"
+	quest.5370BC4AE2DA3369.quest_desc: [
+		"A more efficient way to craft andesite alloy is mixing nuggets and andesite in a basin, giving you a 1:2 ratio instead of 1:1. "
+		""
+		"There are many more recipes that unlock more efficient production, so keep a look out for them."
+	]
+	quest.5370BC4AE2DA3369.title: "efficeint!"
 	quest.53CBAFDC42CDC6ED.quest_desc: [
 		"Research propellers that aim and balance themselves."
 		""
@@ -627,7 +627,7 @@
 	quest.53CBAFDC42CDC6ED.title: "Advanced Propellers"
 	quest.53E2C4787D6FC050.quest_desc: [
 		"Apply an Andesite Mechanism to a stripped log."
-		"Every basic machine is built on one."
+		"Every basic machine is built with one, so again automation is encouraged."
 	]
 	quest.53E2C4787D6FC050.title: "Andesite Machine Casing"
 	quest.5546A672A86D4F65.quest_desc: [
@@ -832,7 +832,7 @@
 	]
 	quest.6EDC626762B22B81.title: "Basic Armour"
 	quest.702C66D4DE84BF23.quest_desc: [
-		"A hand that uses"
+		"A machine that can automate right and left clicking, as well as used in production line recopies. Useful for autoamtion and adnaced crafting"
 	]
 	quest.702C66D4DE84BF23.title: "Deployer"
 	quest.704EB8EF8E2BBB3E.quest_desc: [
