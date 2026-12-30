@@ -81,7 +81,7 @@
 			hide_until_deps_visible: true
 			icon: {
 				count: 1
-				id: "apotheosis:sigil_of_socketing"
+				id: "minecraft:smithing_table"
 			}
 			id: "7E16B7A96474990C"
 			rewards: [
@@ -94,12 +94,14 @@
 			shape: "circle"
 			tasks: [
 				{
-					id: "47268D595DB0557F"
-					item: {
+					advancement: "emp_engines:quests/socketed_gear"
+					criterion: ""
+					icon: {
 						count: 1
-						id: "apotheosis:sigil_of_socketing"
+						id: "apotheosis:gem"
 					}
-					type: "item"
+					id: "47268D595DB0557F"
+					type: "advancement"
 				}
 			]
 			x: 5.0d
@@ -185,14 +187,10 @@
 			shape: "circle"
 			tasks: [
 				{
-					id: "5DEBEEB116899A01"
+					id: "52386418B359921C"
 					stage: "emp_engines:myticsinm"
 					team_stage: false
 					type: "gamestage"
-				}
-				{
-					id: "52386418B359921C"
-					type: "checkmark"
 				}
 			]
 			x: 5.0d
@@ -250,7 +248,9 @@
 			tasks: [
 				{
 					id: "78AEEC0EFF753158"
-					type: "checkmark"
+					stage: "emp_engines:research_gem_cutting"
+					team_stage: false
+					type: "gamestage"
 				}
 			]
 			x: 2.0d

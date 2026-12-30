@@ -1,0 +1,78 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "sophisticatedcore:item_enabled",
+      "itemRegistryName": "sophisticatedbackpacks:tool_swapper_upgrade"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "type": "neoforge:components",
+      "items": "tieredgear:axe",
+      "components": {
+        "tieredgear:parts": {
+          "head": "tieredgear:wood",
+          "handle": "tieredgear:wood",
+          "binding": "tieredgear:wood"
+        }
+      },
+      "strict": false
+    },
+    "B": {
+      "item": "sophisticatedbackpacks:upgrade_base"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "type": "neoforge:components",
+      "items": "tieredgear:pickaxe",
+      "components": {
+        "tieredgear:parts": {
+          "head": "tieredgear:wood",
+          "handle": "tieredgear:wood",
+          "binding": "tieredgear:wood"
+        }
+      },
+      "strict": false
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "type": "neoforge:components",
+      "items": "tieredgear:shovel",
+      "components": {
+        "tieredgear:parts": {
+          "head": "tieredgear:wood",
+          "handle": "tieredgear:wood",
+          "binding": "tieredgear:wood"
+        }
+      },
+      "strict": false
+    },
+    "W": {
+      "type": "neoforge:components",
+      "items": "tieredgear:sword",
+      "components": {
+        "tieredgear:parts": {
+          "head": "tieredgear:wood",
+          "handle": "tieredgear:wood",
+          "binding": "tieredgear:wood"
+        }
+      },
+      "strict": false
+    }
+  },
+  "pattern": [
+    "RWR",
+    "PBA",
+    "ISI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "sophisticatedbackpacks:tool_swapper_upgrade"
+  }
+}

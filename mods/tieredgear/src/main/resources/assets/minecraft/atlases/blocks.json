@@ -2,6 +2,13 @@
   "sources": [
     {
       "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/wool_helmet",
+      "base": "minecraft:item/iron_helmet",
+      "palette": "tieredgear:knit/wool",
+      "tile": true
+    },
+    {
+      "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/helmet/plates_copper",
       "base": "minecraft:item/iron_helmet",
       "palette": "minecraft:item/copper_ingot",
@@ -39,29 +46,36 @@
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/helmet/plates_cinder_iron",
       "base": "minecraft:item/iron_helmet",
-      "palette": "tieredgear:item/cinder_iron_ingot",
-      "trim": 1
+      "palette": "tieredgear:palette/cinder_iron_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/helmet/plates_cinder_steel",
-      "base": "minecraft:item/iron_helmet",
-      "palette": "tieredgear:item/cinder_steel_ingot",
-      "trim": 1
+      "base": "minecraft:item/netherite_helmet",
+      "palette": "tieredgear:palette/cinder_steel_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/helmet/plates_azure_electrum",
       "base": "minecraft:item/iron_helmet",
-      "palette": "tieredgear:item/azure_electrum_ingot",
-      "trim": 1
+      "palette": "tieredgear:palette/azure_electrum_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/helmet/plates_eclipse_steel",
-      "base": "minecraft:item/iron_helmet",
-      "palette": "tieredgear:item/eclipse_steel_ingot",
-      "trim": 1
+      "base": "minecraft:item/netherite_helmet",
+      "palette": "tieredgear:palette/eclipse_steel_icon",
+      "trim": 0
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/wool_chestplate",
+      "base": "minecraft:item/iron_chestplate",
+      "palette": "tieredgear:knit/wool",
+      "tile": true
     },
     {
       "type": "tieredgear:recoloured",
@@ -102,29 +116,36 @@
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/chestplate/plates_cinder_iron",
       "base": "minecraft:item/iron_chestplate",
-      "palette": "tieredgear:item/cinder_iron_ingot",
-      "trim": 1
+      "palette": "tieredgear:palette/cinder_iron_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/chestplate/plates_cinder_steel",
-      "base": "minecraft:item/iron_chestplate",
-      "palette": "tieredgear:item/cinder_steel_ingot",
-      "trim": 1
+      "base": "minecraft:item/netherite_chestplate",
+      "palette": "tieredgear:palette/cinder_steel_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/chestplate/plates_azure_electrum",
       "base": "minecraft:item/iron_chestplate",
-      "palette": "tieredgear:item/azure_electrum_ingot",
-      "trim": 1
+      "palette": "tieredgear:palette/azure_electrum_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/chestplate/plates_eclipse_steel",
-      "base": "minecraft:item/iron_chestplate",
-      "palette": "tieredgear:item/eclipse_steel_ingot",
-      "trim": 1
+      "base": "minecraft:item/netherite_chestplate",
+      "palette": "tieredgear:palette/eclipse_steel_icon",
+      "trim": 0
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/wool_leggings",
+      "base": "minecraft:item/iron_leggings",
+      "palette": "tieredgear:knit/wool",
+      "tile": true
     },
     {
       "type": "tieredgear:recoloured",
@@ -165,29 +186,36 @@
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/leggings/plates_cinder_iron",
       "base": "minecraft:item/iron_leggings",
-      "palette": "tieredgear:item/cinder_iron_ingot",
-      "trim": 1
+      "palette": "tieredgear:palette/cinder_iron_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/leggings/plates_cinder_steel",
-      "base": "minecraft:item/iron_leggings",
-      "palette": "tieredgear:item/cinder_steel_ingot",
-      "trim": 1
+      "base": "minecraft:item/netherite_leggings",
+      "palette": "tieredgear:palette/cinder_steel_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/leggings/plates_azure_electrum",
       "base": "minecraft:item/iron_leggings",
-      "palette": "tieredgear:item/azure_electrum_ingot",
-      "trim": 1
+      "palette": "tieredgear:palette/azure_electrum_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/leggings/plates_eclipse_steel",
-      "base": "minecraft:item/iron_leggings",
-      "palette": "tieredgear:item/eclipse_steel_ingot",
-      "trim": 1
+      "base": "minecraft:item/netherite_leggings",
+      "palette": "tieredgear:palette/eclipse_steel_icon",
+      "trim": 0
+    },
+    {
+      "type": "tieredgear:recoloured",
+      "sprite": "tieredgear:item/wool_boots",
+      "base": "minecraft:item/iron_boots",
+      "palette": "tieredgear:knit/wool",
+      "tile": true
     },
     {
       "type": "tieredgear:recoloured",
@@ -228,29 +256,29 @@
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/boots/plates_cinder_iron",
       "base": "minecraft:item/iron_boots",
-      "palette": "tieredgear:item/cinder_iron_ingot",
-      "trim": 1
+      "palette": "tieredgear:palette/cinder_iron_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/boots/plates_cinder_steel",
-      "base": "minecraft:item/iron_boots",
-      "palette": "tieredgear:item/cinder_steel_ingot",
-      "trim": 1
+      "base": "minecraft:item/netherite_boots",
+      "palette": "tieredgear:palette/cinder_steel_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/boots/plates_azure_electrum",
       "base": "minecraft:item/iron_boots",
-      "palette": "tieredgear:item/azure_electrum_ingot",
-      "trim": 1
+      "palette": "tieredgear:palette/azure_electrum_icon",
+      "trim": 0
     },
     {
       "type": "tieredgear:recoloured",
       "sprite": "tieredgear:item/boots/plates_eclipse_steel",
-      "base": "minecraft:item/iron_boots",
-      "palette": "tieredgear:item/eclipse_steel_ingot",
-      "trim": 1
+      "base": "minecraft:item/netherite_boots",
+      "palette": "tieredgear:palette/eclipse_steel_icon",
+      "trim": 0
     }
   ]
 }

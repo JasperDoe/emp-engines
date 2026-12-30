@@ -223,7 +223,7 @@
   "emi.tieredfoundry.too_hot": "%s\u00b0C: hotter than any foundry gets",
   "emi.tieredfoundry.brick.1": "Bricks",
   "emi.tieredfoundry.brick.2": "Fire Bricks",
-  "emi.info.tieredfoundry.sand_cast": "Put an ingot, nugget, plate, gem or part pattern on a casting table, then click it with sand: you get the item back and a sand cast that breaks after one pour.",
+  "emi.info.tieredfoundry.sand_cast": "Put an ingot, nugget, plate, gem or finished gear part on a casting table, then click it with sand: you get the item back and a sand cast that breaks after one pour.",
   "emi.info.tieredfoundry.structure1": "Foundry: put the controller in a wall facing out. Behind it, an inside of air up to 7\u00d77 and 8 tall.",
   "emi.info.tieredfoundry.structure2": "Floor under the inside: all heaters (solid fuel or lava). Around it, a ring of bricks; air intakes go in this ring. Walls all round: bricks, Reinforced Foundry Glass, fluid hatches or item hatches. Every corner, top to bottom, is a wall block: Brick Wall (Fire Brick Wall in a fire brick foundry).",
   "emi.info.tieredfoundry.structure3": "One kind of brick throughout. Vanilla bricks: tier 1, any solid fuel heats to 1000\u00b0, up to 1600\u00b0 with Create fans blowing into air intakes. Ores melt to \u00d71.5 at their melting point and +10% per 100\u00b0 hotter, up to \u00d72.",

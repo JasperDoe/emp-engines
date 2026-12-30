@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 /**
  * Replaces Apotheosis' "add sockets" smithing recipe (data/apotheosis/recipe/sigil_add_sockets.json is overridden
  * by the pack to use this type): a Sigil of Socketing in the addition slot, the gear in the base slot, no template.
+ * Sigils can no longer be obtained; this stays so ones players already hold can be used up.
  * Adds one gem socket, once per item. The other sockets come from Tiered Gear levels.
  */
 public final class SigilSocketRecipe implements SmithingRecipe {

@@ -83,14 +83,6 @@
     {
       "id": "tieredgear:arrow_head_pattern",
       "required": false
-    },
-    {
-      "id": "tieredgear:arrow_shaft_pattern",
-      "required": false
-    },
-    {
-      "id": "tieredgear:fletching_pattern",
-      "required": false
     }
   ]
 }

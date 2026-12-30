@@ -139,6 +139,11 @@
 				{
 					id: "1F49A5315E759CBD"
 					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "sophisticatedstorage:base_tier_wooden_storage"
+							}
+						}
 						count: 1
 						id: "sophisticatedstorage:chest"
 					}
@@ -169,6 +174,11 @@
 				{
 					id: "40DA90352E7F5CE6"
 					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/iron_storage"
+							}
+						}
 						count: 1
 						id: "sophisticatedstorage:iron_chest"
 					}
@@ -199,6 +209,11 @@
 				{
 					id: "7049782DCB4D26AC"
 					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/limited_barrels"
+							}
+						}
 						count: 1
 						id: "sophisticatedstorage:limited_barrel_1"
 					}
@@ -229,6 +244,11 @@
 				{
 					id: "27367BC39481B4CE"
 					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/gold_storage"
+							}
+						}
 						count: 1
 						id: "sophisticatedstorage:gold_chest"
 					}
@@ -259,6 +279,11 @@
 				{
 					id: "10FD3EFAEDB3A8EB"
 					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/diamond_storage"
+							}
+						}
 						count: 1
 						id: "sophisticatedstorage:diamond_chest"
 					}
@@ -289,6 +314,11 @@
 				{
 					id: "3D64D51D15086483"
 					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/netherite_storage"
+							}
+						}
 						count: 1
 						id: "sophisticatedstorage:netherite_chest"
 					}

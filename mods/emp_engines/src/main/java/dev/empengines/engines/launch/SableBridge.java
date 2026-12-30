@@ -101,15 +101,6 @@ public final class SableBridge {
         return new Vec3(r.x, r.y, r.z);
     }
 
-    /** Nudges the ship's velocity towards a target (blocks per second), with horizontal damping. */
-    public static void steer(ServerSubLevel ship, double targetY, double horizontalDamping) {
-        RigidBodyHandle handle = RigidBodyHandle.of(ship);
-        if (handle == null || !handle.isValid()) return;
-        Vector3dc v = handle.getLinearVelocity();
-        Vector3d delta = new Vector3d(-v.x() * horizontalDamping, targetY - v.y(), -v.z() * horizontalDamping);
-        handle.addLinearAndAngularVelocity(delta, ZERO);
-    }
-
     public static Quaterniond orientation(ServerSubLevel ship) {
         return new Quaterniond(ship.logicalPose().orientation());
     }
@@ -163,11 +154,6 @@ public final class SableBridge {
     /** The ship an entity is standing on, if any. */
     public static ServerSubLevel shipUnder(Entity e) {
         return Sable.HELPER.getTrackingSubLevel(e) instanceof ServerSubLevel s && !s.isRemoved() ? s : null;
-    }
-
-    /** The ship whose blocks hold this position (positions inside a ship are "plot" positions). */
-    public static ServerSubLevel shipContaining(ServerLevel level, BlockPos pos) {
-        return Sable.HELPER.getContaining(level, pos) instanceof ServerSubLevel s && !s.isRemoved() ? s : null;
     }
 
     /** The block bounds of a ship, in its plot coordinates. */

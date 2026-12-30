@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tieredfoundry:air_duct",
+      "required": false
+    },
+    {
+      "id": "tieredfoundry:lava_heater",
+      "required": false
+    }
+  ]
+}

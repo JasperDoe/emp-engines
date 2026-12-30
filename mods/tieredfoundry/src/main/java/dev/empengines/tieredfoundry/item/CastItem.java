@@ -21,9 +21,9 @@ import java.util.List;
 
 /**
  * A casting table mould. The shape is the {@code tieredfoundry:pattern} component: "ingot", "nugget", "plate", "gem",
- * or "item:&lt;id&gt;" for a gear part pattern. Gold casts are made by pouring molten gold over such an item on a
- * casting table and last forever; sand casts are made by clicking sand onto a table holding the item (the item is
- * given back) and break after one pour.
+ * or "item:&lt;id&gt;" for a gear part pattern. Both are made round an ingot, nugget, plate or gem, or for a gear
+ * part shape round the finished part (not its pattern): gold casts by pouring molten gold over it on a casting table,
+ * and last forever; sand casts by clicking sand onto the table holding it (it is given back), and break after one pour.
  */
 public final class CastItem extends Item {
     public static final List<String> PATTERNS = List.of("ingot", "nugget", "plate", "gem", "ball");
@@ -87,6 +87,20 @@ public final class CastItem extends Item {
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         for (RecipeHolder<PartCastingRecipe> h : level.getRecipeManager().getAllRecipesFor(Registry.PART_CASTING.get())) {
             if (h.value().part().equals(id)) return h.value().pattern();
+        }
+        return null;
+    }
+
+    /**
+     * The shape a cast (sand or gold) is made from: a plain ingot, nugget, plate, gem or ball (by tag), or a finished
+     * gear part, i.e. the part_type of a part casting recipe. A part pattern does not count: the cast is made round the real part.
+     */
+    public static String castPatternFor(Level level, ItemStack stack) {
+        String p = patternFor(stack);
+        if (p != null || stack.isEmpty() || stack.getItem() instanceof CastItem || level == null) return p;
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        for (RecipeHolder<PartCastingRecipe> h : level.getRecipeManager().getAllRecipesFor(Registry.PART_CASTING.get())) {
+            if (h.value().partType().equals(id)) return h.value().pattern();
         }
         return null;
     }

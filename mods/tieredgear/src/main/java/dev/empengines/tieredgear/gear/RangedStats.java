@@ -47,10 +47,6 @@ public final class RangedStats {
         return Math.max(0.1F, base * time / (1 + speed));
     }
 
-    public static int drawTicks(ItemStack bow) {
-        return Math.max(2, Math.round(drawSeconds(bow) * 20));
-    }
-
     /** Draw power multiplier: the limbs', raised by levels. */
     public static float drawPower(ItemStack bow) {
         return limbs(bow).map(GearMaterial.Limbs::drawPower).orElse(1F) * GearStats.statMultiplier(bow);

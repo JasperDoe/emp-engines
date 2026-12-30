@@ -96,13 +96,6 @@ public final class Gallery extends SavedData {
         return BlockPos.containing(p.getX() + 6, y, p.getZ() + 6);
     }
 
-    /** True if the box (plus its outline) is all air. */
-    static boolean clearAir(ServerLevel level, BlockPos origin, Vec3i size) {
-        for (BlockPos q : BlockPos.betweenClosed(origin.offset(-1, -1, -1), origin.offset(size.getX(), size.getY(), size.getZ())))
-            if (!level.getBlockState(q).isAir()) return false;
-        return true;
-    }
-
     void clear(ServerLevel level, String ship) {
         Entry e = entries.remove(ship);
         if (e == null) return;

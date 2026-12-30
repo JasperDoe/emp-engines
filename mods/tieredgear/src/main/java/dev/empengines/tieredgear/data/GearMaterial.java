@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 
@@ -82,9 +83,11 @@ public record GearMaterial(Ingredient item, boolean castable, int color, List<Re
     /**
      * Colours taken from another texture: its opaque colours, darkest to lightest (tinted first, as vanilla tints
      * leather), replace the worn texture's own shades in the same order; {@code trim} drops that many of the darkest and
-     * lightest (an icon's outline and shine). Read from the game at load; nothing copied.
+     * lightest (an icon's outline and shine). With {@code tile} the source (a block texture) is laid over the worn texture
+     * pixel for pixel instead, keeping its shading, so wool looks knitted. {@code lift} (0 to 1) brings the darker half of
+     * the colours that far towards the middle one, for a softer look. Read from the game at load; nothing copied.
      */
-    public record Palette(ResourceLocation source, int tint, int trim) {
+    public record Palette(ResourceLocation source, int tint, int trim, boolean tile, float lift) {
         static final Codec<Integer> HEX = Codec.STRING.comapFlatMap(s -> {
             try {
                 return DataResult.success(Integer.parseInt(s.startsWith("#") ? s.substring(1) : s, 16));
@@ -95,7 +98,9 @@ public record GearMaterial(Ingredient item, boolean castable, int color, List<Re
         public static final Codec<Palette> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ResourceLocation.CODEC.fieldOf("source").forGetter(Palette::source),
                 HEX.optionalFieldOf("tint", 0xFFFFFF).forGetter(Palette::tint),
-                Codec.INT.optionalFieldOf("trim", 0).forGetter(Palette::trim)
+                Codec.INT.optionalFieldOf("trim", 0).forGetter(Palette::trim),
+                Codec.BOOL.optionalFieldOf("tile", false).forGetter(Palette::tile),
+                Codec.FLOAT.optionalFieldOf("lift", 0F).forGetter(Palette::lift)
         ).apply(i, Palette::new));
     }
 
@@ -296,6 +301,19 @@ public record GearMaterial(Ingredient item, boolean castable, int color, List<Re
     /** True if the raw item is this part on its own (a stick is a wooden handle). */
     public boolean isBasic(PartType.Slot slot) {
         return basic.contains(slot.key());
+    }
+
+    /** True if vanilla's stick is this material's handle: a handle pattern turns the rest of the material into sticks. */
+    public boolean makesSticks() {
+        return isBasic(PartType.Slot.HANDLE) && item.test(new ItemStack(Items.STICK));
+    }
+
+    /**
+     * True if a pattern (or a cast) shapes this material into that part item. Not where the raw item already is the
+     * part, except that a raw rod such as a bone can still be shaped into a handle.
+     */
+    public boolean shapes(PartType part) {
+        return fits(part) && (!isBasic(part.slot()) || part == PartType.HANDLE && !makesSticks());
     }
 
     public boolean matches(ItemStack stack) {

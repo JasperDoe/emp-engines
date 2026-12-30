@@ -167,6 +167,9 @@ public final class GearTooltips {
     }
 
     private static void partTooltip(ItemStack stack, List<Component> lines) {
+        float wear = PartItem.wear(stack);
+        if (wear >= 1) lines.add(1, Component.translatable("tooltip.tieredgear.broken").withStyle(ChatFormatting.RED));
+        else if (wear > 0) lines.add(1, Component.translatable("tooltip.tieredgear.part_durability", Math.max(1, Math.round((1 - wear) * 100)) + "%").withStyle(ChatFormatting.GRAY));
         ResourceLocation m = PartItem.material(stack);
         if (m == null || !hasTraits(m)) return;
         lines.add(1, traits(m, Map.of(), 1));

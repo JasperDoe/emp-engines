@@ -28,7 +28,11 @@
 			tasks: [
 				{
 					id: "2798D0617700FED0"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "createoreexcavation:vein_finder"
+					}
+					type: "item"
 				}
 			]
 			x: 0.0d
@@ -51,7 +55,8 @@
 			tasks: [
 				{
 					id: "29B02CC2F40ABE5B"
-					type: "checkmark"
+					structure: "#emp_engines:wrecks"
+					type: "structure"
 				}
 			]
 			x: 0.0d
@@ -74,7 +79,8 @@
 			tasks: [
 				{
 					id: "7CC32E8BF29318E7"
-					type: "checkmark"
+					structure: "#emp_engines:sky_villages"
+					type: "structure"
 				}
 			]
 			x: 2.5d
@@ -100,7 +106,11 @@
 			tasks: [
 				{
 					id: "7A874D883453EBC5"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "expresearch:researched_blueprint"
+					}
+					type: "item"
 				}
 			]
 			x: 2.5d

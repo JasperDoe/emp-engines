@@ -20,6 +20,7 @@
   "handle": {
     "durability": 1.0
   },
+  "binding": true,
   "basic": [
     "handle"
   ],

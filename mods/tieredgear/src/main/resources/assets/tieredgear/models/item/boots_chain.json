@@ -1,8 +1,0 @@
-{
-  "parent": "neoforge:item/default",
-  "loader": "tieredgear:gear_layers",
-  "textures": {
-    "layer0": "tieredgear:item/boots/lining_chain",
-    "layer1": "tieredgear:item/boots/plating"
-  }
-}

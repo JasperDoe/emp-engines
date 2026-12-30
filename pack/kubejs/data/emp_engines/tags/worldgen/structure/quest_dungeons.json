@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "betterdungeons:skeleton_dungeon",
+      "required": false
+    },
+    {
+      "id": "betterdungeons:small_dungeon",
+      "required": false
+    },
+    {
+      "id": "betterdungeons:small_nether_dungeon",
+      "required": false
+    },
+    {
+      "id": "betterdungeons:spider_dungeon",
+      "required": false
+    },
+    {
+      "id": "betterdungeons:zombie_dungeon",
+      "required": false
+    },
+    {
+      "id": "trek:monster_room/lower/deep_dark",
+      "required": false
+    },
+    {
+      "id": "trek:monster_room/lower/default",
+      "required": false
+    },
+    {
+      "id": "trek:monster_room/lower/dripstone",
+      "required": false
+    },
+    {
+      "id": "trek:monster_room/lower/lush",
+      "required": false
+    },
+    {
+      "id": "trek:monster_room/upper/default",
+      "required": false
+    },
+    {
+      "id": "trek:monster_room/upper/dripstone",
+      "required": false
+    },
+    {
+      "id": "trek:monster_room/upper/lush",
+      "required": false
+    },
+    {
+      "id": "trek:monster_room/upper/oak",
+      "required": false
+    },
+    {
+      "id": "emp_engines:dungeon/astral_sanctum",
+      "required": false
+    },
+    {
+      "id": "emp_engines:dungeon/gilded_reliquary",
+      "required": false
+    },
+    {
+      "id": "emp_engines:dungeon/umbral_crypt",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/frosted_dungeon",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/sunken_tower",
+      "required": false
+    }
+  ]
+}

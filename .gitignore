@@ -1,43 +1,22 @@
 # GitHub holds the modpack (pack/) and the mods' source (mods/) only. Everything else at the top level
-# (tools, launchers, notes, _bridge) stays on this PC and is not committed.
+# (tools, launcher, notes, downloaded mods, builds, _bridge, _to-delete) stays on this PC.
 /*
 !/pack/
 !/mods/
 !/.gitignore
 !/.gitattributes
 
-# Build outputs and test servers
-build/
-tools/bin/
-
-# Downloaded mod jars (never committed: licences + size)
-mod-files/
-manual-mods/*.jar
-
-# Logs from tool runs
-*.log
-failed.txt
-resolved-mods.txt
-compat-report.txt
-
-# OS and editor junk
-Thumbs.db
-.DS_Store
-.vscode/
-.idea/
+# Built and downloaded jars, build outputs, test runs
+pack/mods/*.jar
 mods/.gradle/
 mods/build/
 mods/*/build/
 mods/*/run/
-pack/mods/*.jar
 
-# Quest editor cache and backup
-tools/questedit/.cache/
-tools/questgen/book.json.bak
+# Logs, OS and editor junk
+*.log
 __pycache__/
-tools/researchedit/.backup/
-tools/recipeedit/.cache/
-tools/recipeedit/.backup/
-
-# Claude helper launchers (local only)
-_*.bat
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

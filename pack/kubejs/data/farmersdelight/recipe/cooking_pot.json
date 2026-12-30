@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "type": "neoforge:components",
+      "items": "tieredgear:shovel",
+      "components": {
+        "tieredgear:parts": {
+          "head": "tieredgear:wood",
+          "handle": "tieredgear:wood",
+          "binding": "tieredgear:wood"
+        }
+      },
+      "strict": false
+    },
+    "W": {
+      "tag": "c:buckets/water"
+    },
+    "b": {
+      "item": "minecraft:brick"
+    },
+    "i": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "bSb",
+    "iWi",
+    "iii"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:cooking_pot"
+  }
+}

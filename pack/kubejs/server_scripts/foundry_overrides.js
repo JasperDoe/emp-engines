@@ -1,7 +1,7 @@
 // Written by tools/recipes/build_recipe_overrides.py; edit that and re-run it.
 // Alloys only from the foundry, no vanilla metal tools or armour by hand (Tiered Gear makes them; wooden and stone
 // tools and leather armour stay, and turn into Tiered Gear), no Apotheosis
-// reforging/augmenting or crafted Sigils of Socketing, no Lead Age / Silver Age gear.
+// reforging/augmenting or Sigils of Socketing (gone from the pack), no Lead Age / Silver Age gear.
 // The same recipes are also switched off in pack/kubejs/data.
 
 const REMOVED_RECIPES = [
@@ -122,6 +122,7 @@ const HIDDEN_ITEMS = [
   'apotheosis:reforging_table',
   'apotheosis:simple_reforging_table',
   'apotheosis:augmenting_table',
+  'apotheosis:sigil_of_socketing',
   'minecraft:iron_axe',
   'minecraft:iron_hoe',
   'minecraft:iron_pickaxe',
@@ -197,5 +198,6 @@ ServerEvents.recipes(event => {
 
 // Hides the items and every recipe that uses them in EMI
 RecipeViewerEvents.removeEntriesCompletely('item', event => {
-  HIDDEN_ITEMS.forEach(id => event.remove(id))
+  // an id from a mod that is not installed would stop the rest from being hidden
+  HIDDEN_ITEMS.filter(id => Item.exists(id)).forEach(id => event.remove(id))
 })

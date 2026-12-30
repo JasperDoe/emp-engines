@@ -11,6 +11,7 @@ import dev.empengines.tieredgear.gear.GearType;
 import dev.empengines.tieredgear.gear.PartType;
 import dev.empengines.tieredgear.item.GearItems;
 import dev.empengines.tieredgear.item.PartItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
@@ -22,6 +23,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
@@ -32,7 +34,8 @@ import java.util.List;
  * bottom right) and the output. What it does depends on what is in it:
  * <ul>
  * <li>centre empty, three parts at the sides: assemble a new tool;</li>
- * <li>gear in the centre and one part in its side slot: swap that part (the old one comes back);</li>
+ * <li>gear in the centre and one part in its side slot: swap that part (the old one comes back). Wear belongs to the
+ * head: a new head makes the gear as good as new, and the old head comes back as worn as the gear was;</li>
  * <li>gear in the centre and its head's material in any side slot: repair (also fixes broken gear);</li>
  * <li>gear in the centre and an upgrade item in any side slot: apply the upgrade (once per gear);</li>
  * <li>a pattern in the centre and one non-metal material across the side slots: make that part from the part's
@@ -45,6 +48,8 @@ public class TinkeringTableMenu extends AbstractContainerMenu {
     /** The centre slot: gear to repair or change, or a pattern. */
     public static final int CENTRE = GEAR;
     private static final int INV_START = 5, INV_END = INV_START + 36;
+    /** Sticks from one plank with a handle pattern (as in the crafting grid: two planks make four). */
+    public static final int STICKS = 2;
     /** Slot positions (also the background, tools/tieredgear/table_gui.py). */
     public static final int CX = 78, CY = 32;          // centre slot, right of the side slots
     /** The side slots, a triangle left of the centre: head on top, binding bottom left, handle bottom right. */
@@ -156,6 +161,7 @@ public class TinkeringTableMenu extends AbstractContainerMenu {
         }
         GearMaterial gm = GearData.material(material);
         if (gm != null && gm.isBasic(slot)) {
+            if (slot == PartType.Slot.HANDLE && gm.makesSticks()) return new ItemStack(Items.STICK);   // not a whole plank
             ItemStack[] items = gm.item().getItems();
             return items.length == 0 ? ItemStack.EMPTY : items[0].copyWithCount(1);
         }
@@ -184,6 +190,7 @@ public class TinkeringTableMenu extends AbstractContainerMenu {
                 return new Plan(Kind.ASSEMBLE, out, 0, -1, ItemStack.EMPTY, Component.translatable("tinkering.tieredgear.makes_arrows", type.makes()));
             }
             out.set(Registry.FITTED.get(), List.of(now, now, now));
+            fitHead(out, head);
             return new Plan(Kind.ASSEMBLE, out, 0, -1, ItemStack.EMPTY, null);
         }
 
@@ -212,8 +219,18 @@ public class TinkeringTableMenu extends AbstractContainerMenu {
             out.set(Registry.FITTED.get(), fitted);
             GearMaterial oldMat = GearData.material(old);
             if (oldMat != null && oldMat.attributes().contains(GearItems.SACRIFICIAL)) out.remove(Registry.CORRODED.get());
-            GearStats.recalculate(out);
-            return new Plan(Kind.SWAP, out, 0, idx, partStack(old, slot, type), Component.translatable("tinkering.tieredgear.swap"));
+            ItemStack returned = partStack(old, slot, type);
+            if (slot == PartType.Slot.HEAD) {
+                takeHead(gear, returned, oldMat);
+                fitHead(out, inSide);
+            } else {
+                if (type.isArmour() && slot == PartType.Slot.HANDLE) {   // the dye is the lining's
+                    returned.copyFrom(gear, DataComponents.DYED_COLOR);
+                    out.copyFrom(inSide, DataComponents.DYED_COLOR);
+                }
+                GearStats.setWear(out, GearStats.wear(gear));   // the head is as worn as it was, whatever the new maximum
+            }
+            return new Plan(Kind.SWAP, out, 0, idx, returned, Component.translatable("tinkering.tieredgear.swap"));
         }
 
         ItemStack mat = inSide;
@@ -243,10 +260,25 @@ public class TinkeringTableMenu extends AbstractContainerMenu {
         }
     }
 
+    /** Gear with this head just fitted is as worn as the head is. */
+    private static void fitHead(ItemStack gear, ItemStack head) {
+        if (Boolean.TRUE.equals(head.get(Registry.CORRODED.get()))) gear.set(Registry.CORRODED.get(), true);
+        GearStats.setWear(gear, PartItem.wear(head));
+    }
+
+    /** The head taken off this gear keeps its wear, and that it already used up its Sacrificial save. */
+    private static void takeHead(ItemStack gear, ItemStack head, GearMaterial material) {
+        float wear = GearStats.wear(gear);
+        if (wear > 0) head.set(Registry.WEAR.get(), wear);
+        if (material != null && material.attributes().contains(GearItems.SACRIFICIAL)
+                && Boolean.TRUE.equals(gear.get(Registry.CORRODED.get()))) head.set(Registry.CORRODED.get(), true);
+    }
+
     /**
      * A pattern and a non-metal material make that part: the part's count of the material (3 cobblestone for a
      * pickaxe head), taken from the side slots, which must all hold the same material. Metals are cast; a material
-     * that can't be that part, or isn't the raw item kind (a stick is already a handle), says so.
+     * that can't be that part, or already is it (a stick is a handle), says so. A handle pattern turns planks into
+     * vanilla sticks, the wooden handle.
      */
     private static Plan makePart(PartType part, ItemStack... sides) {
         ItemStack mat = ItemStack.EMPTY;
@@ -263,7 +295,9 @@ public class TinkeringTableMenu extends AbstractContainerMenu {
         ResourceLocation m = GearData.materialOf(mat);
         GearMaterial gm = m == null ? null : GearData.material(m);
         if (gm != null && gm.castable()) return Plan.hint(Component.translatable("tinkering.tieredgear.cast_only"));
-        if (gm == null || !gm.fits(part) || gm.isBasic(part.slot()))
+        if (part == PartType.HANDLE && gm != null && gm.makesSticks() && !mat.is(Items.STICK))
+            return new Plan(Kind.PART, new ItemStack(Items.STICK, STICKS), part.count(), -1, ItemStack.EMPTY, null);
+        if (gm == null || !gm.shapes(part))
             return Plan.hint(Component.translatable("tinkering.tieredgear.cant_make", mat.getHoverName(), partName));
         if (total < part.count())
             return Plan.hint(Component.translatable("tinkering.tieredgear.needs_count", part.count(), mat.getHoverName()));
@@ -272,7 +306,8 @@ public class TinkeringTableMenu extends AbstractContainerMenu {
 
     /**
      * Plating (main slot), rivets (bind slot) and a lining piece of the same armour type (secondary slot) make that
-     * piece plated. The lining piece's enchantments, level, name and other data carry over, and so does its wear.
+     * piece plated. The lining piece's enchantments, level, name and other data carry over. It is as worn as the more worn of
+     * the lining piece and the plating.
      */
     private static Plan assembleArmour(GearType type, ItemStack plating, ItemStack lining, ItemStack rivets, long now) {
         if (GearStats.liningOnly(lining) && GearStats.type(lining) != type)
@@ -282,12 +317,11 @@ public class TinkeringTableMenu extends AbstractContainerMenu {
         ResourceLocation pl = PartItem.material(plating), rv = materialIn(rivets, PartType.Slot.BINDING, type);
         if (pl == null || rv == null) return Plan.hint(Component.translatable("tinkering.tieredgear.doesnt_fit"));
         ItemStack out = lining.copyWithCount(1);
-        double worn = out.getMaxDamage() > 0 ? (double) out.getDamageValue() / out.getMaxDamage() : 0;
+        float worn = out.getMaxDamage() > 0 ? (float) out.getDamageValue() / out.getMaxDamage() : 0;
         out.set(Registry.PARTS.get(), new GearParts(pl, ln, rv));
         out.set(Registry.FITTED.get(), List.of(now, now, now));
-        out.remove(Registry.BROKEN.get());
-        GearStats.recalculate(out);
-        out.setDamageValue(Math.min(out.getMaxDamage() - 1, (int) Math.round(worn * out.getMaxDamage())));
+        fitHead(out, plating);
+        if (worn > PartItem.wear(plating)) GearStats.setWear(out, worn);
         return new Plan(Kind.ASSEMBLE, out, 0, -1, ItemStack.EMPTY, null);
     }
 

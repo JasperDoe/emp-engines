@@ -26,8 +26,7 @@ import java.util.Set;
 public final class VanillaConversion {
     /** Components worked out again from the parts rather than copied over. */
     private static final Set<DataComponentType<?>> RECOMPUTED = Set.of(DataComponents.MAX_DAMAGE, DataComponents.DAMAGE,
-            DataComponents.TOOL, DataComponents.ATTRIBUTE_MODIFIERS,
-            DataComponents.TRIM);   // armour trims come in a later slice: Tiered Gear armour has no trim textures yet
+            DataComponents.TOOL, DataComponents.ATTRIBUTE_MODIFIERS);
 
     public static ItemStack convert(ItemStack old, Conversion c) {
         GearType type = GearType.byId(c.gear());

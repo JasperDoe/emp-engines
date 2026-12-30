@@ -60,6 +60,13 @@
 		}
 		{
 			icon: {
+				components: {
+					"tieredgear:parts": {
+						binding: "tieredgear:wood"
+						handle: "tieredgear:wood"
+						head: "tieredgear:iron"
+					}
+				}
 				count: 1
 				id: "tieredgear:hammer"
 			}
@@ -177,7 +184,7 @@
 			hide_until_deps_complete: true
 			icon: {
 				count: 1
-				id: "apotheosis:sigil_of_socketing"
+				id: "apotheosis:gem"
 			}
 			id: "2BE747F907269C6D"
 			invisible: true

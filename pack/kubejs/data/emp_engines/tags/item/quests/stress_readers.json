@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "create:goggles",
+      "required": false
+    },
+    {
+      "id": "create:stressometer",
+      "required": false
+    }
+  ]
+}

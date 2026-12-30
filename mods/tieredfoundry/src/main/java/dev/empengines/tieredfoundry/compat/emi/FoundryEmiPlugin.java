@@ -61,14 +61,18 @@ public class FoundryEmiPlugin implements EmiPlugin {
             for (RecipeHolder<MeltingRecipe> h : rm.getAllRecipesFor(Registry.MELTING.get())) out.accept(new Melt(h));
             for (RecipeHolder<AlloyRecipe> h : rm.getAllRecipesFor(Registry.ALLOYING.get())) out.accept(new Alloy(h));
             for (RecipeHolder<CastingRecipe> h : rm.getAllRecipesFor(Registry.CASTING.get())) out.accept(new Cast(h));
-            // making casts: any ingot, nugget or plate under 180 mB of molten gold
+            // making casts: any ingot, nugget, plate, gem or finished part under 180 mB of molten gold
             List<Fluid> gold = BuiltInRegistries.FLUID.getTag(dev.empengines.tieredfoundry.block.entity.CastingBlockEntity.MOLTEN_GOLD)
                     .map(t -> t.stream().map(holder -> holder.value()).toList()).orElse(List.of());
             for (String p : CastItem.creativePatterns()) {
                 List<EmiStack> items = new ArrayList<>();
                 if (p.startsWith("item:")) {
-                    Item part = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(p.substring(5)));
-                    if (part != Items.AIR) items.add(EmiStack.of(part));
+                    // a part shape is cast round the finished part (the part casting recipe's part_type), not its pattern
+                    for (RecipeHolder<PartCastingRecipe> h : rm.getAllRecipesFor(Registry.PART_CASTING.get())) {
+                        if (!h.value().pattern().equals(p)) continue;
+                        Item part = BuiltInRegistries.ITEM.get(h.value().partType());
+                        if (part != Items.AIR && items.stream().noneMatch(s -> s.getItemStack().is(part))) items.add(EmiStack.of(part));
+                    }
                 } else {
                     var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
                             ResourceLocation.fromNamespaceAndPath("c", p + "s"));

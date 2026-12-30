@@ -3,5 +3,5 @@
   "gear": "pickaxe",
   "head": "tieredgear:stone",
   "handle": "tieredgear:wood",
-  "binding": "tieredgear:string"
+  "binding": "tieredgear:stone"
 }

@@ -25,8 +25,15 @@
 				"52BE048A512E058C"
 			]
 			icon: {
+				components: {
+					"tieredgear:parts": {
+						binding: "tieredgear:wood"
+						handle: "tieredgear:wood"
+						head: "tieredgear:wood"
+					}
+				}
 				count: 1
-				id: "minecraft:wooden_pickaxe"
+				id: "tieredgear:pickaxe"
 			}
 			id: "68AD8C3D37BA15E0"
 			rewards: [
@@ -41,8 +48,15 @@
 				{
 					id: "43ACB9E2BF38295B"
 					item: {
+						components: {
+							"tieredgear:parts": {
+								binding: "tieredgear:wood"
+								handle: "tieredgear:wood"
+								head: "tieredgear:wood"
+							}
+						}
 						count: 1
-						id: "minecraft:wooden_pickaxe"
+						id: "tieredgear:pickaxe"
 					}
 					type: "item"
 				}
@@ -158,7 +172,21 @@
 			tasks: [
 				{
 					id: "3EA69705F2150609"
-					type: "checkmark"
+					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								match: {
+									predicates: {
+										"tieredgear:plated": false
+									}
+								}
+								tag: "emp_engines:quests/armour"
+							}
+						}
+						count: 1
+						id: "tieredgear:chestplate"
+					}
+					type: "item"
 				}
 			]
 			x: 9.0d
@@ -182,7 +210,16 @@
 			tasks: [
 				{
 					id: "57598351383577D5"
-					type: "checkmark"
+					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "minecraft:logs"
+							}
+						}
+						count: 1
+						id: "minecraft:oak_log"
+					}
+					type: "item"
 				}
 			]
 			x: 0.5d
@@ -316,6 +353,7 @@
 			dependencies: [
 				"62B1836F970AA6F2"
 				"166582469E86C640"
+				"76AD9F11347CFDB2"
 			]
 			icon: {
 				count: 1
@@ -332,7 +370,21 @@
 			tasks: [
 				{
 					id: "46B1174051BDACE9"
-					type: "checkmark"
+					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								match: {
+									predicates: {
+										"tieredgear:part_cast": true
+									}
+								}
+								tag: "emp_engines:quests/part_casts"
+							}
+						}
+						count: 1
+						id: "tieredfoundry:sand_cast"
+					}
+					type: "item"
 				}
 			]
 			x: 15.5d
@@ -344,6 +396,13 @@
 				"6EDC626762B22B81"
 			]
 			icon: {
+				components: {
+					"tieredgear:parts": {
+						binding: "tieredgear:iron"
+						handle: "tieredgear:leather"
+						head: "tieredgear:iron"
+					}
+				}
 				count: 1
 				id: "tieredgear:chestplate"
 			}
@@ -358,7 +417,21 @@
 			tasks: [
 				{
 					id: "06B579545A6AA1D4"
-					type: "checkmark"
+					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								match: {
+									predicates: {
+										"tieredgear:plated": true
+									}
+								}
+								tag: "emp_engines:quests/armour"
+							}
+						}
+						count: 1
+						id: "tieredgear:chestplate"
+					}
+					type: "item"
 				}
 			]
 			x: 15.5d
@@ -369,6 +442,13 @@
 				"34C7F78D2E836C0E"
 			]
 			icon: {
+				components: {
+					"tieredgear:parts": {
+						binding: "tieredgear:wood"
+						handle: "tieredgear:wood"
+						head: "tieredgear:iron"
+					}
+				}
 				count: 1
 				id: "tieredgear:pickaxe"
 			}
@@ -384,9 +464,28 @@
 				{
 					id: "0C86E1C0F56860B1"
 					item: {
+						components: {
+							"tieredgear:parts": {
+								binding: "tieredgear:wood"
+								handle: "tieredgear:wood"
+								head: "tieredgear:iron"
+							}
+						}
 						count: 1
 						id: "tieredgear:pickaxe"
 					}
+					type: "item"
+				}
+				{
+					id: "55111EBA790C46EE"
+					item: {
+						components: {
+							"tieredgear:material": "tieredgear:iron"
+						}
+						count: 1
+						id: "tieredgear:pickaxe_head"
+					}
+					match_components: "fuzzy"
 					type: "item"
 				}
 			]
@@ -421,6 +520,34 @@
 			]
 			x: 21.5d
 			y: 10.5d
+		}
+		{
+			dependencies: [
+				"22FF3A9860B4762D"
+			]
+			icon: {
+				count: 1
+				id: "tieredgear:smithing_journal"
+			}
+			id: "76AD9F11347CFDB2"
+			rewards: [
+				{
+					id: "5A8AEB8153A2FA16"
+					item: {
+						count: 1
+						id: "tieredgear:smithing_journal"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "125012A00DE8DEBB"
+					type: "checkmark"
+				}
+			]
+			x: 11.0d
+			y: 8.5d
 		}
 	]
 }

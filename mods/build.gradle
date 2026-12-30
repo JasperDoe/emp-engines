@@ -10,7 +10,7 @@ plugins {
 
 def modFiles = file('../mod-files/mods')
 def jijDir = layout.buildDirectory.dir("jij").get().asFile
-def ownMods = ['expresearch', 'chunkupkeep', 'emp_engines', 'silentraids', 'weatheredmaps', 'researchenchanting', 'tieredfoundry', 'estrogen_deer', 'tieredgear']   // chunkupkeep kept here so an old jar is never compiled against
+def ownMods = ['expresearch', 'emp_engines', 'silentraids', 'weatheredmaps', 'researchenchanting', 'tieredfoundry', 'estrogen_deer', 'tieredgear']
 
 // Extract jar-in-jar libraries (Create's Flywheel and Ponder, Sable's companion, ...)
 if (modFiles.exists()) {

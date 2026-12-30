@@ -52,6 +52,7 @@
     "tieredgear:eclipse_steel|tieredgear:wool": "tieredgear:item/leggings_eclipse_steel_wool",
     "tieredgear:eclipse_steel|tieredgear:chain": "tieredgear:item/leggings_eclipse_steel_chain"
   },
+  "trim": "leggings",
   "overrides": [
     {
       "predicate": {

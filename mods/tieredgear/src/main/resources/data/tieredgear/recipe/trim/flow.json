@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "BDB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "tieredgear:blank_pattern"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "minecraft:breeze_rod"
+    }
+  },
+  "result": {
+    "id": "minecraft:flow_armor_trim_smithing_template"
+  }
+}

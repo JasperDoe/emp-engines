@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "sophisticatedstorage:netherite_chest",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:netherite_barrel",
+      "required": false
+    }
+  ]
+}

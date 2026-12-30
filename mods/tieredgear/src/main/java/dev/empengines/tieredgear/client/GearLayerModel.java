@@ -41,7 +41,7 @@ import java.util.function.Function;
  * textures are used as they are. Tint index = layer index, as before.
  * <p>{@code "lining_icons": {"<material>": "<model>"}} swaps in another model for a stack whose lining (handle) is
  * that material ("variants": keyed "&lt;head&gt;|&lt;handle&gt;", for plated armour by plates and lining), unless one of the model's own overrides applies: a lining worn alone shown as its vanilla armour
- * icon (leather; wool as recoloured leather), or plated armour's chain lining in chainmail's grid.
+ * icon (leather; wool as a knitted one), or plated armour's chain lining in chainmail's grid.
  */
 public class GearLayerModel implements IUnbakedGeometry<GearLayerModel> {
     /** Variant model by "head|handle" material, or by the handle (lining) material alone. */
@@ -49,7 +49,11 @@ public class GearLayerModel implements IUnbakedGeometry<GearLayerModel> {
     /** Tint index per layer (default: the layer's own index); -1 untinted. */
     private final int[] tints;
 
-    public GearLayerModel(Map<String, ResourceLocation> liningIcons, int[] tints) {
+    /** "trim": the armour piece whose vanilla trim icon goes on top of a trimmed stack, or null. */
+    private final String trim;
+
+    public GearLayerModel(Map<String, ResourceLocation> liningIcons, int[] tints, String trim) {
+        this.trim = trim;
         this.liningIcons = liningIcons;
         this.tints = tints;
     }
@@ -66,12 +70,20 @@ public class GearLayerModel implements IUnbakedGeometry<GearLayerModel> {
             Map<String, BakedModel> variants = new java.util.HashMap<>();
             for (var e : liningIcons.entrySet()) variants.put(e.getKey(), baker.bake(e.getValue(), modelState));
             ItemOverrides inner = overrides;
+            ArmourTrims.Icons trims = trim == null ? null : new ArmourTrims.Icons(trim, modelState);
             overrides = new ItemOverrides() {
                 @Override
                 public BakedModel resolve(BakedModel model, net.minecraft.world.item.ItemStack stack, net.minecraft.client.multiplayer.ClientLevel level,
                                           net.minecraft.world.entity.LivingEntity entity, int seed) {
+                    BakedModel shown = pick(model, stack, level, entity, seed);
+                    return trims == null ? shown : trims.with(shown, stack);
+                }
+
+                private BakedModel pick(BakedModel model, net.minecraft.world.item.ItemStack stack, net.minecraft.client.multiplayer.ClientLevel level,
+                                          net.minecraft.world.entity.LivingEntity entity, int seed) {
                     BakedModel o = inner.resolve(model, stack, level, entity, seed);   // the model's own overrides first (worn alone)
-                    if (o != model) return o;
+                    if (o == null) return null;
+                    if (o != model) return o.getOverrides().resolve(o, stack, level, entity, seed);   // that model may swap by lining too
                     var parts = dev.empengines.tieredgear.gear.GearStats.parts(stack);
                     BakedModel v = parts == null ? null : variants.get(parts.head() + "|" + parts.handle());
                     if (v == null && parts != null) v = variants.get(parts.handle().toString());
@@ -125,6 +137,17 @@ public class GearLayerModel implements IUnbakedGeometry<GearLayerModel> {
         Map<Direction, BlockElementFace> m = new EnumMap<>(Direction.class);
         m.put(d, new BlockElementFace(null, tint, "layer" + layer, new BlockFaceUV(uv, 0)));
         return m;
+    }
+
+    /** A texture's own pixels as a thin layer just proud of the icon's front and back. */
+    static List<BlockElement> overlay(SpriteContents c) {
+        BitSet bits = opaquePixels(c, 16);
+        List<BlockElement> out = elements(0, -1, bits, bits, 16);
+        for (BlockElement e : out) {
+            e.from.z -= 0.02F;
+            e.to.z += 0.02F;
+        }
+        return out;
     }
 
     /** Front and back over this layer's visible pixels (merged into rectangles); sides only on the tool's outline. */
@@ -185,7 +208,7 @@ public class GearLayerModel implements IUnbakedGeometry<GearLayerModel> {
                 tints = new int[a.size()];
                 for (int i = 0; i < tints.length; i++) tints[i] = a.get(i).getAsInt();
             }
-            return new GearLayerModel(icons, tints);
+            return new GearLayerModel(icons, tints, json.has("trim") ? json.get("trim").getAsString() : null);
         }
     }
 }

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "MDM",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "tieredgear:blank_pattern"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "result": {
+    "id": "minecraft:shaper_armor_trim_smithing_template"
+  }
+}

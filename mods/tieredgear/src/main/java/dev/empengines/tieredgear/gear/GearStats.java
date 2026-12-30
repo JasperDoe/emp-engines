@@ -59,6 +59,21 @@ public final class GearStats {
         return Boolean.TRUE.equals(stack.get(Registry.BROKEN.get()));
     }
 
+    /** How worn gear is, as a share of its durability: 0 new, 1 broken. */
+    public static float wear(ItemStack stack) {
+        if (broken(stack)) return 1F;
+        return stack.getMaxDamage() <= 0 ? 0F : Math.min(1F, (float) stack.getDamageValue() / stack.getMaxDamage());
+    }
+
+    /** Sets how worn gear is (see {@link #wear}); at 1 it is broken. Call once its parts are set. */
+    public static void setWear(ItemStack stack, float wear) {
+        if (wear >= 1F) stack.set(Registry.BROKEN.get(), true);
+        else stack.remove(Registry.BROKEN.get());
+        stack.setDamageValue(0);   // recalculate would otherwise clamp the old damage to the new maximum
+        recalculate(stack);
+        stack.setDamageValue(Math.min(stack.getMaxDamage() - 1, Math.round(wear * stack.getMaxDamage())));
+    }
+
     /** A new piece of gear of this type with these parts, fitted now (game time 0 when there is no level). */
     public static ItemStack build(GearType type, GearParts parts) {
         ItemStack stack = new ItemStack(Registry.gearItem(type));
@@ -87,13 +102,13 @@ public final class GearStats {
         return build(type, new GearParts(lining, lining, lining));
     }
 
-    /** The plain second and third parts a type is shown with (creative tab, EMI): a stick and string, a string
+    /** The plain second and third parts a type is shown with (creative tab, EMI): a stick and a wood binding, a string
      * bowstring and leather grip, a stick shaft and feather fletching. Its head is the wood placeholder. */
     public static GearParts plainParts(GearType type) {
         ResourceLocation wood = TieredGear.id("wood");
         if (type.isRanged()) return new GearParts(wood, TieredGear.id("string"), TieredGear.id("leather"));
         if (type.isAmmo()) return new GearParts(TieredGear.id("flint"), wood, TieredGear.id("feather"));
-        return new GearParts(wood, wood, TieredGear.id("string"));
+        return new GearParts(wood, wood, wood);
     }
 
     public static void recalculate(ItemStack stack) {

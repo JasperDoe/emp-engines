@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "BDB",
+    " M "
+  ],
+  "key": {
+    "B": {
+      "item": "tieredgear:blank_pattern"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "minecraft:nautilus_shell"
+    }
+  },
+  "result": {
+    "id": "minecraft:coast_armor_trim_smithing_template"
+  }
+}

@@ -95,7 +95,8 @@
 	]
 	quest.0A2782BBE01CF4BF.title: "Dungeons"
 	quest.0A4F77B2D4E3CF5C.quest_desc: [
-		"To craft more advanced parts, you'll first need patterns. Lay Blank Patterns out in a crafting grid to make a pattern for one part. Three in a row make a Pickaxe Head Pattern, and EMI shows the shapes for the rest."
+		"To craft more advanced parts, you'll first need patterns."
+		"Patterns act as \"blueprints\" for advanced tool parts, and require you to craft a pattern for each type of part."
 	]
 	quest.0A4F77B2D4E3CF5C.title: "Patterns"
 	quest.0B081FDB76790D78.quest_desc: [
@@ -246,6 +247,8 @@
 	quest.1EBE8203B324E4AC.title: "Walker Parts"
 	quest.1EC990F0B236E3A2.quest_desc: [
 		"Ores melt into 1.5× the metal at their melting point, plus 10% for every 100° hotter, up to 2× (1 ore for 2 ingots)."
+		""
+		"Fans blowing through an Air Duct, or a Lava Heater, get the foundry hotter."
 	]
 	quest.1EC990F0B236E3A2.title: "Hotter Is Better"
 	quest.1EE62545C7AC3716.quest_desc: [
@@ -279,7 +282,9 @@
 	]
 	quest.2251A18945B19799.title: "Brass Casing"
 	quest.22FF3A9860B4762D.quest_desc: [
-		"Research Proper Tools. It unlocks patterns, the Tinkering Table and the Melter."
+		"Research Proper Tools in the research table. It unlocks patterns, the Tinkering Table and the Melter."
+		""
+		"Reserach progress is shared with FTB teams."
 	]
 	quest.22FF3A9860B4762D.title: "The First of Many"
 	quest.23719768D73F558A.quest_desc: [
@@ -347,7 +352,7 @@
 	quest.2BE747F907269C6D.quest_desc: [
 		"Research setting gems into gear and improving them."
 		""
-		"&7Unlocks: Sigil of Socketing, Gem Cutting Table&r"
+		"&7Unlocks: Gem Cutting Table&r"
 	]
 	quest.2BE747F907269C6D.title: "Gem Cutting"
 	quest.2D88A160457BA96D.quest_desc: [
@@ -710,6 +715,8 @@
 		"Machines need Stress Units (SU) to run. Generators make SU; machines use it."
 		""
 		"Water wheels and windmills give diminishing returns when too many are placed together, so it's worth mixing them for maximum SU."
+		""
+		"Engineer's Goggles or a Stressometer show how much you're using."
 	]
 	quest.61FEBD44C7CCC68D.title: "Stress"
 	quest.6277106D101E6663.quest_desc: [
@@ -721,7 +728,7 @@
 	]
 	quest.62843A1AE3E16CDB.title: "Zinc"
 	quest.62B1836F970AA6F2.quest_desc: [
-		"Put a pattern in the centre slot and material in the slots around it to make a part. Put a tool in the centre to repair it or swap its parts."
+		"Put a pattern in the middle, and basic material on the side to shape into a tool part. Youll need 3 parts to make every custom tool/ armour. "
 	]
 	quest.62B1836F970AA6F2.title: "Tinkering Table"
 	quest.62C3E3177AAB48D1.quest_desc: [
@@ -828,7 +835,7 @@
 	]
 	quest.6D50C4A883AA39C9.title: "Gems"
 	quest.6EDC626762B22B81.quest_desc: [
-		"At first you can only craft basic armour: chainmail, leather and wool."
+		"At first you can only craft basic armour: chainmail, leather and wool. Any piece counts."
 	]
 	quest.6EDC626762B22B81.title: "Basic Armour"
 	quest.702C66D4DE84BF23.quest_desc: [
@@ -861,6 +868,11 @@
 		"Needed to research the Age of Metallurgy."
 	]
 	quest.758ECC98A01B013B.title: "Low Heat Mechanism"
+	quest.76AD9F11347CFDB2.quest_desc: [
+		"You may have noticed your tools have unknown attributes, these acts as \"passives\" every piece of gear can have and depends on what material each part is amde with, and smithing your own custom equipment can make powerful combinations. "
+		"To learn about an attribute, craft the respective material with a SMITHING JOURNAL, progress is shared in FTB teams."
+	]
+	quest.76AD9F11347CFDB2.title: "Materials N attributes "
 	quest.770B89D2BE049779.quest_desc: [
 		"Your first alloy! This is worth automating as soon as possible."
 		"You'll unlock more efficient crafting methods as you progress."
@@ -931,7 +943,7 @@
 	]
 	quest.7E0D6CCF6D85AA7A.title: "Basic Propulsion"
 	quest.7E16B7A96474990C.quest_desc: [
-		"Add a socket to gear, then set a gem into it."
+		"Gear gains a gem socket at levels 3, 6 and 9. Set a gem into it at a smithing table."
 	]
 	quest.7E16B7A96474990C.title: "Socketing"
 	quest.7F00B421098D6808.quest_desc: [
@@ -948,4 +960,26 @@
 		"Research Thorium. The ore is found deep underground."
 	]
 	quest.7FBAC6E6949AA702.title: "Thorium"
+	task.0117A8C256F0D429.title: "Find a mineshaft"
+	task.06B579545A6AA1D4.title: "Any plated armour"
+	task.10FD3EFAEDB3A8EB.title: "Diamond chest or barrel"
+	task.18821F24374C640A.title: "Any colour of envelope"
+	task.1D15832E54EB300F.title: "Open a loot chest"
+	task.1F49A5315E759CBD.title: "Any wooden chest or barrel"
+	task.2025238CF7D5010B.title: "Any other boiler heater"
+	task.22AE6AA5BEF69CA9.title: "Engineer's Goggles or a Stressometer"
+	task.22DCD18C8EA213C7.title: "Any sails"
+	task.27367BC39481B4CE.title: "Gold chest or barrel"
+	task.29B02CC2F40ABE5B.title: "Find a crashed airship"
+	task.3D64D51D15086483.title: "Netherite chest or barrel"
+	task.3EA69705F2150609.title: "Any leather, wool or chainmail armour"
+	task.40DA90352E7F5CE6.title: "Iron chest or barrel"
+	task.46B1174051BDACE9.title: "Any part cast"
+	task.47268D595DB0557F.title: "Any gear with a gem in it"
+	task.52B5263479A4A1EA.title: "Find a dungeon"
+	task.57598351383577D5.title: "Any log"
+	task.59E4129E47600845.title: "An Air Duct or Lava Heater"
+	task.7049782DCB4D26AC.title: "Any limited barrel"
+	task.7458D2ABF0E1BC4E.title: "Find a ruin or dungeon"
+	task.7CC32E8BF29318E7.title: "Find a sky village"
 }

@@ -15,14 +15,19 @@
     "damage": 3
   },
   "handle": {
-    "durability": 1.4
+    "durability": 1.7,
+    "attack_speed": -0.1
   },
   "binding": true,
   "bow": {
     "limbs": {
-      "durability": 1000,
+      "durability": 900,
       "draw_power": 1.25,
       "draw_time": 1.2
+    },
+    "string": {
+      "draw_speed": -0.15,
+      "arrow_speed": 0.15
     },
     "grip": true
   },
@@ -32,14 +37,15 @@
   "armour": {
     "plates": {
       "armour": 20,
-      "durability": 28,
+      "durability": 30,
       "toughness": 5,
       "worn": {
-        "texture": "minecraft:iron",
+        "texture": "minecraft:netherite",
         "tint": false,
         "palette": {
-          "source": "tieredgear:textures/item/cinder_steel_ingot.png",
-          "trim": 1
+          "source": "tieredgear:textures/palette/cinder_steel.png",
+          "trim": 0,
+          "lift": 0.6
         }
       }
     },

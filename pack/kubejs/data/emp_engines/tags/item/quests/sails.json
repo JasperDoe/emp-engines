@@ -1,0 +1,160 @@
+{
+  "values": [
+    {
+      "id": "create:white_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:white_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:orange_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:magenta_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:light_blue_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:yellow_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:lime_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:pink_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:gray_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:light_gray_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:cyan_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:purple_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:blue_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:brown_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:green_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:red_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated:black_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:acacia_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:acacia_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:bamboo_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:bamboo_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:birch_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:birch_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:cherry_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:cherry_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:crimson_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:crimson_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:dark_oak_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:dark_oak_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:jungle_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:jungle_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:mangrove_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:mangrove_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:oak_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:oak_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:spruce_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:spruce_symmetric_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:warped_sail",
+      "required": false
+    },
+    {
+      "id": "simulated_addition:warped_symmetric_sail",
+      "required": false
+    }
+  ]
+}

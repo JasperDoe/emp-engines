@@ -2,7 +2,6 @@ package dev.empengines.tieredgear;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-import java.util.List;
 
 public final class Config {
     public static final ModConfigSpec SERVER_SPEC;
@@ -45,7 +44,6 @@ public final class Config {
 
     // client
     public static final ModConfigSpec.BooleanValue ALT_HINT;
-    public static final ModConfigSpec.BooleanValue ARMOUR_BOLTS;
 
     static {
         ModConfigSpec.Builder s = new ModConfigSpec.Builder();
@@ -98,7 +96,6 @@ public final class Config {
 
         ModConfigSpec.Builder c = new ModConfigSpec.Builder();
         ALT_HINT = c.comment("Show 'Hold Alt for details' on Tiered Gear tooltips").define("altHint", true);
-        ARMOUR_BOLTS = c.comment("Draw rivet bolts on worn plated armour").define("armourBolts", false);
         CLIENT_SPEC = c.build();
     }
 

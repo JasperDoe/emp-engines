@@ -3,5 +3,5 @@
   "gear": "hoe",
   "head": "tieredgear:stone",
   "handle": "tieredgear:wood",
-  "binding": "tieredgear:string"
+  "binding": "tieredgear:stone"
 }

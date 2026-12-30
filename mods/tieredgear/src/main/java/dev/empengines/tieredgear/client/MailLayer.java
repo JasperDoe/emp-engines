@@ -65,10 +65,10 @@ public class MailLayer<T extends LivingEntity, M extends HumanoidModel<T>> exten
         Shape shape = SHAPES.computeIfAbsent(under.shape().orElse(MAIL_SHAPE), MailLayer::load);
         if (shape.boxes.isEmpty()) return;
         ResourceLocation texture;
-        if (under.shape().isPresent()) texture = ArmourTextures.get(under.layer(false), false, under.palette());
+        if (under.shape().isPresent()) texture = ArmourTextures.get(under.layer(false), GearArmorItem.Trim.NONE, under.palette());
         else {
             if (!HAS_MODEL.computeIfAbsent(under.model(), t -> Minecraft.getInstance().getResourceManager().getResource(t).isPresent())) return;
-            texture = ArmourTextures.get(under.model(), false, under.palette());
+            texture = ArmourTextures.get(under.model(), GearArmorItem.Trim.NONE, under.palette());
         }
         int colour = ClientSetup.liningTint(chest);
         VertexConsumer vc = buffers.getBuffer(RenderType.armorCutoutNoCull(texture));

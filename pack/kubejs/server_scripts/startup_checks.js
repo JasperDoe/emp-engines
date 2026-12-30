@@ -9,11 +9,4 @@ ServerEvents.loaded(event => {
     if (dim.indexOf('minecraft:the_nether') >= 0)
       console.info(`[Empyrean] Nether build height: ${level.getMinBuildHeight()} to ${level.getMaxBuildHeight()} (Amplified Nether sets this)`)
   })
-  try {
-    const QuestFile = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
-    const file = QuestFile.INSTANCE
-    console.info(`[Empyrean] FTB Quests: ${file.getAllChapters().size()} chapters (expect 11)`)
-  } catch (e) {
-    console.warn(`[Empyrean] FTB Quests check failed: ${e}`)
-  }
 })

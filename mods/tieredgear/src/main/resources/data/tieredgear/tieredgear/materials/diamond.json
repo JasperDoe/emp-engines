@@ -5,7 +5,8 @@
   "color": "#5DECF5",
   "attributes": [
     "tieredgear:perfect",
-    "tieredgear:keen"
+    "tieredgear:keen",
+    "tieredgear:hardened"
   ],
   "castable": true,
   "head": {
@@ -37,6 +38,9 @@
         "texture": "minecraft:diamond",
         "tint": false
       }
+    },
+    "rivets": {
+      "durability": 1.1
     }
   }
 }

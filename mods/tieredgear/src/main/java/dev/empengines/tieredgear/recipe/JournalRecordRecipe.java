@@ -3,8 +3,11 @@ package dev.empengines.tieredgear.recipe;
 import dev.empengines.tieredgear.Registry;
 import dev.empengines.tieredgear.data.GearData;
 import dev.empengines.tieredgear.item.JournalItem;
+import dev.empengines.tieredgear.journal.JournalService;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -14,9 +17,13 @@ import net.minecraft.world.level.Level;
 
 /**
  * Smithing Journal + one gear material = the same journal. The material is used up and recorded for the crafter's
- * team when the craft is taken (JournalService, on ItemCraftedEvent), since a recipe doesn't know who is crafting.
+ * team when the craft is taken (JournalService, on ItemCraftedEvent). A material the team already recorded gives no
+ * result; crafting grids that don't say who is crafting (modded ones) still give one, and the material is handed back.
  */
 public class JournalRecordRecipe extends CustomRecipe {
+    /** Who is using the crafting grid being matched, while it is (mixin.CraftingMenuMixin). */
+    public static final ThreadLocal<Player> CRAFTER = new ThreadLocal<>();
+
     public JournalRecordRecipe(CraftingBookCategory category) {
         super(category);
     }
@@ -42,7 +49,11 @@ public class JournalRecordRecipe extends CustomRecipe {
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
-        return material(input) != null;
+        ResourceLocation material = material(input);
+        if (material == null) return false;
+        if (!(CRAFTER.get() instanceof ServerPlayer p) || !JournalService.knows(p, material)) return true;
+        JournalService.tellKnown(p, material);
+        return false;
     }
 
     @Override

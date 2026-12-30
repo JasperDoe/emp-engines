@@ -52,6 +52,7 @@
     "tieredgear:eclipse_steel|tieredgear:wool": "tieredgear:item/helmet_eclipse_steel_wool",
     "tieredgear:eclipse_steel|tieredgear:chain": "tieredgear:item/helmet_eclipse_steel_chain"
   },
+  "trim": "helmet",
   "overrides": [
     {
       "predicate": {

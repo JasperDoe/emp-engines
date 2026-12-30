@@ -16,7 +16,11 @@
 			tasks: [
 				{
 					id: "24EBFE687EC57F6D"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "emp_engines:obsidian_key"
+					}
+					type: "item"
 				}
 			]
 			x: 1.0d

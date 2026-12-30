@@ -19,6 +19,8 @@ import java.util.List;
 /**
  * Adds Resonant Antennas to chest loot:
  * T1 in any chest, T2 in dungeon-type chests far from spawn, T3 in chests inside the Etheric Skies.
+ * Its loot modifier file needs the {@code emp_engines:chest_loot} condition: the name check below also matches
+ * {@code blocks/chest}, what a chest drops when it is broken.
  */
 public class AntennaLootModifier extends LootModifier {
     public static final MapCodec<AntennaLootModifier> CODEC = RecordCodecBuilder.mapCodec(i -> codecStart(i).and(i.group(

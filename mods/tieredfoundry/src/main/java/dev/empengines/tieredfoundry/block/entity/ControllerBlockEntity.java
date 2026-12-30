@@ -29,7 +29,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -210,8 +209,6 @@ public class ControllerBlockEntity extends BlockEntity implements MenuProvider {
     }
     /** A Melter: the one-block foundry on a solid fuel heater (same block entity, smaller and slower). */
     public boolean isMelter() { return getBlockState().getBlock() instanceof dev.empengines.tieredfoundry.block.MelterBlock; }
-    /** 1, 1.5 or 2. */
-    public float effectiveTier() { return tier >= 2 ? 2 : fanRunning() ? 1.5F : 1; }
     /** Ore-yield multiplier right now for a material that melts at {@code meltTemp}. */
     public double yieldFor(int meltTemp) { return Config.yieldAt(heat, meltTemp); }
     /** The best ore yield heat alone can reach. */

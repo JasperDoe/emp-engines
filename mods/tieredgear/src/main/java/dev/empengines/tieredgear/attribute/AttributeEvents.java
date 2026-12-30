@@ -22,6 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -74,6 +75,7 @@ public final class AttributeEvents {
     public static final ResourceLocation MAGNETIC = TieredGear.id("magnetic");
     public static final ResourceLocation GILDED = TieredGear.id("gilded");
     public static final ResourceLocation PERFECT = TieredGear.id("perfect");
+    public static final ResourceLocation HARDENED = TieredGear.id("hardened");
     public static final ResourceLocation KEEN = TieredGear.id("keen");
     public static final ResourceLocation MOLTEN = TieredGear.id("molten");
     public static final ResourceLocation NON_SPARKING = TieredGear.id("non_sparking");
@@ -119,6 +121,14 @@ public final class AttributeEvents {
     private static final Map<UUID, long[]> LAST_TARGET = new ConcurrentHashMap<>();
     private static final Map<UUID, int[]> SEARING_CHAIN = new ConcurrentHashMap<>(); // target id, hits, tick of last hit
     private static final Map<UUID, Integer> ECHO_COUNT = new ConcurrentHashMap<>();
+    /** Entities a player muffled to level II hit, and when: that hit makes no vibration. */
+    private static final Map<UUID, Long> MUFFLED_HITS = new ConcurrentHashMap<>();
+    /** Burning mobs whose next hit on Molten armour misses, and until when. */
+    private static final Map<UUID, Long> MOLTEN_MISS = new ConcurrentHashMap<>();
+    /** A little over a mob's second between swings, so exactly one is lost. */
+    private static final int MOLTEN_MISS_TICKS = 30;
+    /** Chance of that miss, per point of Molten's value (25% at level I). */
+    private static final double MOLTEN_MISS_CHANCE = 2.5;
     private static final List<Zone> ZONES = new ArrayList<>();
 
     private record Zone(ServerLevel level, Vec3 pos, UUID owner, int[] ticksLeft, float damage) {}
@@ -148,6 +158,11 @@ public final class AttributeEvents {
             if (GearStats.isGear(s)) best = Math.max(best, GearAttributes.value(s, id));
         }
         return best;
+    }
+
+    /** Jingling worn, unless Galvanising on any worn piece cancels it. */
+    private static boolean jingles(LivingEntity e) {
+        return worn(e, JINGLING) > 0 && worn(e, GearAttributes.GALVANISING) <= 0;
     }
 
     /** Strongest value of an attribute on the gear in an entity's hands. */
@@ -211,6 +226,27 @@ public final class AttributeEvents {
     public static void incoming(LivingIncomingDamageEvent e) {
         LivingEntity target = e.getEntity();
         if (target.level().isClientSide) return;
+
+        // Molten armour: a burning mob that hit you sometimes misses its next hit
+        double moltenWorn = wornValue(target, MOLTEN);
+        Mob burner = moltenWorn > 0 && e.getSource().getEntity() instanceof Mob m && e.getSource().getDirectEntity() == m ? m : null;
+        if (burner != null) {
+            long now = target.level().getGameTime();
+            Long until = MOLTEN_MISS.remove(burner.getUUID());
+            if (until != null && now < until) {
+                e.setCanceled(true);
+                return;
+            }
+            if (burner.isOnFire() && target.getRandom().nextDouble() < moltenWorn * MOLTEN_MISS_CHANCE) {
+                if (MOLTEN_MISS.size() > 256) MOLTEN_MISS.clear();
+                MOLTEN_MISS.put(burner.getUUID(), now + MOLTEN_MISS_TICKS);
+            }
+        }
+        // Muffled at level II: your melee hits make no vibration
+        if (e.getSource().getEntity() instanceof Player p && e.getSource().getDirectEntity() == p && worn(p, MUFFLED) >= 2) {
+            if (MUFFLED_HITS.size() > 256) MUFFLED_HITS.clear();
+            MUFFLED_HITS.put(target.getUUID(), target.level().getGameTime());
+        }
 
         // Melee hits by a player with Tiered Gear in hand
         if (e.getSource().getEntity() instanceof Player p && e.getSource().getDirectEntity() == p && GearStats.isGear(p.getMainHandItem())) {
@@ -327,9 +363,30 @@ public final class AttributeEvents {
                 shock(sl, tp, attacker, (float) v);
             }
         }
-        double molten = wornValue(target, MOLTEN);
-        if (molten > 0 && e.getSource().getEntity() instanceof LivingEntity attacker && e.getSource().getDirectEntity() == attacker) {
-            attacker.igniteForSeconds((float) (molten * Config.MOLTEN_FIRE_SECONDS.get()));
+        if (moltenWorn > 0 && e.getSource().getEntity() instanceof LivingEntity attacker && e.getSource().getDirectEntity() == attacker) {
+            attacker.igniteForSeconds((float) (moltenWorn * Config.MOLTEN_FIRE_SECONDS.get()));
+        }
+    }
+
+    /** Hardened armour: an explosion or fire takes one durability from it, however strong it is. */
+    @SubscribeEvent
+    public static void armourWear(net.neoforged.neoforge.event.entity.living.ArmorHurtEvent e) {
+        if (!e.getDamageSource().is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION) && !e.getDamageSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) return;
+        for (var slot : e.getArmorMap().keySet()) {
+            ItemStack s = e.getArmorItemStack(slot);
+            if (GearStats.isGear(s) && GearAttributes.level(s, HARDENED) > 0) e.setNewDamage(slot, Math.min(1F, e.getNewDamage(slot)));
+        }
+    }
+
+    /** Non-sparking armour: a creeper's fuse burns at half speed while someone wearing it is near. */
+    @SubscribeEvent
+    public static void creeperFuse(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre e) {
+        if (!(e.getEntity() instanceof Creeper c) || c.level().isClientSide || c.getSwellDir() <= 0 || c.isIgnited() || c.tickCount % 2 != 0) return;
+        for (Player p : c.level().players()) {
+            if (p.distanceToSqr(c) <= 64 && worn(p, NON_SPARKING) > 0) {
+                c.setSwellDir(0);   // no fuse this tick; its goal lights it again
+                return;
+            }
         }
     }
 
@@ -481,19 +538,18 @@ public final class AttributeEvents {
         }
     }
 
-    /** Conductive: in hand, lightning doesn't hurt and makes you stronger for a while; worn, it only doesn't hurt. */
+    /** Conductive: lightning doesn't hurt; for a while after, in hand it makes your attacks stronger, worn your armour. */
     @SubscribeEvent
     public static void lightning(EntityStruckByLightningEvent e) {
         if (!(e.getEntity() instanceof Player p)) return;
-        if (inHand(p, CONDUCTIVE) <= 0) {
-            if (worn(p, CONDUCTIVE) > 0) e.setCanceled(true);
-            return;
-        }
-        double v = inHandValue(p, CONDUCTIVE);
+        int held = (int) (inHandValue(p, CONDUCTIVE) * 20), worn = (int) (wornValue(p, CONDUCTIVE) * 20);
+        if (held <= 0 && worn <= 0) return;
         e.setCanceled(true);
-        int ticks = (int) (v * 20);
-        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, 0));
-        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 0));
+        if (held > 0) {
+            p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, held, 0));
+            p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, held, 0));
+        }
+        if (worn > 0) p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, worn, 1));
     }
 
     @SubscribeEvent
@@ -559,13 +615,6 @@ public final class AttributeEvents {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         ServerLevel level = p.serverLevel();
 
-        double buoy = Math.max(GearStats.isGear(p.getMainHandItem()) ? GearAttributes.value(p.getMainHandItem(), BUOYANT) : 0,
-                GearStats.isGear(p.getOffhandItem()) ? GearAttributes.value(p.getOffhandItem(), BUOYANT) : 0);
-        if (buoy > 0 && p.isInWater()) {
-            p.setDeltaMovement(p.getDeltaMovement().add(0, buoy, 0));
-            p.hurtMarked = true;
-        }
-
         if (p.tickCount % 5 == 0) {
             double range = GearAttributes.heldValue(p, MAGNETIC);   // hands or armour
             if (range > 0) {
@@ -591,7 +640,7 @@ public final class AttributeEvents {
 
         int every = Config.JINGLING_STEP_TICKS.get();
         if (p.tickCount % every == 0 && p.isShiftKeyDown() && p.onGround() && p.getDeltaMovement().horizontalDistanceSqr() > 1.0E-4
-                && worn(p, JINGLING) > 0) {
+                && jingles(p)) {
             level.gameEvent(p, net.minecraft.world.level.gameevent.GameEvent.ENTITY_ACTION, p.position());   // heard even while sneaking
         }
 
@@ -604,7 +653,7 @@ public final class AttributeEvents {
             }
         }
 
-        if (level.isThundering() && p.getRandom().nextInt(20 * 60) == 0 && inHand(p, CONDUCTIVE) > 0
+        if (level.isThundering() && p.getRandom().nextInt(20 * 60) == 0 && (inHand(p, CONDUCTIVE) > 0 || worn(p, CONDUCTIVE) > 0)
                 && level.canSeeSky(p.blockPosition().above())) {
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
             if (bolt != null) {
@@ -614,9 +663,20 @@ public final class AttributeEvents {
         }
     }
 
-    /** Muffled: your steps and landings make no vibration. */
+    /** Buoyant: extra upward speed while swimming up. Players move themselves, so client.SwimClient applies it. */
+    public static double buoyancy(Player p) {
+        return inHandValue(p, BUOYANT);
+    }
+
+    /** Muffled: your steps and landings make no vibration, nor (from level II) do your hits. */
     @SubscribeEvent
     public static void vibration(net.neoforged.neoforge.event.VanillaGameEvent e) {
+        if (e.getCause() instanceof LivingEntity hit && !e.getLevel().isClientSide && (e.getVanillaEvent().is(net.minecraft.world.level.gameevent.GameEvent.ENTITY_DAMAGE)
+                || e.getVanillaEvent().is(net.minecraft.world.level.gameevent.GameEvent.ENTITY_DIE))) {
+            Long at = MUFFLED_HITS.get(hit.getUUID());
+            if (at != null && at == e.getLevel().getGameTime()) e.setCanceled(true);
+            return;
+        }
         if (!(e.getCause() instanceof Player p) || p.level().isClientSide) return;
         var ev = e.getVanillaEvent();
         if ((ev.is(net.minecraft.world.level.gameevent.GameEvent.STEP) || ev.is(net.minecraft.world.level.gameevent.GameEvent.HIT_GROUND))
@@ -626,7 +686,7 @@ public final class AttributeEvents {
     /** Jingling: mobs notice you from further away. */
     @SubscribeEvent
     public static void visibility(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingVisibilityEvent e) {
-        if (e.getEntity() instanceof Player p && worn(p, JINGLING) > 0) e.modifyVisibility(Config.JINGLING_VISIBILITY.get());
+        if (e.getEntity() instanceof Player p && jingles(p)) e.modifyVisibility(Config.JINGLING_VISIBILITY.get());
     }
 
     @SubscribeEvent

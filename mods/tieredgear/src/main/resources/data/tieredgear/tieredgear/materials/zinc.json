@@ -42,7 +42,8 @@
         "tint": false,
         "palette": {
           "source": "create:textures/item/zinc_ingot.png",
-          "trim": 2
+          "trim": 2,
+          "lift": 0.45
         }
       }
     },

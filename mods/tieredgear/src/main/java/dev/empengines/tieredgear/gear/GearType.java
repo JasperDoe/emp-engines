@@ -104,16 +104,6 @@ public enum GearType {
         };
     }
 
-    /** Vanilla's empty-slot icon for this gear in the block atlas, or null if vanilla has none. */
-    public String vanillaSlotIcon() {
-        return switch (this) {
-            case PICKAXE, AXE, SHOVEL, HOE, SWORD -> "item/empty_slot_" + id;
-            case BOW, CROSSBOW, ARROW -> null;
-            case HELMET, CHESTPLATE, LEGGINGS, BOOTS -> "item/empty_armor_slot_" + id;
-            default -> null;
-        };
-    }
-
     public static java.util.List<GearType> tools() {
         return java.util.Arrays.stream(values()).filter(g -> !g.isArmour()).toList();
     }

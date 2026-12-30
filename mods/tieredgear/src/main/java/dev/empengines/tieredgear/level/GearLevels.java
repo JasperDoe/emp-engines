@@ -104,14 +104,6 @@ public final class GearLevels {
         if (level > old.level()) levelledUp(stack, old.level(), level, player);
     }
 
-    /** Sets the level directly (commands). */
-    public static void setLevel(ItemStack stack, int level, ServerPlayer player) {
-        int old = GearStats.level(stack).level();
-        stack.set(Registry.LEVEL.get(), new GearLevel(level, 0));
-        if (level > old) levelledUp(stack, old, level, player);
-        else GearStats.recalculate(stack);
-    }
-
     private static void levelledUp(ItemStack stack, int from, int to, ServerPlayer player) {
         int sockets = new GearLevel(to, 0).socketLevels() - new GearLevel(from, 0).socketLevels();
         if (sockets > 0) ApothSockets.add(stack, sockets);

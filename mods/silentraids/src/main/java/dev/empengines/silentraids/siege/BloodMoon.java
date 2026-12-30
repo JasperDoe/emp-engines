@@ -1,6 +1,5 @@
 package dev.empengines.silentraids.siege;
 
-import dev.empengines.silentraids.ApothBridge;
 import dev.empengines.silentraids.Config;
 import dev.empengines.silentraids.SableCheck;
 import dev.empengines.silentraids.tier.PlayerTier;
@@ -22,7 +21,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -40,7 +38,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * The blood moon: every few nights (5 by default) in the Overworld. A warning at dusk the evening before, beds
+ * The blood moon: every few nights (5 by default) in the Overworld, if switched on (bloodMoon.enabled, off by default). A warning at dusk the evening before, beds
  * don't work on the night, and from nightfall to dawn every player who is online, in the Overworld and on the
  * ground gets a siege: waves of raiders spawning 30-40 blocks away that come for them and break in through
  * plain blocks. Players on a Sable ship or flying don't get waves (and a siege pauses while they're up there).
@@ -86,12 +84,14 @@ public final class BloodMoon {
     private static int time(ServerLevel ow) { return (int) (ow.getDayTime() % 24000L); }
 
     private static boolean isBloodDay(long day) {
+        if (!Config.ENABLED.get()) return false;
         int n = Config.INTERVAL.get();
         return (day + 1) % n == 0;
     }
 
-    /** Nights until the next blood moon (0 = tonight). */
+    /** Nights until the next blood moon (0 = tonight), or -1 when they are switched off. */
     public static int nightsUntil(ServerLevel ow) {
+        if (!Config.ENABLED.get()) return -1;
         long d = day(ow);
         if (time(ow) >= 23000) d++;
         for (int i = 0; i < 1000; i++) if (isBloodDay(d + i)) return i;
@@ -335,13 +335,6 @@ public final class BloodMoon {
             if (p == null) continue;
             p.getPersistentData().putLong(DONE_DAY, day + 1);
             p.sendSystemMessage(Component.literal("You held out against the night raid!").withStyle(ChatFormatting.GOLD));
-            if (p.getRandom().nextDouble() < Config.SURVIVE_SIGIL.get()) {
-                ItemStack sigil = ApothBridge.sigil(1);
-                if (!sigil.isEmpty()) {
-                    if (!p.getInventory().add(sigil)) p.drop(sigil, false);
-                    p.sendSystemMessage(Component.literal("You found a Sigil of Socketing among the fallen.").withStyle(ChatFormatting.AQUA));
-                }
-            }
         }
     }
 
@@ -369,7 +362,7 @@ public final class BloodMoon {
     public static Component status(ServerPlayer p) {
         ServerLevel ow = p.server.overworld();
         int n = nightsUntil(ow);
-        String moon = active(ow) ? "A night raid is under way." : n == 0 ? "Raiders come tonight." : n == 1 ? "The next night raid is tomorrow night." : "The next night raid is in " + n + " nights.";
+        String moon = active(ow) ? "A night raid is under way." : n < 0 ? "Night raids are switched off." : n == 0 ? "Raiders come tonight." : n == 1 ? "The next night raid is tomorrow night." : "The next night raid is in " + n + " nights.";
         int tier = PlayerTier.tier(p);
         double threat = PlayerTier.threat(p);
         return Component.literal(moon + "\n").withStyle(ChatFormatting.RED)

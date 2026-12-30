@@ -226,11 +226,6 @@ final class RaidMobs {
         return e.getPersistentData().getString(KIND);
     }
 
-    /** True if the player is near enough to the raider for it to chase them. */
-    static boolean inReach(Player p, Mob m) {
-        return p.level() == m.level() && p.distanceToSqr(m) < 96 * 96;
-    }
-
     static AABB around(Player p, double r) {
         return p.getBoundingBox().inflate(r);
     }

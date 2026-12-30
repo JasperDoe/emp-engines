@@ -16,15 +16,21 @@
       "durability": 5,
       "under_durability": 1.0,
       "under": {
-        "texture": "tieredgear:mail_cloth",
-        "colour": "#FFFFFF",
+        "texture": "minecraft:leather",
+        "colour": "#FFEFD0",
+        "shape": "tieredgear:leather_inset",
         "palette": {
-          "source": "minecraft:textures/block/white_wool.png"
+          "source": "tieredgear:textures/knit/wool.png",
+          "tile": true
         }
       },
       "worn": {
         "texture": "minecraft:leather",
-        "colour": "#FFFFFF"
+        "colour": "#FFEFD0",
+        "palette": {
+          "source": "tieredgear:textures/knit/wool.png",
+          "tile": true
+        }
       },
       "dyeable": true
     }

@@ -329,8 +329,13 @@
 			id: "58CD86A42D9E4D43"
 			tasks: [
 				{
+					count: 8L
 					id: "5A1013F8DB1A7B22"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "create:brass_ingot"
+					}
+					type: "item"
 				}
 			]
 			x: 13.5d
@@ -345,7 +350,11 @@
 			tasks: [
 				{
 					id: "46A0DE5C4387AB2F"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "create:precision_mechanism"
+					}
+					type: "item"
 				}
 			]
 			x: 16.5d
@@ -362,7 +371,9 @@
 			tasks: [
 				{
 					id: "139E745450085284"
-					type: "checkmark"
+					stage: "emp_engines:brass_age"
+					team_stage: false
+					type: "gamestage"
 				}
 			]
 			x: 20.0d
@@ -377,7 +388,16 @@
 			tasks: [
 				{
 					id: "59E4129E47600845"
-					type: "checkmark"
+					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/foundry_heat"
+							}
+						}
+						count: 1
+						id: "tieredfoundry:air_duct"
+					}
+					type: "item"
 				}
 			]
 			x: 5.0d

@@ -1,6 +1,5 @@
 package dev.empengines.tieredgear.item;
 
-import dev.empengines.tieredgear.Config;
 
 import dev.empengines.tieredgear.TieredGear;
 import dev.empengines.tieredgear.data.GearData;
@@ -31,11 +30,16 @@ public class GearArmorItem extends ArmorItem implements TieredGearItem {
     private final GearType gearType;
 
     /** A worn texture shortened (plates) and recoloured (a palette); the client makes them (client.ArmourTextures). */
+    /** Where worn plates are cut short so the lining shows: the chest's hem and sleeves, or the edges of the other pieces
+     * (helmet rim and boot tops on the outer layer, leg cuffs on the inner one). */
+    public enum Trim { NONE, CHEST, OUTER_EDGES, INNER_EDGES }
+
     public interface WornTextures {
-        ResourceLocation get(ResourceLocation base, boolean trim, java.util.Optional<GearMaterial.Palette> palette);
+        /** {@code plates}: null, or the plate texture this lining is worn under: only what the cut plates leave open is kept. */
+        ResourceLocation get(ResourceLocation base, Trim trim, java.util.Optional<GearMaterial.Palette> palette, @Nullable ResourceLocation plates);
     }
 
-    public static WornTextures WORN = (base, trim, palette) -> base;
+    public static WornTextures WORN = (base, trim, palette, plates) -> base;
 
     public GearArmorItem(GearType gearType, Holder<ArmorMaterial> material, Item.Properties props) {
         super(material, gearType.armourType(), props);
@@ -71,10 +75,11 @@ public class GearArmorItem extends ArmorItem implements TieredGearItem {
     private static final ResourceLocation INSULATED = TieredGear.id("insulated");
 
     /**
-     * Worn textures by layer (the material's layers in order: 0 lining, 1 plating, 2 bolts; Registry.GEAR_ARMOR):
+     * Worn textures by layer (the material's layers in order: 0 lining, 1 plating; Registry.GEAR_ARMOR):
      * <ul>
      * <li>plated: the lining's look under plates on the helmet, boots and leggings (the chest and arms are the mail
-     * model, client.MailLayer), the plates' worn texture shortened on the body, the bolts;</li>
+     * model, client.MailLayer), the plates' worn texture shortened on the body. Leather and wool are worn whole
+     * under the other pieces too, whose plates stop a pixel or two short so the lining and its dye show at the edges;</li>
      * <li>a lining alone: the lining's worn texture, nothing else.</li>
      * </ul>
      * Each may be recoloured by its palette. Colours: see ClientSetup.
@@ -88,16 +93,24 @@ public class GearArmorItem extends ArmorItem implements TieredGearItem {
             case 1 -> {
                 if (alone) yield own("empty", inner);
                 GearMaterial.Worn w = plates(stack).worn();
-                yield WORN.get(w.layer(inner), !inner, w.palette());
+                yield WORN.get(w.layer(inner), plateTrim(stack, inner), w.palette(), null);
             }
-            case 2 -> alone || !Config.ARMOUR_BOLTS.get() ? own("empty", inner) : own("rivets", inner);   // bolts off by default for now
             default -> {
                 GearMaterial.Worn w = lining == null ? (alone ? GearMaterial.Worn.LINING_ALONE : GearMaterial.Worn.MAIL)
-                        : alone ? lining.worn() : lining.under();
+                        : alone || slot != EquipmentSlot.CHEST && lining.dyeable() ? lining.worn() : lining.under();
                 if (!alone && slot == EquipmentSlot.CHEST && w.shape().isPresent()) yield own("empty", inner);   // drawn by MailLayer
-                yield WORN.get(w.layer(inner), false, w.palette());
+                boolean edges = !alone && slot != EquipmentSlot.CHEST && lining != null && lining.dyeable();
+                yield WORN.get(w.layer(inner), !edges ? Trim.NONE : inner ? Trim.INNER_EDGES : Trim.OUTER_EDGES, w.palette(),
+                        edges ? plates(stack).worn().layer(inner) : null);
             }
         };
+    }
+
+    /** Where this piece's plates are cut short. */
+    public Trim plateTrim(ItemStack stack, boolean inner) {
+        if (getEquipmentSlot() == EquipmentSlot.CHEST) return Trim.CHEST;
+        GearMaterial.Lining lining = lining(stack);
+        return lining == null || !lining.dyeable() ? Trim.NONE : inner ? Trim.INNER_EDGES : Trim.OUTER_EDGES;
     }
 
     private static ResourceLocation own(String kind, boolean inner) {

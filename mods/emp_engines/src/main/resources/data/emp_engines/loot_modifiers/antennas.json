@@ -1,6 +1,10 @@
 {
   "type": "emp_engines:antennas",
-  "conditions": [],
+  "conditions": [
+    {
+      "condition": "emp_engines:chest_loot"
+    }
+  ],
   "t1_chance": 0.04,
   "t2_chance": 0.35,
   "t2_min_distance": 3000,

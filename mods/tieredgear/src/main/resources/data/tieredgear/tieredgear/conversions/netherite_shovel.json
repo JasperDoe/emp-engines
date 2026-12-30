@@ -3,5 +3,5 @@
   "gear": "shovel",
   "head": "tieredgear:netherite",
   "handle": "tieredgear:wood",
-  "binding": "tieredgear:string"
+  "binding": "tieredgear:wood"
 }

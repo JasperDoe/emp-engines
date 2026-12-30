@@ -1,1 +1,1 @@
-{ "parent": "minecraft:item/generated", "textures": { "layer0": "minecraft:item/nether_star" } }
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "emp_engines:item/resonant_antenna_t3" } }

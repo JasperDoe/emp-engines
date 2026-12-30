@@ -47,8 +47,6 @@ public final class DeckScan {
         scan();
     }
 
-    public boolean hasLoot() { return !loot.isEmpty(); }
-
     private void scan() {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int x = box.minX(); x <= box.maxX(); x++)
@@ -146,43 +144,6 @@ public final class DeckScan {
             if (chosen.size() >= count) break;
         }
         return chosen;
-    }
-
-    /**
-     * Spots along this ship's edge on {@code side} (a horizontal direction in its own frame) where a rope
-     * can be tied: on the main deck (the walkable layer with the most room in the lower part of the
-     * hull, so not the top of a balloon), the outermost spot of each row, at least 3 apart.
-     */
-    public List<BlockPos> edgeSpots(int count, Direction side) {
-        int top = box.minY() + (int) Math.ceil((box.maxY() - box.minY()) * 0.65);
-        Map<Integer, Integer> perLayer = new HashMap<>();
-        for (BlockPos p : walkable) if (p.getY() <= top) perLayer.merge(p.getY(), 1, Integer::sum);
-        int deckY = perLayer.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(Integer.MIN_VALUE);
-        if (deckY == Integer.MIN_VALUE) return List.of();
-        boolean alongX = side.getAxis() == Direction.Axis.Z;   // rows run along the other axis
-        int out = side.getAxisDirection().getStep();
-        // For each row, the walkable spot furthest out towards the side.
-        Map<Integer, BlockPos> outermost = new HashMap<>();
-        for (BlockPos p : walkable) {
-            if (p.getY() != deckY) continue;
-            int row = alongX ? p.getX() : p.getZ();
-            outermost.merge(row, p, (a, b) -> depth(a, side) * out >= depth(b, side) * out ? a : b);
-        }
-        double mid = alongX ? (box.minX() + box.maxX()) / 2.0 : (box.minZ() + box.maxZ()) / 2.0;
-        List<BlockPos> rows = new ArrayList<>(outermost.values());
-        rows.sort(Comparator.comparingDouble((BlockPos p) -> -depth(p, side) * out)
-                .thenComparingDouble(p -> Math.abs((alongX ? p.getX() : p.getZ()) - mid)));
-        List<BlockPos> chosen = new ArrayList<>();
-        for (BlockPos p : rows) {
-            int row = alongX ? p.getX() : p.getZ();
-            if (chosen.stream().allMatch(c -> Math.abs((alongX ? c.getX() : c.getZ()) - row) >= 3)) chosen.add(p);
-            if (chosen.size() >= count) break;
-        }
-        return chosen;
-    }
-
-    private static int depth(BlockPos p, Direction side) {
-        return side.getAxis() == Direction.Axis.X ? p.getX() : p.getZ();
     }
 
     /** Where to stand to reach this loot again later (the inventory may have moved by then: re-scan if so). */

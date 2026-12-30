@@ -102,7 +102,16 @@
 			tasks: [
 				{
 					id: "2025238CF7D5010B"
-					type: "checkmark"
+					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/boiler_heaters"
+							}
+						}
+						count: 1
+						id: "minecraft:campfire"
+					}
+					type: "item"
 				}
 			]
 			x: 2.5d
@@ -160,7 +169,11 @@
 			tasks: [
 				{
 					id: "5A7BB2F4B7B6CDC7"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "createaddition:straw"
+					}
+					type: "item"
 				}
 			]
 			x: 2.5d

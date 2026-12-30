@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:story/mine_stone",
+  "criteria": {
+    "stone_pickaxe_stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tieredgear:pickaxe",
+            "components": {
+              "tieredgear:parts": {
+                "head": "tieredgear:stone",
+                "handle": "tieredgear:wood",
+                "binding": "tieredgear:stone"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "stone_pickaxe_string": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tieredgear:pickaxe",
+            "components": {
+              "tieredgear:parts": {
+                "head": "tieredgear:stone",
+                "handle": "tieredgear:wood",
+                "binding": "tieredgear:string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "stone_pickaxe_wood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tieredgear:pickaxe",
+            "components": {
+              "tieredgear:parts": {
+                "head": "tieredgear:stone",
+                "handle": "tieredgear:wood",
+                "binding": "tieredgear:wood"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "title": {
+      "translate": "advancements.story.upgrade_tools.title"
+    },
+    "description": {
+      "translate": "advancements.story.upgrade_tools.description"
+    },
+    "icon": {
+      "id": "tieredgear:pickaxe",
+      "count": 1,
+      "components": {
+        "tieredgear:parts": {
+          "head": "tieredgear:stone",
+          "handle": "tieredgear:wood",
+          "binding": "tieredgear:stone"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "stone_pickaxe_stone",
+      "stone_pickaxe_string",
+      "stone_pickaxe_wood"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "tieredfoundry:sand_cast",
+      "required": false
+    },
+    {
+      "id": "tieredfoundry:gold_cast",
+      "required": false
+    }
+  ]
+}

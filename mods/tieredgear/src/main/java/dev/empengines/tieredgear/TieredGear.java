@@ -47,6 +47,7 @@ public final class TieredGear {
     private void setup(FMLCommonSetupEvent e) {
         e.enqueueWork(() -> {
             if (ModList.get().isLoaded("tieredfoundry")) FoundryCompat.register();
+            if (ModList.get().isLoaded("ftbquests")) dev.empengines.tieredgear.compat.QuestFilter.Adapter.register();
             // dispensers fire Tiered Gear arrows like vanilla ones
             net.minecraft.world.level.block.DispenserBlock.registerProjectileBehavior(Registry.ARROW.get());
             for (var t : dev.empengines.tieredgear.gear.GearType.armour())   // washing dye out, as leather armour

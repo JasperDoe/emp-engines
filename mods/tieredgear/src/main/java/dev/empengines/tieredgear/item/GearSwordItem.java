@@ -1,6 +1,5 @@
 package dev.empengines.tieredgear.item;
 
-import dev.empengines.tieredgear.gear.GearStats;
 import dev.empengines.tieredgear.gear.GearType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;

@@ -22,10 +22,8 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -41,14 +39,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * <li>Crushing: hits do more per armour point the target has; worn, an armoured attacker's hits do less.</li>
  * <li>Rending: hits take armour points off the target for a while (not stacking); worn, Keen and Rending don't
  * work on you.</li>
- * <li>Lofting: hits knock the target straight up, about the value in blocks, instead of back.</li>
+ * <li>Lofting (armour): a mob that hits you in melee is knocked back, further at a higher value.</li>
  * <li>Drifting (armour): falling while sneaking is slowed by the value, and doesn't hurt.</li>
  * <li>Eclipse: hits do more at night or in the dark; worn, you take less in daylight. Both count everywhere outside
  * the Overworld, and on gear with Resonant.</li>
  * <li>Ringing: hits (or being hit, worn) ring out and make hostile mobs within the value in blocks glow.</li>
  * <li>Resonant: a stronger Precious (GearAttributes.value); conditions of the gear's other traits count as met.</li>
  * </ul>
- * Lofting, Crushing, Rending and Eclipse also work through arrows (the bow's or the arrow's, whichever is stronger).
+ * Crushing, Rending and Eclipse also work through arrows (the bow's or the arrow's, whichever is stronger).
  */
 public final class MetalTraits {
     public static final ResourceLocation CRUSHING = TieredGear.id("crushing");
@@ -60,7 +58,9 @@ public final class MetalTraits {
     public static final ResourceLocation RESONANT = TieredGear.id("resonant");
     private static final ResourceLocation RENT = TieredGear.id("rending");
 
-    private static final Map<UUID, Double> LOFT = new ConcurrentHashMap<>();
+    /** Lofting: knockback strength per point of its value (vanilla's hits have 0.4). */
+    private static final double LOFTING_STRENGTH = 0.25;
+
     private record Rent(ServerLevel level, UUID id, long until) {}
     private static final Map<UUID, Rent> RENT_UNTIL = new ConcurrentHashMap<>();
 
@@ -128,8 +128,6 @@ public final class MetalTraits {
             if (eclipse > 0 && (res || dark(target))) amount *= (float) (1 + eclipse);
             double rend = v.applyAsDouble(RENDING);
             if (rend > 0 && !rendProof(target)) rend(sl, target, rend);
-            double loft = v.applyAsDouble(LOFTING);
-            if (loft > 0) LOFT.put(target.getUUID(), loft);
             if (e.getSource().getDirectEntity() instanceof Player p) {
                 double ring = v.applyAsDouble(RINGING);
                 if (ring > 0) ring(sl, p, target.position(), ring);
@@ -141,6 +139,9 @@ public final class MetalTraits {
             double crush = best(target, CRUSHING, true);
             if (crush > 0 && e.getSource().getDirectEntity() == attacker)
                 amount *= (float) (1 - Math.min(Config.CRUSHING_ARMOUR_CAP.get(), crush * attacker.getArmorValue()));
+            double loft = best(target, LOFTING, true);
+            if (loft > 0 && e.getSource().getDirectEntity() == attacker)
+                attacker.knockback(loft * LOFTING_STRENGTH, target.getX() - attacker.getX(), target.getZ() - attacker.getZ());
             double eclipse = best(target, ECLIPSE, true);
             if (eclipse > 0 && (daylight(target) || anyResonantArmour(target))) amount *= (float) (1 - eclipse);
             double ring = best(target, RINGING, true);
@@ -162,21 +163,6 @@ public final class MetalTraits {
         sl.playSound(null, at.x, at.y, at.z, SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 0.7F, 1.2F);
         for (Mob m : sl.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(radius), m -> m instanceof Enemy && m.isAlive()))
             m.addEffect(new MobEffectInstance(MobEffects.GLOWING, Config.RINGING_GLOW_TICKS.get(), 0), p);
-    }
-
-    /** Lofting: the hit's knockback goes straight up instead. */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public static void knockback(LivingKnockBackEvent e) {
-        Double h = LOFT.remove(e.getEntity().getUUID());
-        if (h == null || e.isCanceled()) return;
-        e.setCanceled(true);
-        LivingEntity t = e.getEntity();
-        double kb = t.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-        double up = Math.sqrt(2 * 0.08 * h) * 1.1 * Math.max(0, 1 - kb);
-        Vec3 m = t.getDeltaMovement();
-        t.setDeltaMovement(m.x * 0.2, Math.max(m.y, up), m.z * 0.2);
-        t.hasImpulse = true;
-        t.hurtMarked = true;
     }
 
     /** Drifting: falling while sneaking is slowed, and the fall doesn't count. Runs on both sides (players move
@@ -204,7 +190,6 @@ public final class MetalTraits {
                 if (armour != null) armour.removeModifier(RENT);
             }
         }
-        if (LOFT.size() > 256) LOFT.clear();
     }
 
     private MetalTraits() {}

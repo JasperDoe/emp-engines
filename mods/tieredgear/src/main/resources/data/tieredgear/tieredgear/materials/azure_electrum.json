@@ -46,8 +46,9 @@
         "texture": "minecraft:iron",
         "tint": false,
         "palette": {
-          "source": "tieredgear:textures/item/azure_electrum_ingot.png",
-          "trim": 1
+          "source": "tieredgear:textures/palette/azure_electrum.png",
+          "trim": 0,
+          "lift": 0.45
         }
       }
     },

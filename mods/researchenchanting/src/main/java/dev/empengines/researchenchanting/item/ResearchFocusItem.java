@@ -36,11 +36,6 @@ public class ResearchFocusItem extends Item {
         return stack.is(Registry.RESEARCH_FOCUS.get()) ? stack.get(Registry.RESEARCH.get()) : null;
     }
 
-    public static boolean isResearched(ItemStack stack) {
-        ResearchData d = data(stack);
-        return d != null && d.hasResearch();
-    }
-
     @Override
     public Component getName(ItemStack stack) {
         ResearchData d = data(stack);

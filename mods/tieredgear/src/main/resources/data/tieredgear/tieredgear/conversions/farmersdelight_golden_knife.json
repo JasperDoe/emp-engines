@@ -9,5 +9,5 @@
   "gear": "knife",
   "head": "tieredgear:gold",
   "handle": "tieredgear:wood",
-  "binding": "tieredgear:string"
+  "binding": "tieredgear:wood"
 }

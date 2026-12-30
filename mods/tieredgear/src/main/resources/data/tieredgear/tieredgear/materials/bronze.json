@@ -43,7 +43,8 @@
         "tint": false,
         "palette": {
           "source": "createmechanisms:textures/item/bronze.png",
-          "trim": 1
+          "trim": 1,
+          "lift": 0.45
         }
       }
     },

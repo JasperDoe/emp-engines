@@ -2,7 +2,7 @@
   "category": "emp_engines:research",
   "title": "Gem Cutting",
   "description": "Research setting gems into gear and improving them.",
-  "icon": "apotheosis:sigil_of_socketing",
+  "icon": "apotheosis:gem",
   "x": 3,
   "y": 6,
   "parents": [

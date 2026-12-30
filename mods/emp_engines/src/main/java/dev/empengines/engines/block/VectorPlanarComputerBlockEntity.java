@@ -11,7 +11,6 @@ import dev.empengines.engines.launch.LaunchPath;
 import dev.empengines.engines.launch.Platform;
 import dev.empengines.engines.launch.SableBridge;
 import dev.empengines.engines.sky.SkyRuns;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -134,13 +133,6 @@ public class VectorPlanarComputerBlockEntity extends SmartBlockEntity implements
 
     @Override
     protected AABB createRenderBoundingBox() { return AABB.INFINITE; }
-
-    /** For Ponder scenes: show a platform glowing at a given charge without a server behind it. */
-    public void ponderPreview(Platform p, float fraction) {
-        platform = p;
-        required = 1000;
-        charge = Math.round(fraction * 1000);
-    }
 
     // --- structure check and charging --------------------------------------------------
 
@@ -400,27 +392,6 @@ public class VectorPlanarComputerBlockEntity extends SmartBlockEntity implements
         net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
                 navSlot.getStackInSlot(0));
         navSlot.setStackInSlot(0, net.minecraft.world.item.ItemStack.EMPTY);
-    }
-
-    public void report(Player player) {
-        if (phase != Phase.IDLE) {
-            player.displayClientMessage(Component.literal("Launch in progress.").withStyle(ChatFormatting.GOLD), false);
-            return;
-        }
-        refresh();
-        if (platform == null) {
-            player.displayClientMessage(Component.literal(problem == null ? "No launch platform found." : problem).withStyle(ChatFormatting.RED), false);
-            return;
-        }
-        int w = platform.maxX() - platform.minX() + 1, d = platform.maxZ() - platform.minZ() + 1;
-        player.displayClientMessage(Component.literal("Platform " + w + " x " + d + ", pylon tier " + platform.tier()
-                + " (" + Config.runMinutes(platform.tier()) + " minute run)").withStyle(ChatFormatting.AQUA), false);
-        player.displayClientMessage(Component.literal(inputs.size() + (inputs.size() == 1 ? " shaft input" : " shaft inputs")
-                + (inputRpm > 0 ? ", " + inputRpm + " RPM in" : ", no rotation")), false);
-        player.displayClientMessage(Component.literal(shipId == null ? "No ship above the platform." : String.format("Ship mass %.0f", shipMass)), false);
-        player.displayClientMessage(Component.literal(String.format("Charge %d%%", Math.round(chargeFraction() * 100))
-                + (charge >= required ? " - ready. Apply a redstone signal to launch." : "")), false);
-        if (problem != null) player.displayClientMessage(Component.literal(problem).withStyle(ChatFormatting.GRAY), false);
     }
 
     // --- save and sync -----------------------------------------------------------------

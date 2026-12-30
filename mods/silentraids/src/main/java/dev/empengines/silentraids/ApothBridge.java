@@ -7,10 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.RandomSource;
@@ -28,7 +25,6 @@ public final class ApothBridge {
     public static final ResourceLocation RARITY = ResourceLocation.fromNamespaceAndPath("apotheosis", "rarity");
     public static final ResourceLocation SOCKETED_GEMS = ResourceLocation.fromNamespaceAndPath("apotheosis", "socketed_gems");
     public static final ResourceLocation GEM = ResourceLocation.fromNamespaceAndPath("apotheosis", "gem");
-    public static final ResourceLocation SIGIL = ResourceLocation.fromNamespaceAndPath("apotheosis", "sigil_of_socketing");
     /** Persistent-data keys Apotheosis puts on its bosses. */
     public static final String BOSS_KEY = "apoth.boss", MINIBOSS_KEY = "apoth.miniboss";
 
@@ -155,11 +151,6 @@ public final class ApothBridge {
         }
     }
 
-    public static ItemStack sigil(int count) {
-        Item item = BuiltInRegistries.ITEM.get(SIGIL);
-        return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item, count);
-    }
-
     @SuppressWarnings("unchecked")
     public static DataComponentType<Integer> socketsComponent() {
         return (DataComponentType<Integer>) BuiltInRegistries.DATA_COMPONENT_TYPE.get(SOCKETS);
@@ -173,12 +164,6 @@ public final class ApothBridge {
     public static void setSockets(ItemStack stack, int sockets) {
         DataComponentType<Integer> type = socketsComponent();
         if (type != null) stack.set(type, Math.max(0, Math.min(16, sockets)));
-    }
-
-    /** True if the item has at least one gem socketed. */
-    public static boolean hasGems(ItemStack stack) {
-        DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(SOCKETED_GEMS);
-        return type != null && stack.get(type) instanceof ItemContainerContents gems && gems.nonEmptyItems().iterator().hasNext();
     }
 
     /** True for Apotheosis affix gear (anything with a rarity or affixes that isn't a gem). */

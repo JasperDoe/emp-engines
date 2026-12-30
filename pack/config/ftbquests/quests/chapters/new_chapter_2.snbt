@@ -123,6 +123,11 @@
 					count: 4L
 					id: "22DCD18C8EA213C7"
 					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/sails"
+							}
+						}
 						count: 1
 						id: "simulated_addition:oak_sail"
 					}
@@ -184,6 +189,11 @@
 					count: 8L
 					id: "18821F24374C640A"
 					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/envelopes"
+							}
+						}
 						count: 1
 						id: "aeronautics:white_envelope"
 					}

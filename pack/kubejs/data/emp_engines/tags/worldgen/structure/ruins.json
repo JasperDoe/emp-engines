@@ -1,0 +1,134 @@
+{
+  "values": [
+    "#minecraft:ruined_portal",
+    "#minecraft:ocean_ruin",
+    {
+      "id": "#emp_engines:quest_dungeons",
+      "required": false
+    },
+    {
+      "id": "#terralith:rubble",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/common/ruins",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/common/small_desert_ruins",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/common/small_swamp_ruins",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/common/elven_pillars",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/common/smoldering_altar",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/common/strange_stone",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/all_abandoned",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/buried_village",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/destroyed_house",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/graveyard",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/ruine_bateaux",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/ruine_cabane",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/ruine_tour",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/ritual",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/medium/stonehedge",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/abandoned_castle_pillager",
+      "required": false
+    },
+    {
+      "id": "trek:overworld/rare/sunken_city",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:abandoned_small_castle",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:basalt_castle",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:basalt_factory_ruin",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:concrete_mill_ruins_desert",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:concrete_mill_ruins_shore",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:dark_witch_keep",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:forgotten_remnants",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:infested_castle_stony",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:lumpy_tower",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:old_fort",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:old_stable",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:old_tiny_house",
+      "required": false
+    },
+    {
+      "id": "wabi_sabi_structures:sunken_steamboat",
+      "required": false
+    }
+  ]
+}

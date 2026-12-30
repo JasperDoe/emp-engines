@@ -1,5 +1,6 @@
 package dev.empengines.tieredgear;
 
+import dev.empengines.tieredgear.compat.QuestFilter;
 import com.mojang.serialization.Codec;
 import dev.empengines.tieredgear.block.TinkeringTableBlock;
 import dev.empengines.tieredgear.data.GearData;
@@ -34,7 +35,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -56,7 +56,11 @@ public final class Registry {
     public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, TieredGear.MODID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, TieredGear.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, TieredGear.MODID);
+    public static final DeferredRegister<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.loot.IGlobalLootModifier>> LOOT_MODIFIERS =
+            DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, TieredGear.MODID);
+    static { LOOT_MODIFIERS.register("gilded_barter", () -> dev.empengines.tieredgear.attribute.GildedBarter.CODEC); }
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TieredGear.MODID);
+    public static final DeferredRegister<net.minecraft.advancements.critereon.ItemSubPredicate.Type<?>> ITEM_PREDICATES = DeferredRegister.create(Registries.ITEM_SUB_PREDICATE_TYPE, TieredGear.MODID);
     public static final DeferredRegister<net.minecraft.world.item.ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, TieredGear.MODID);
 
     /**
@@ -70,10 +74,9 @@ public final class Registry {
                             net.minecraft.world.item.ArmorItem.Type.LEGGINGS, 0, net.minecraft.world.item.ArmorItem.Type.BOOTS, 0,
                             net.minecraft.world.item.ArmorItem.Type.BODY, 0),
                     9, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON, net.minecraft.world.item.crafting.Ingredient::of,
-                    // drawn in order: lining (under), plating, bolts (rivets); each tinted by its part's material
+                    // drawn in order: lining (under), plating; each tinted by its part's material
                     List.of(new net.minecraft.world.item.ArmorMaterial.Layer(TieredGear.id("gear"), "_lining", true),
-                            new net.minecraft.world.item.ArmorMaterial.Layer(TieredGear.id("gear"), "_plating", true),
-                            new net.minecraft.world.item.ArmorMaterial.Layer(TieredGear.id("gear"), "_rivets", true)), 0F, 0F));
+                            new net.minecraft.world.item.ArmorMaterial.Layer(TieredGear.id("gear"), "_plating", true)), 0F, 0F));
 
     // ---- data components ---------------------------------------------------------------------------------------
 
@@ -88,10 +91,23 @@ public final class Registry {
             b -> b.persistent(ResourceLocation.CODEC.listOf()).networkSynchronized(ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list())));
     public static final Supplier<DataComponentType<Boolean>> BROKEN = COMPONENTS.registerComponentType("broken",
             b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+    /** On a quest task's item: what the task takes instead of exactly that item. */
+    public static final Supplier<DataComponentType<QuestFilter>> QUEST_FILTER = COMPONENTS.registerComponentType("quest_filter",
+            b -> b.persistent(QuestFilter.CODEC).networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(QuestFilter.CODEC)));
+    static {
+        ITEM_PREDICATES.register("plated", () -> new net.minecraft.advancements.critereon.ItemSubPredicate.Type<>(QuestFilter.Plated.CODEC));
+        ITEM_PREDICATES.register("part_cast", () -> new net.minecraft.advancements.critereon.ItemSubPredicate.Type<>(QuestFilter.PartCast.CODEC));
+    }
     /** Game time each part (head, handle, binding) was fitted, for Oxidising. */
     public static final Supplier<DataComponentType<List<Long>>> FITTED = COMPONENTS.registerComponentType("fitted",
             b -> b.persistent(Codec.LONG.listOf()).networkSynchronized(ByteBufCodecs.VAR_LONG.apply(ByteBufCodecs.list())));
-    /** Set once a Sacrificial part has saved the gear; cleared when that part is replaced. */
+    /**
+     * On head parts (toolheads, blades, limbs, plating): how worn it is, 0 new to 1 broken. A share, not points, because
+     * the points depend on the handle, level and upgrades of the gear it is on. While fitted, the gear's damage is the wear.
+     */
+    public static final Supplier<DataComponentType<Float>> WEAR = COMPONENTS.registerComponentType("wear",
+            b -> b.persistent(Codec.floatRange(0F, 1F)).networkSynchronized(ByteBufCodecs.FLOAT));
+    /** Set once a Sacrificial part has saved the gear (also kept on a head part that is taken off); cleared when that part is replaced. */
     public static final Supplier<DataComponentType<Boolean>> CORRODED = COMPONENTS.registerComponentType("corroded",
             b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
@@ -114,30 +130,32 @@ public final class Registry {
         }
     }
 
+    // setNoRepair: vanilla's "two damaged tools make one" (crafting grid, grindstone) builds a new stack without the
+    // parts, which came out as a nameless default tool. Gear is repaired at the Tinkering Table.
     public static final DeferredItem<GearPickaxeItem> PICKAXE = ITEMS.register("pickaxe",
-            () -> new GearPickaxeItem(Tiers.WOOD, new Item.Properties()));
+            () -> new GearPickaxeItem(Tiers.WOOD, new Item.Properties().setNoRepair()));
     public static final DeferredItem<GearAxeItem> AXE = ITEMS.register("axe",
-            () -> new GearAxeItem(Tiers.WOOD, new Item.Properties()));
+            () -> new GearAxeItem(Tiers.WOOD, new Item.Properties().setNoRepair()));
     public static final DeferredItem<GearShovelItem> SHOVEL = ITEMS.register("shovel",
-            () -> new GearShovelItem(Tiers.WOOD, new Item.Properties()));
+            () -> new GearShovelItem(Tiers.WOOD, new Item.Properties().setNoRepair()));
     public static final DeferredItem<GearHoeItem> HOE = ITEMS.register("hoe",
-            () -> new GearHoeItem(Tiers.WOOD, new Item.Properties()));
+            () -> new GearHoeItem(Tiers.WOOD, new Item.Properties().setNoRepair()));
     public static final DeferredItem<GearSwordItem> SWORD = ITEMS.register("sword",
-            () -> new GearSwordItem(Tiers.WOOD, new Item.Properties()));
+            () -> new GearSwordItem(Tiers.WOOD, new Item.Properties().setNoRepair()));
 
     public static final DeferredItem<GearPickaxeItem> HAMMER = ITEMS.register("hammer",
-            () -> new GearPickaxeItem(GearType.HAMMER, Tiers.WOOD, new Item.Properties()));
+            () -> new GearPickaxeItem(GearType.HAMMER, Tiers.WOOD, new Item.Properties().setNoRepair()));
     public static final DeferredItem<GearShovelItem> EXCAVATOR = ITEMS.register("excavator",
-            () -> new GearShovelItem(GearType.EXCAVATOR, Tiers.WOOD, new Item.Properties()));
+            () -> new GearShovelItem(GearType.EXCAVATOR, Tiers.WOOD, new Item.Properties().setNoRepair()));
     public static final DeferredItem<GearAxeItem> SAW = ITEMS.register("saw",
-            () -> new GearAxeItem(GearType.SAW, Tiers.WOOD, new Item.Properties()));
+            () -> new GearAxeItem(GearType.SAW, Tiers.WOOD, new Item.Properties().setNoRepair()));
 
     public static final DeferredItem<dev.empengines.tieredgear.item.GearKnifeItem> KNIFE = ITEMS.register("knife",
-            () -> new dev.empengines.tieredgear.item.GearKnifeItem(Tiers.WOOD, new Item.Properties()));
+            () -> new dev.empengines.tieredgear.item.GearKnifeItem(Tiers.WOOD, new Item.Properties().setNoRepair()));
     public static final DeferredItem<dev.empengines.tieredgear.item.GearBowItem> BOW = ITEMS.register("bow",
-            () -> new dev.empengines.tieredgear.item.GearBowItem(new Item.Properties().durability(384)));
+            () -> new dev.empengines.tieredgear.item.GearBowItem(new Item.Properties().setNoRepair().durability(384)));
     public static final DeferredItem<dev.empengines.tieredgear.item.GearCrossbowItem> CROSSBOW = ITEMS.register("crossbow",
-            () -> new dev.empengines.tieredgear.item.GearCrossbowItem(new Item.Properties().durability(465)
+            () -> new dev.empengines.tieredgear.item.GearCrossbowItem(new Item.Properties().setNoRepair().durability(465)
                     .component(net.minecraft.core.component.DataComponents.CHARGED_PROJECTILES, net.minecraft.world.item.component.ChargedProjectiles.EMPTY)));
     public static final DeferredItem<dev.empengines.tieredgear.item.GearArrowItem> ARROW = ITEMS.register("arrow",
             () -> new dev.empengines.tieredgear.item.GearArrowItem(new Item.Properties()));
@@ -147,7 +165,7 @@ public final class Registry {
     static {
         for (GearType t : GearType.armour()) {
             ARMOUR.put(t, ITEMS.register(t.id(), () -> new GearArmorItem(t, GEAR_ARMOR,
-                    new Item.Properties().durability(t.armourType().getDurability(15)))));
+                    new Item.Properties().setNoRepair().durability(t.armourType().getDurability(15)))));
         }
     }
 
@@ -194,7 +212,7 @@ public final class Registry {
                 for (var e : GearData.materials().entrySet()) {
                     GearMaterial m = e.getValue();
                     for (PartType p : PartType.values()) {
-                        if (m.fits(p) && !m.isBasic(p.slot())) out.accept(PartItem.of(p, e.getKey()));
+                        if (m.shapes(p)) out.accept(PartItem.of(p, e.getKey()));
                     }
                 }
                 // every head material on each tool, bow and arrow, with plain other parts
@@ -231,8 +249,10 @@ public final class Registry {
         COMPONENTS.register(bus);
         MENUS.register(bus);
         SERIALIZERS.register(bus);
+        LOOT_MODIFIERS.register(bus);
         TABS.register(bus);
         ARMOR_MATERIALS.register(bus);
+        ITEM_PREDICATES.register(bus);
     }
 
     private Registry() {}

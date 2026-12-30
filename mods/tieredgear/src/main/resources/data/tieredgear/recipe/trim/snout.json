@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    " D ",
+    "BMB"
+  ],
+  "key": {
+    "B": {
+      "item": "tieredgear:blank_pattern"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "minecraft:gilded_blackstone"
+    }
+  },
+  "result": {
+    "id": "minecraft:snout_armor_trim_smithing_template"
+  }
+}

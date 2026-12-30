@@ -43,7 +43,8 @@
         "tint": false,
         "palette": {
           "source": "createaddition:textures/item/electrum_ingot.png",
-          "trim": 1
+          "trim": 1,
+          "lift": 0.45
         }
       }
     },

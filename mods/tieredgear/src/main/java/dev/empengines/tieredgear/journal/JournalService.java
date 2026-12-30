@@ -54,18 +54,24 @@ public final class JournalService {
         return JournalData.get(player.server).known(teamOf(player)).contains(material);
     }
 
-    public static void record(ServerPlayer player, ResourceLocation material) {
+    public static void tellKnown(ServerPlayer player, ResourceLocation material) {
+        player.displayClientMessage(Component.translatable("message.tieredgear.journal_known", GearMaterial.name(material)), true);
+    }
+
+    /** Records a material for the player's team; false (and nothing changes) if the team already had it. */
+    public static boolean record(ServerPlayer player, ResourceLocation material) {
         UUID team = teamOf(player);
         JournalData.get(player.server).addSeen(team, material);
         if (!JournalData.get(player.server).add(team, material)) {
-            player.displayClientMessage(Component.translatable("message.tieredgear.journal_known", GearMaterial.name(material)), true);
-            return;
+            tellKnown(player, material);
+            return false;
         }
         for (ServerPlayer m : members(player, team)) {
             sync(m);
             m.displayClientMessage(Component.translatable("message.tieredgear.journal_learned", GearMaterial.name(material)), true);
         }
         player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1F, 1F);
+        return true;
     }
 
     /** Notes a material as seen by the player's team, telling the team the first time. */
@@ -105,7 +111,9 @@ public final class JournalService {
         for (int i = 0; i < grid.getContainerSize(); i++) items.add(grid.getItem(i));
         int side = (int) Math.ceil(Math.sqrt(items.size()));
         ResourceLocation material = JournalRecordRecipe.material(CraftingInput.of(side, side, items));
-        if (material != null) record(p, material);
+        if (material == null || record(p, material)) return;
+        for (ItemStack s : items)   // already recorded: the material this craft uses up comes back
+            if (!s.isEmpty() && !(s.getItem() instanceof JournalItem)) p.getInventory().placeItemBackInInventory(s.copyWithCount(1));
     }
 
     @SubscribeEvent

@@ -12,10 +12,10 @@ textures/item/part/shovel_head, hoe_head, hammer_head, excavator_head, saw_blade
   (item/<tool>/main_generic_hc, rod_generic_lc, binding_generic; part icons copied unchanged by
   tools/tieredgear/silentgear_art.py; shovel, hoe and saw layers remapped onto the shared grey ramp)
 
-textures/item/pattern/{binding, handle, grip, bowstring, fletching, rivets}.png:
+textures/item/pattern/{binding, handle, grip, bowstring, fletching}.png:
   Silent Gear by SilentChaos512 - MIT License - https://github.com/SilentChaos512/Silent-Gear
   (blueprint_*.png overlays)
-textures/item/pattern/ head, blade, limbs, plating and arrow head overlays: white outlines of those parts' own icons
+textures/item/pattern/ head, blade, limbs and arrow head overlays: white outlines of those parts' own icons
   (credited under their part icons), drawn by tools/tieredgear/pattern_art.py
 textures/item/pattern/arrow_shaft.png: the pack's own, drawn from Silent Gear's blueprint_rod.png (MIT, as above)
   (source: tools/tieredgear/art/arrow_shaft_pattern.png)
@@ -26,22 +26,20 @@ textures/item/pattern/board.png (the pattern sheet under every pattern, and the 
   This one file is under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/), not MIT: credit the
   author, no commercial use, and changes to it are shared under the same licence.
 
-textures/item/helmet/*, chestplate/*, leggings/*, boots/*;
-textures/item/part/helmet_plating, chestplate_plating, leggings_plating, boots_plating:
+textures/item/helmet/*, chestplate/*, leggings/*, boots/*:
   Tinkers' Construct by SlimeKnights - MIT License - https://github.com/SlimeKnights/TinkersConstruct
   (item/tool/armor/plate/<piece>/plating.png and maille.png; copied unchanged by tools/tieredgear/armour_art.py)
 textures/models/armor/mail_cloth_layer_*, mail_metal_layer_*, mail_cloth_model, mail_metal_model:
   Tinkers' Construct by SlimeKnights - MIT License - https://github.com/SlimeKnights/TinkersConstruct
   (tinker_armor/plate/maille_*_cloth, maille_*_metal; trimmed where vanilla plates cover them, and for the mail model
   continued and reshaped in the project's own Blockbench model, tools/tieredgear/art/iron_plate.bbmodel, by
-  tools/tieredgear/armour_art.py; textures/models/armor/rivets_layer_* are drawn by that script at the corners of
-  Tinkers' plating panels. Worn plates, leather and chainmail (and The Lead Age's and The Silver Age's own armour), and
-  the palettes (vanilla chainmail, white wool, copper ingot; Create's brass and zinc ingots, Create Crafts &
+  tools/tieredgear/armour_art.py. Worn plates, leather and chainmail (and The Lead Age's and The Silver Age's own armour), and
+  the palettes (vanilla chainmail, copper ingot; Create's brass and zinc ingots, Create Crafts &
   Additions' electrum ingot, Create: Mechanisms' bronze) are read from the game as it runs; none are copied here.)
 
-textures/item/<piece>/lining_alone; textures/item/part/rivets; textures/models/armor/lining_alone_layer_*:
+textures/item/<piece>/lining_alone; textures/models/armor/lining_alone_layer_*:
   Silent Gear by SilentChaos512 - MIT License - https://github.com/SilentChaos512/Silent-Gear
-  (item/<piece>/main_generic_lc.png; item/part/setting.png; models/armor/main_generic_lc_layer_*; copied unchanged by
+  (item/<piece>/main_generic_lc.png; models/armor/main_generic_lc_layer_*; copied unchanged by
   tools/tieredgear/armour_art.py)
 
 textures/item/knife/*; textures/item/part/knife_blade; textures/item/pattern/* (bow, crossbow, arrow and knife parts):
@@ -56,6 +54,15 @@ arrow_shaft,fletching}:
 
 Armour icons: vanilla, The Lead Age's and The Silver Age's own armour icons, and vanilla's iron icons recoloured from
 ingot palettes (copper, zinc, brass, electrum, bronze), are read from the game as it runs; none are copied here.
+
+textures/item/part/rivets.png, textures/item/pattern/rivets.png, textures/palette/*: the pack's own, drawn by
+  tools/art/item_icons.py
+textures/item/part/ and textures/item/pattern/ {helmet_plating, chestplate_plating, leggings_plating, boots_plating}.png:
+  vanilla's iron armour icons cut down to the plates by the same script (Mojang's art, changed)
+textures/knit/wool.png: vanilla's white wool with knitted rows worked in, by the same script (Mojang's art, changed)
+textures/item/smithing_journal.png: vanilla's enchanted book with the cover and strap recoloured by the same script
+  (Mojang's art, changed; so are Empyrean Engines' diamond and netherite plates, from the iron ingot, and Tiered Foundry's
+  fire clay and crushed calcite, from the clay ball and gunpowder)
 
 Metals and ores: textures/block/{cinder_iron_ore, blackstone_cinder_iron_ore, raw_cinder_iron_block, cinder_iron_block,
 cinder_steel_block, azure_electrum_block, eclipse_steel_block, azure_ore, azure_block} and textures/item/{raw_cinder_iron,

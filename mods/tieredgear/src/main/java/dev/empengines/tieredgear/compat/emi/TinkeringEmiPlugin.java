@@ -21,6 +21,7 @@ import dev.empengines.tieredgear.item.PartItem;
 import dev.empengines.tieredgear.menu.TinkeringTableMenu;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,11 +85,22 @@ public class TinkeringEmiPlugin implements EmiPlugin {
         // parts from a pattern and a non-metal material (metals are cast: Tiered Foundry's own pages)
         for (PartType part : PartType.values()) {
             ItemStack pattern = new ItemStack(Registry.PATTERNS.get(part).get());
-            for (ResourceLocation m : where(mats, gm -> !gm.castable() && gm.fits(part) && !gm.isBasic(part.slot()))) {
+            for (ResourceLocation m : where(mats, gm -> !gm.castable() && gm.shapes(part))) {
                 add.accept(new TinkeringRecipe(TieredGear.id("/tinkering/part/" + part.id() + "/" + key(m)), TinkeringRecipe.Kind.PART,
                         List.of(EmiStack.of(pattern), EmiIngredient.of(mats.get(m).item(), part.count())),
                         List.of(EmiStack.of(PartItem.of(part, m)))));
             }
+        }
+
+        // vanilla sticks, the wooden handle, from planks
+        for (ResourceLocation m : where(mats, GearMaterial::makesSticks)) {
+            List<EmiStack> wood = new ArrayList<>();
+            for (ItemStack s : mats.get(m).item().getItems())
+                if (!s.is(Items.STICK) && m.equals(GearData.materialOf(s))) wood.add(EmiStack.of(s));
+            if (wood.isEmpty()) continue;
+            add.accept(new TinkeringRecipe(TieredGear.id("/tinkering/sticks/" + key(m)), TinkeringRecipe.Kind.PART,
+                    List.of(EmiStack.of(new ItemStack(Registry.PATTERNS.get(PartType.HANDLE).get())), EmiIngredient.of(wood)),
+                    List.of(EmiStack.of(new ItemStack(Items.STICK, TinkeringTableMenu.STICKS)))));
         }
 
         for (GearType type : GearType.tools()) {

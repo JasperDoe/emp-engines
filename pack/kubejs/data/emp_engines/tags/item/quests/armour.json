@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "tieredgear:helmet",
+      "required": false
+    },
+    {
+      "id": "tieredgear:chestplate",
+      "required": false
+    },
+    {
+      "id": "tieredgear:leggings",
+      "required": false
+    },
+    {
+      "id": "tieredgear:boots",
+      "required": false
+    }
+  ]
+}

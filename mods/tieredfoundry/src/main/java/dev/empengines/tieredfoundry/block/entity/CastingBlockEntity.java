@@ -107,7 +107,7 @@ public class CastingBlockEntity extends BlockEntity {
             for (RecipeHolder<CastingRecipe> h : recipes.getAllRecipesFor(Registry.CASTING.get())) {
                 if (h.value().acceptsItem(cast, in)) return new Plan(h.value().result().copy(), h.value().fluid().amount(), true);
             }
-            String shape = CastItem.patternFor(level, cast);
+            String shape = CastItem.castPatternFor(level, cast);   // a finished part, not its pattern
             if (shape != null && in.is(MOLTEN_GOLD)) return new Plan(CastItem.of(Registry.GOLD_CAST.get(), shape), CastItem.GOLD_COST, true);
             return null;
         }
@@ -217,7 +217,7 @@ public class CastingBlockEntity extends BlockEntity {
         if (!fluid.isEmpty()) return false;   // busy pouring or cooling
         if (basin()) return false;
         if (!held.isEmpty() && held.is(ItemTags.SAND) && !cast.isEmpty() && CastItem.patternOf(cast) == null) {
-            String pattern = CastItem.patternFor(level, cast);
+            String pattern = CastItem.castPatternFor(level, cast);   // a finished part, not its pattern
             if (pattern == null) return false;
             if (!client) {
                 give(player, cast);

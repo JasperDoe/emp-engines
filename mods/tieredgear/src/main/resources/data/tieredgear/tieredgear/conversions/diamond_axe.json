@@ -3,5 +3,5 @@
   "gear": "axe",
   "head": "tieredgear:diamond",
   "handle": "tieredgear:wood",
-  "binding": "tieredgear:string"
+  "binding": "tieredgear:wood"
 }

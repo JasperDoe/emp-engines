@@ -108,7 +108,16 @@
 			tasks: [
 				{
 					id: "22AE6AA5BEF69CA9"
-					type: "checkmark"
+					item: {
+						components: {
+							"tieredgear:quest_filter": {
+								tag: "emp_engines:quests/stress_readers"
+							}
+						}
+						count: 1
+						id: "create:goggles"
+					}
+					type: "item"
 				}
 			]
 			x: 5.0d
@@ -489,7 +498,9 @@
 			tasks: [
 				{
 					id: "41FD7A08251F4CB4"
-					type: "checkmark"
+					stage: "emp_engines:age_of_copper"
+					team_stage: false
+					type: "gamestage"
 				}
 			]
 			x: 9.0d
@@ -604,7 +615,9 @@
 			tasks: [
 				{
 					id: "1AD96A0F99A00322"
-					type: "checkmark"
+					stage: "emp_engines:age_of_metalurgy"
+					team_stage: false
+					type: "gamestage"
 				}
 			]
 			x: 20.5d
@@ -623,7 +636,11 @@
 			tasks: [
 				{
 					id: "7509FE11487593C8"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "create:mechanical_saw"
+					}
+					type: "item"
 				}
 			]
 			x: 12.5d
@@ -642,7 +659,18 @@
 				}
 				{
 					id: "4092F5BCBB274179"
-					type: "checkmark"
+					item: {
+						components: {
+							"tieredgear:parts": {
+								binding: "tieredgear:wood"
+								handle: "tieredgear:wood"
+								head: "tieredgear:iron"
+							}
+						}
+						count: 1
+						id: "tieredgear:hammer"
+					}
+					type: "item"
 				}
 			]
 			x: 9.0d
@@ -665,7 +693,11 @@
 				}
 				{
 					id: "0A162CF654BD7AEA"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "createpolymer:rubber"
+					}
+					type: "item"
 				}
 			]
 			x: 5.0d
@@ -679,8 +711,13 @@
 			id: "5370BC4AE2DA3369"
 			tasks: [
 				{
+					count: 32L
 					id: "6C98B358CE1F6788"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
 				}
 			]
 			x: 17.5d

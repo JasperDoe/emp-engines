@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XX",
+    "X#",
+    " #"
+  ],
+  "key": {
+    "X": {
+      "tag": "minecraft:planks"
+    },
+    "#": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "tieredgear:axe",
+    "components": {
+      "tieredgear:parts": {
+        "head": "tieredgear:wood",
+        "handle": "tieredgear:wood",
+        "binding": "tieredgear:wood"
+      }
+    }
+  }
+}

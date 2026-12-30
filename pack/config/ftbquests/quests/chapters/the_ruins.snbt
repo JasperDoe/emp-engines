@@ -28,7 +28,8 @@
 			tasks: [
 				{
 					id: "7458D2ABF0E1BC4E"
-					type: "checkmark"
+					structure: "#emp_engines:ruins"
+					type: "structure"
 				}
 			]
 			x: 0.0d
@@ -54,7 +55,8 @@
 			tasks: [
 				{
 					id: "0117A8C256F0D429"
-					type: "checkmark"
+					structure: "#emp_engines:mineshafts"
+					type: "structure"
 				}
 			]
 			x: 5.0d
@@ -79,8 +81,10 @@
 			shape: "circle"
 			tasks: [
 				{
+					advancement: "lootr:1chest"
+					criterion: ""
 					id: "1D15832E54EB300F"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			x: 2.5d
@@ -106,7 +110,8 @@
 			tasks: [
 				{
 					id: "52B5263479A4A1EA"
-					type: "checkmark"
+					structure: "#emp_engines:quest_dungeons"
+					type: "structure"
 				}
 			]
 			x: 2.5d

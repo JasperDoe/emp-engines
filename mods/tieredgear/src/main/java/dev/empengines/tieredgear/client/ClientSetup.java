@@ -56,7 +56,7 @@ public final class ClientSetup {
 
     /**
      * Worn armour layers are tinted by their part's material: 0 lining (its under_color under plates, if it has one),
-     * 1 plates, 2 bolts (rivets). A vanilla texture worn untinted (iron plates, chainmail alone) gets white.
+     * 1 plates. Rivets only show in the icon. A vanilla texture worn untinted (iron plates, chainmail alone) gets white.
      */
     @SubscribeEvent
     public static void extensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) {
@@ -66,12 +66,8 @@ public final class ClientSetup {
                                               net.minecraft.world.item.ArmorMaterial.Layer layer, int layerIdx, int fallbackColor) {
                 GearParts p = GearStats.parts(stack);
                 if (p == null) return fallbackColor;
-                boolean alone = GearStats.liningOnly(stack);
-                switch (layerIdx) {
-                    case 1: return GearArmorItem.plates(stack).worn().tint() ? color(p.get(PartType.Slot.HEAD)) : -1;
-                    case 2: return color(p.get(PartType.Slot.BINDING));
-                    default: return liningTint(stack);
-                }
+                if (layerIdx == 1) return GearArmorItem.plates(stack).worn().tint() ? color(p.get(PartType.Slot.HEAD)) : -1;
+                return liningTint(stack);
             }
         };
         for (GearType t : GearType.armour()) e.registerItem(tint, Registry.gearItem(t));

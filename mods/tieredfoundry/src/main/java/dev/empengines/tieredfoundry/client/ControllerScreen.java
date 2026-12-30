@@ -241,10 +241,6 @@ public class ControllerScreen extends AbstractContainerScreen<ControllerMenu> {
         }
     }
 
-    private static String tierText(float t) {
-        return t == (int) t ? String.valueOf((int) t) : String.valueOf(t);
-    }
-
     // ---- tooltips, clicks, scrolling ----------------------------------------------------------------------------------
 
     private int fluidAt(int rx, int ry) {

@@ -17,17 +17,19 @@ import net.minecraft.server.packs.resources.ResourceMetadata;
  * Atlas sprite source {@code tieredgear:recoloured}: a texture with its shades swapped for a palette texture's (the
  * same recolouring as worn armour, ArmourTextures), made when the atlas is built. Plated armour icons of modded metals
  * use it: vanilla's iron icon in the metal's ingot colours. Nothing is copied into the mod; if the base or the palette
- * is missing (its mod isn't installed), the sprite is simply not made.
+ * is missing (its mod isn't installed), the sprite is simply not made. With {@code "tile": true} the palette texture is
+ * laid over the base's shape instead (wool linings: vanilla's iron icons in knitted wool).
  *
  * <pre>{"type": "tieredgear:recoloured", "sprite": "...", "base": "minecraft:item/iron_chestplate",
  *  "palette": "create:item/brass_ingot", "trim": 2}</pre>
  */
-public record RecolouredSprite(ResourceLocation sprite, ResourceLocation base, ResourceLocation palette, int trim) implements SpriteSource {
+public record RecolouredSprite(ResourceLocation sprite, ResourceLocation base, ResourceLocation palette, int trim, boolean tile) implements SpriteSource {
     public static final MapCodec<RecolouredSprite> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             ResourceLocation.CODEC.fieldOf("sprite").forGetter(RecolouredSprite::sprite),
             ResourceLocation.CODEC.fieldOf("base").forGetter(RecolouredSprite::base),
             ResourceLocation.CODEC.fieldOf("palette").forGetter(RecolouredSprite::palette),
-            Codec.INT.optionalFieldOf("trim", 0).forGetter(RecolouredSprite::trim)
+            Codec.INT.optionalFieldOf("trim", 0).forGetter(RecolouredSprite::trim),
+            Codec.BOOL.optionalFieldOf("tile", false).forGetter(RecolouredSprite::tile)
     ).apply(i, RecolouredSprite::new));
     public static final SpriteSourceType TYPE = new SpriteSourceType(CODEC);
 
@@ -38,7 +40,8 @@ public record RecolouredSprite(ResourceLocation sprite, ResourceLocation base, R
         out.add(sprite, loader -> {
             try (NativeImage pal = ArmourTextures.read(rm, paletteFile)) {
                 NativeImage image = ArmourTextures.read(rm, baseFile);
-                ArmourTextures.recolour(image, ArmourTextures.shades(pal, 0xFFFFFF, trim));
+                if (tile) ArmourTextures.tile(image, pal);
+                else ArmourTextures.recolour(image, ArmourTextures.shades(pal, 0xFFFFFF, trim));
                 return new SpriteContents(sprite, new FrameSize(image.getWidth(), image.getHeight()), image, ResourceMetadata.EMPTY);
             } catch (Exception e) {
                 TieredGear.LOGGER.warn("Tiered Gear: couldn't recolour {} with {}: {}", base, palette, e.toString());

@@ -2,7 +2,6 @@ package dev.empengines.silentraids;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-import java.util.List;
 
 /**
  * serverconfig/silentraids-server.toml (per world; new worlds copy defaultconfigs/silentraids-server.toml).
@@ -13,6 +12,10 @@ public final class Config {
 
     static { B.comment("Night raids: when they come and what happens on the night.").push("bloodMoon"); }
 
+    public static final ModConfigSpec.BooleanValue ENABLED = B
+            .comment("Night raids come on their own every few nights. Off: none come, and beds always work.",
+                     "/silentraids nightraid start still starts one by hand.")
+            .define("enabled", false);
     public static final ModConfigSpec.IntValue INTERVAL = B
             .comment("A night raid comes every this many nights (5 = nights 5, 10, 15...). Counted from the Overworld's day count.")
             .defineInRange("everyNights", 5, 1, 100);
@@ -34,9 +37,6 @@ public final class Config {
     public static final ModConfigSpec.IntValue WAVE_TIMEOUT = B
             .comment("Seconds before the next wave comes even if the last one isn't beaten.")
             .defineInRange("waveTimeoutSeconds", 150, 10, 3600);
-    public static final ModConfigSpec.DoubleValue SURVIVE_SIGIL = B
-            .comment("Chance of a Sigil of Socketing for each player who beats every wave of a night raid.")
-            .defineInRange("surviveSigilChance", 1.0, 0.0, 1.0);
 
     static { B.pop(); B.comment("Raiders breaking into bases.").push("breaching"); }
 

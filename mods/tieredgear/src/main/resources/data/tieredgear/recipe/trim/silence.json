@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "BDB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "tieredgear:blank_pattern"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "minecraft:disc_fragment_5"
+    }
+  },
+  "result": {
+    "id": "minecraft:silence_armor_trim_smithing_template"
+  }
+}
